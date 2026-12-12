@@ -1,6 +1,6 @@
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Literal
+from typing import List, Literal
 
 from google.auth.transport.requests import Request
 from google.oauth2.credentials import Credentials
@@ -16,6 +16,8 @@ SCOPES = ["https://www.googleapis.com/auth/youtube.upload"]
 CLIENT_SECRETS_FILE = ROOT_DIR / "credentials" / "client_secrets.json"
 TOKEN_FILE = ROOT_DIR / "credentials" / "token.json"
 
+CORE_HASHTAGS = ["#Shorts", "#Viral", "#Trending", "#HowItWorks", "#Facts"]
+
 
 def _get_today_uploads() -> int:
     today_utc = datetime.now(timezone.utc).strftime("%Y-%m-%d")
@@ -25,6 +27,20 @@ def _get_today_uploads() -> int:
             (today_utc,),
         ).fetchone()
     return int(row["youtube_uploads_used"]) if row else 0
+
+
+def _build_hashtags(tags: List[str], max_total: int = 7) -> str:
+    hashtags = list(CORE_HASHTAGS)
+    for tag in tags:
+        clean = "".join(ch for ch in tag.title() if ch.isalnum())
+        if not clean:
+            continue
+        ht = f"#{clean}"
+        if ht.lower() not in {h.lower() for h in hashtags}:
+            hashtags.append(ht)
+        if len(hashtags) >= max_total:
+            break
+    return " ".join(hashtags)
 
 
 def _get_youtube_service():
@@ -61,13 +77,16 @@ def upload_short(
 
     youtube = _get_youtube_service()
 
-    description = storyboard.metadata.description
-    if "#shorts" not in description.lower():
-        description = f"{description}\n\n#Shorts"
+    hashtag_line = _build_hashtags(storyboard.metadata.tags, max_total=7)
+    description = f"{storyboard.metadata.description.strip()}\n\n{hashtag_line}"
+
+    title = storyboard.metadata.title.strip()
+    if "#shorts" not in title.lower() and len(title) <= 87:
+        title = f"{title} #Shorts"
 
     body = {
         "snippet": {
-            "title": storyboard.metadata.title[:95],
+            "title": title[:95],
             "description": description,
             "tags": storyboard.metadata.tags[:15],
             "categoryId": "27",  # 27 = Education
