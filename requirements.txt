@@ -7,3 +7,5 @@ requests>=2.32.0
 tenacity>=9.0.0
 google-api-python-client>=2.140.0
 google-auth-oauthlib>=1.2.0
+
+playwright>=1.49.0
