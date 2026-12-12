@@ -56,11 +56,15 @@ jobs:
         run: |
           python main.py run --upload --privacy public
 
-      - name: Save updated SQLite topic history (prevents duplicate topics)
+        - name: Save updated SQLite topic history (prevents duplicate topics)
         run: |
+          cp data/pipeline.db /tmp/pipeline.db
+          git fetch origin main
+          git reset --hard origin/main
+          mkdir -p data
+          cp /tmp/pipeline.db data/pipeline.db
           git config user.name "YT Shorts Bot"
           git config user.email "bot@users.noreply.github.com"
           git add -f data/pipeline.db
-          git diff --cached --quiet || git commit -m "chore: update pipeline.db after Short upload"
-          git pull --rebase origin main || (git checkout --theirs data/pipeline.db && git add data/pipeline.db && GIT_EDITOR=true git rebase --continue)
-          git push
+          git diff --cached --quiet || (git commit -m "chore: update pipeline.db after Short upload" && git push origin HEAD:main)
+
