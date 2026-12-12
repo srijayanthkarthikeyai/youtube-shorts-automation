@@ -1,0 +1,108 @@
+{
+  "job_id": "job_20261212_c47f58",
+  "topic": "How elevator cables hold 10 times more weight than needed",
+  "style_preset": "2d_blueprint",
+  "aspect_ratio": "9:16",
+  "hook": "That tiny cable holding your elevator car can actually lift a small school bus.",
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "That tiny cable holding your elevator can lift an entire school bus.",
+      "visual_prompt": "A single steel cable holding a heavy elevator car dangling in a deep shaft. Clean 2D cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern YouTube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, vertical 9:16 framing, no text or letters inside the image.",
+      "camera_motion": "slow_push_in",
+      "callout_text": "SCHOOL BUS",
+      "sfx_cue": "whoosh",
+      "audio_duration_sec": 3.528,
+      "keyframe_path": null,
+      "clip_path": "C:\\Users\\karthikeya\\OneDrive\\Desktop\\projects\\youtube-shorts-automation\\data\\runs\\job_20261212_c47f58\\clips\\scene_01.mp4"
+    },
+    {
+      "id": 2,
+      "narration": "It looks way too thin for such a massive heavy job.",
+      "visual_prompt": "A close up of a metallic elevator cable strand bending slightly under a heavy shadow. Clean 2D cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern YouTube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, vertical 9:16 framing, no text or letters inside the image.",
+      "camera_motion": "pan_left",
+      "callout_text": null,
+      "sfx_cue": "pop",
+      "audio_duration_sec": 2.688,
+      "keyframe_path": null,
+      "clip_path": "C:\\Users\\karthikeya\\OneDrive\\Desktop\\projects\\youtube-shorts-automation\\data\\runs\\job_20261212_c47f58\\clips\\scene_02.mp4"
+    },
+    {
+      "id": 3,
+      "narration": "Yet engineers build these ropes to hold ten times normal weight.",
+      "visual_prompt": "A blueprint style scale showing ten heavy weights balancing on one tiny string. Clean 2D cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern YouTube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, vertical 9:16 framing, no text or letters inside the image.",
+      "camera_motion": "macro_zoom",
+      "callout_text": "TEN TIMES",
+      "sfx_cue": "whoosh",
+      "audio_duration_sec": 3.264,
+      "keyframe_path": null,
+      "clip_path": "C:\\Users\\karthikeya\\OneDrive\\Desktop\\projects\\youtube-shorts-automation\\data\\runs\\job_20261212_c47f58\\clips\\scene_03.mp4"
+    },
+    {
+      "id": 4,
+      "narration": "Why waste so much strong metal on just one normal ride?",
+      "visual_prompt": "A giant stack of thick silver metal bars glowing brightly under a studio light. Clean 2D cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern YouTube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, vertical 9:16 framing, no text or letters inside the image.",
+      "camera_motion": "pan_right",
+      "callout_text": null,
+      "sfx_cue": "pop",
+      "audio_duration_sec": 2.904,
+      "keyframe_path": null,
+      "clip_path": "C:\\Users\\karthikeya\\OneDrive\\Desktop\\projects\\youtube-shorts-automation\\data\\runs\\job_20261212_c47f58\\clips\\scene_04.mp4"
+    },
+    {
+      "id": 5,
+      "narration": "Because safety rules demand massive backups for every single moving part.",
+      "visual_prompt": "A massive steel gear slowly rotating behind a protective glass shield. Clean 2D cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern YouTube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, vertical 9:16 framing, no text or letters inside the image.",
+      "camera_motion": "static_cutaway",
+      "callout_text": "SAFETY",
+      "sfx_cue": "whoosh",
+      "audio_duration_sec": 3.864,
+      "keyframe_path": null,
+      "clip_path": "C:\\Users\\karthikeya\\OneDrive\\Desktop\\projects\\youtube-shorts-automation\\data\\runs\\job_20261212_c47f58\\clips\\scene_05.mp4"
+    },
+    {
+      "id": 6,
+      "narration": "Elevator cars actually hang from multiple separate cables at the same time.",
+      "visual_prompt": "Four parallel silver cables running vertically down a bright blue shaft. Clean 2D cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern YouTube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, vertical 9:16 framing, no text or letters inside the image.",
+      "camera_motion": "slow_push_in",
+      "callout_text": "MULTI CABLE",
+      "sfx_cue": "pop",
+      "audio_duration_sec": 3.96,
+      "keyframe_path": null,
+      "clip_path": "C:\\Users\\karthikeya\\OneDrive\\Desktop\\projects\\youtube-shorts-automation\\data\\runs\\job_20261212_c47f58\\clips\\scene_06.mp4"
+    },
+    {
+      "id": 7,
+      "narration": "Even if one strand snaps completely, the others easily take over.",
+      "visual_prompt": "One cable breaking apart while three solid cables remain firmly attached above. Clean 2D cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern YouTube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, vertical 9:16 framing, no text or letters inside the image.",
+      "camera_motion": "pan_left",
+      "callout_text": null,
+      "sfx_cue": "whoosh",
+      "audio_duration_sec": 3.552,
+      "keyframe_path": null,
+      "clip_path": "C:\\Users\\karthikeya\\OneDrive\\Desktop\\projects\\youtube-shorts-automation\\data\\runs\\job_20261212_c47f58\\clips\\scene_07.mp4"
+    },
+    {
+      "id": 8,
+      "narration": "That is why riding up and down tall buildings is totally safe.",
+      "visual_prompt": "A modern glass skyscraper glowing against a clear blue daytime sky backdrop. Clean 2D cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern YouTube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, vertical 9:16 framing, no text or letters inside the image.",
+      "camera_motion": "macro_zoom",
+      "callout_text": "SAFE RIDE",
+      "sfx_cue": "pop",
+      "audio_duration_sec": 3.264,
+      "keyframe_path": null,
+      "clip_path": "C:\\Users\\karthikeya\\OneDrive\\Desktop\\projects\\youtube-shorts-automation\\data\\runs\\job_20261212_c47f58\\clips\\scene_08.mp4"
+    }
+  ],
+  "metadata": {
+    "title": "Why Elevator Cables Are 10X Stronger Than You Think",
+    "description": "Discover the hidden engineering behind elevator cables and why they are built to hold ten times their actual weight.",
+    "tags": [
+      "science",
+      "engineering",
+      "elevators",
+      "safety",
+      "howitworks"
+    ]
+  }
+}

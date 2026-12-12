@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Noise Cancelling Headphones Animation</title>
+<style>
+  *, *::after, *::before { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #F5F0E6;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  .stage {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+  }
+  svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* --- KEYFRAME ANIMATIONS --- */
+  
+  /* Headphones floating gently */
+  @keyframes floatHeadphones {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-15px) rotate(0.5deg); }
+  }
+
+  /* Incoming sound waves (left side) moving right */
+  @keyframes incomingWave {
+    0% { transform: translateX(-120px); opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: translateX(180px); opacity: 0; }
+  }
+
+  /* Anti-phase waves (inside cup) pulsing/shifting */
+  @keyframes antiWave {
+    0% { transform: scale(0.8); opacity: 0; }
+    50% { opacity: 0.9; }
+    100% { transform: scale(1.3); opacity: 0; }
+  }
+
+  /* Mic wave capturing incoming sound */
+  @keyframes micCapture {
+    0% { transform: scale(0.5); opacity: 1; }
+    100% { transform: scale(2.2); opacity: 0; }
+  }
+
+  /* Slash or collision spark flash */
+  @keyframes deleteFlash {
+    0%, 70%, 100% { opacity: 0; transform: scale(0.5); }
+    75%, 85% { opacity: 1; transform: scale(1.2); }
+  }
+
+  /* Blueprint grid subtle shift */
+  @keyframes gridScroll {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(40px); }
+  }
+
+  .animated-headphones {
+    animation: floatHeadphones 4s ease-in-out infinite;
+    transform-origin: 540px 850px;
+  }
+
+  .grid-bg {
+    animation: gridScroll 8s linear infinite;
+  }
+
+  .wave-1 { animation: incomingWave 2s cubic-bezier(0.25, 1, 0.5, 1) infinite; }
+  .wave-2 { animation: incomingWave 2s cubic-bezier(0.25, 1, 0.5, 1) infinite; animation-delay: 0.6s; }
+  .wave-3 { animation: incomingWave 2s cubic-bezier(0.25, 1, 0.5, 1) infinite; animation-delay: 1.2s; }
+
+  .anti-1 { animation: antiWave 1.5s ease-out infinite; transform-origin: 640px 850px; }
+  .anti-2 { animation: antiWave 1.5s ease-out infinite; animation-delay: 0.75s; transform-origin: 640px 850px; }
+
+  .mic-pulse { animation: micCapture 1.2s ease-out infinite; transform-origin: 390px 760px; }
+  .cancel-burst { animation: deleteFlash 2s ease-in-out infinite; transform-origin: 540px 850px; }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- Drop Shadow Filter -->
+      <filter id="drop-shadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="12" stdDeviation="0" flood-color="#1A1A1A" flood-opacity="1"/>
+      </filter>
+      <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="6" stdDeviation="0" flood-color="#1A1A1A" flood-opacity="0.2"/>
+      </filter>
+    </defs>
+
+    <!-- BACKGROUND -->
+    <rect width="1080" height="1920" fill="#F5F0E6"/>
+
+    <!-- Blueprint / Geometric Background Pattern -->
+    <g class="grid-bg" stroke="#E5DDC9" stroke-width="3" stroke-dasharray="10 20" opacity="0.7">
+      <line x1="0" y1="320" x2="1080" y2="320" />
+      <line x1="0" y1="620" x2="1080" y2="620" />
+      <line x1="0" y1="920" x2="1080" y2="920" />
+      <line x1="0" y1="1220" x2="1080" y2="1220" />
+      <line x1="0" y1="1520" x2="1080" y2="1520" />
+      <line x1="270" y1="320" x2="270" y2="1520" />
+      <line x1="540" y1="320" x2="540" y2="1520" />
+      <line x1="810" y1="320" x2="810" y2="1520" />
+    </g>
+
+    <!-- SCENE CONTAINER (Safe zone centered: 320px to 1420px) -->
+    <g class="animated-headphones">
+
+      <!-- Ambient Drop Shadow under Headphones -->
+      <ellipse cx="540" cy="1150" rx="220" ry="35" fill="#1A1A1A" opacity="0.15" />
+
+      <!-- INCOMING SOUND WAVES (Left Side) -->
+      <g stroke="#1A1A1A" stroke-width="8" stroke-linecap="round" fill="none">
+        <!-- Wave 1 -->
+        <path class="wave-1" d="M 160 750 Q 220 700 280 750 T 400 750" />
+        <path class="wave-1" d="M 160 850 Q 220 800 280 850 T 400 850" />
+        <path class="wave-1" d="M 160 950 Q 220 900 280 950 T 400 950" />
+
+        <!-- Wave 2 -->
+        <path class="wave-2" d="M 220 750 Q 280 700 340 750 T 460 750" stroke="#EF4444" />
+        <path class="wave-2" d="M 220 850 Q 280 800 340 850 T 460 850" stroke="#EF4444" />
+        <path class="wave-2" d="M 220 950 Q 280 900 340 950 T 460 950" stroke="#EF4444" />
+      </g>
+
+      <!-- MICROPHONE PULSE (Detecting Noise) -->
+      <g>
+        <circle cx="390" cy="760" r="25" fill="#38BDF8" stroke="#1A1A1A" stroke-width="6" class="mic-pulse" />
+        <circle cx="390" cy="760" r="15" fill="#38BDF8" stroke="#1A1A1A" stroke-width="6" />
+      </g>
+
+      <!-- HEADPHONES STRUCTURE -->
+      <g filter="url(#drop-shadow)">
+        
+        <!-- Headband Outer Arc -->
+        <path d="M 360 850 C 360 520, 720 520, 720 850" 
+              fill="none" stroke="#1A1A1A" stroke-width="24" stroke-linecap="round" />
+        <!-- Headband Inner Cushion -->
+        <path d="M 390 830 C 390 560, 690 560, 690 830" 
+              fill="none" stroke="#64748B" stroke-width="12" stroke-linecap="round" />
+
+        <!-- Left Ear Cup Assembly -->
+        <g transform="translate(350, 780)">
+          <!-- Yoke / Connector -->
+          <path d="M 40 -10 C 10 -10, 0 30, 0 80" fill="none" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round"/>
+          <!-- Main Cup Body -->
+          <rect x="-10" y="40" width="60" height="140" rx="30" fill="#64748B" stroke="#1A1A1A" stroke-width="8" />
+          <!-- Accent Ring -->
+          <rect x="2" y="55" width="20" height="110" rx="10" fill="#F59E0B" stroke="#1A1A1A" stroke-width="6" />
+        </g>
+
+        <!-- Right Ear Cup Assembly -->
+        <g transform="translate(680, 780)">
+          <!-- Yoke / Connector -->
+          <path d="M 0 -10 C 30 -10, 40 30, 40 80" fill="none" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round"/>
+          <!-- Main Cup Body -->
+          <rect x="-10" y="40" width="60" height="140" rx="30" fill="#64748B" stroke="#1A1A1A" stroke-width="8" />
+          <!-- Accent Ring -->
+          <rect x="18" y="55" width="20" height="110" rx="10" fill="#F59E0B" stroke="#1A1A1A" stroke-width="6" />
+        </g>
+
+      </g>
+
+      <!-- INSIDE HEADPHONES: ANTI-NOISE GENERATION -->
+      <g>
+        <!-- Anti-phase sound waves generated inside (Mint Green) -->
+        <path class="anti-1" d="M 500 850 Q 540 800 580 850 T 660 850" fill="none" stroke="#10B981" stroke-width="8" stroke-linecap="round" />
+        <path class="anti-2" d="M 500 880 Q 540 830 580 880 T 660 880" fill="none" stroke="#10B981" stroke-width="8" stroke-linecap="round" />
+      </g>
+
+      <!-- CANCELLATION / ERASURE SPARK (The "Deletion" Effect) -->
+      <g class="cancel-burst" transform="translate(540, 860)">
+        <circle cx="0" cy="0" r="70" fill="none" stroke="#EF4444" stroke-width="8" stroke-dasharray="15 15" />
+        <path d="M -30 -30 L 30 30 M 30 -30 L -30 30" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round" />
+      </g>
+
+      <!-- SOUND WAVE BOUNCING / DEFLECTING AWAY (Blocked Noise) -->
+      <g stroke="#1A1A1A" stroke-width="8" stroke-linecap="round" fill="none" opacity="0.6">
+        <!-- Upward deflected wave -->
+        <path d="M 440 680 Q 480 620 520 680" stroke="#EF4444" />
+        <path d="M 460 650 L 490 610" stroke="#EF4444" /> <!-- Deflection arrow -->
+        
+        <!-- Downward deflected wave -->
+        <path d="M 440 1020 Q 480 1080 520 1020" stroke="#EF4444" />
+        <path d="M 460 1050 L 490 1090" stroke="#EF4444" /> <!-- Deflection arrow -->
+      </g>
+
+    </g>
+
+    <!-- FOREGROUND ACCENT ELEMENTS (Blueprint Style HUD ticks) -->
+    <g stroke="#1A1A1A" stroke-width="6" stroke-linecap="round" opacity="0.8">
+      <!-- Top Left HUD Bracket -->
+      <path d="M 80 380 L 80 340 L 120 340" fill="none" />
+      <!-- Top Right HUD Bracket -->
+      <path d="M 1000 380 L 1000 340 L 960 340" fill="none" />
+      <!-- Bottom Left HUD Bracket -->
+      <path d="M 80 1380 L 80 1420 L 120 1420" fill="none" />
+      <!-- Bottom Right HUD Bracket -->
+      <path d="M 1000 1380 L 1000 1420 L 960 1420" fill="none" />
+      
+      <!-- Central Focus Reticle (Subtle) -->
+      <circle cx="540" cy="850" r="320" fill="none" stroke="#64748B" stroke-width="3" stroke-dasharray="6 12" opacity="0.4" />
+    </g>
+
+  </svg>
+</div>
+
+</body>
+</html>

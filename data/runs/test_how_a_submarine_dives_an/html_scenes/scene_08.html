@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Submarine Surfacing Animation</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body, html {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #F5F0E6;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  .scene-container {
+    width: 1080px;
+    height: 1920px;
+    position: relative;
+    overflow: hidden;
+  }
+  svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* SVG ANIMATIONS */
+  @keyframes subFloat {
+    0% { transform: translateY(70px) rotate(1.5deg); }
+    50% { transform: translateY(20px) rotate(-1deg); }
+    100% { transform: translateY(70px) rotate(1.5deg); }
+  }
+
+  @keyframes waveDrift1 {
+    0% { transform: translateX(0); }
+    50% { transform: translateX(-40px); }
+    100% { transform: translateX(0); }
+  }
+
+  @keyframes waveDrift2 {
+    0% { transform: translateX(-30px); }
+    50% { transform: translateX(20px); }
+    100% { transform: translateX(-30px); }
+  }
+
+  @keyframes bubbleRise {
+    0% { transform: translateY(0px) scale(0.6); opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: translateY(-450px) scale(1.4); opacity: 0; }
+  }
+
+  @keyframes airVentPulse {
+    0%, 100% { fill: #38BDF8; transform: scale(1); }
+    50% { fill: #93C5FD; transform: scale(1.1); }
+  }
+
+  @keyframes waterDrain {
+    0%, 100% { opacity: 0.9; transform: scaleY(1); }
+    50% { opacity: 0.4; transform: scaleY(0.7); }
+  }
+
+  @keyframes arrowBob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+
+  .animated-sub {
+    animation: subFloat 3.91s ease-in-out infinite;
+    transform-origin: 540px 920px;
+  }
+
+  .wave-layer-1 {
+    animation: waveDrift1 4s ease-in-out infinite;
+  }
+
+  .wave-layer-2 {
+    animation: waveDrift2 3s ease-in-out infinite;
+  }
+
+  .bubble-1 { animation: bubbleRise 2s linear infinite; }
+  .bubble-2 { animation: bubbleRise 2.5s linear infinite 0.5s; }
+  .bubble-3 { animation: bubbleRise 1.8s linear infinite 1s; }
+  .bubble-4 { animation: bubbleRise 2.2s linear infinite 0.3s; }
+
+  .up-arrow {
+    animation: arrowBob 1.5s ease-in-out infinite;
+  }
+
+  .air-vent {
+    animation: airVentPulse 1s ease-in-out infinite;
+    transform-origin: 580px 760px;
+  }
+
+  .water-ballast {
+    animation: waterDrain 2s ease-in-out infinite;
+    transform-origin: 540px 930px;
+  }
+</style>
+</head>
+<body>
+
+<div class="scene-container">
+  <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- Drop Shadow Filter -->
+      <filter id="flat-shadow" x="-10%" y="-10%" width="130%" height="130%">
+        <feDropShadow dx="0" dy="12" stdDeviation="0" flood-color="#1A1A1A" flood-opacity="1"/>
+      </filter>
+      <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="15"/>
+        <feOffset dx="0" dy="20"/>
+        <feComponentTransfer><feFuncA type="linear" slope="0.15"/></feComponentTransfer>
+        <feMerge>
+          <feMergeNode/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+
+      <!-- Water Gradient -->
+      <linearGradient id="oceanGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#38BDF8"/>
+        <stop offset="15%" stop-color="#0EA5E9"/>
+        <stop offset="100%" stop-color="#0369A1"/>
+      </linearGradient>
+
+      <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#E0F2FE"/>
+        <stop offset="100%" stop-color="#BAE6FD"/>
+      </linearGradient>
+
+      <clipPath id="oceanClip">
+        <rect x="0" y="550" width="1080" height="1370"/>
+      </clipPath>
+      
+      <clipPath id="skyClip">
+        <rect x="0" y="0" width="1080" height="560"/>
+      </clipPath>
+    </defs>
+
+    <!-- Background Sky -->
+    <rect x="0" y="0" width="1080" height="560" fill="url(#skyGrad)"/>
+
+    <!-- Background Sun / Atmosphere -->
+    <circle cx="850" cy="250" r="120" fill="#FDE047" opacity="0.4"/>
+    <circle cx="850" cy="250" r="90" fill="#FEF08A" opacity="0.7"/>
+
+    <!-- Clouds -->
+    <g fill="#FFFFFF" opacity="0.8" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round" class="wave-layer-1">
+      <path d="M 150 200 Q 180 160 230 180 Q 280 140 340 180 Q 400 160 430 220 Z"/>
+      <path d="M 680 120 Q 710 90 750 110 Q 800 80 850 120 Q 900 100 930 150 Z"/>
+    </g>
+
+    <!-- Ocean Background -->
+    <rect x="0" y="550" width="1080" height="1370" fill="url(#oceanGrad)"/>
+
+    <!-- Sun rays filtering down -->
+    <g opacity="0.15" fill="#FFFFFF">
+      <polygon points="300,550 200,1200 280,1200 450,550"/>
+      <polygon points="550,550 500,1400 600,1400 750,550"/>
+      <polygon points="800,550 900,1300 980,1300 950,550"/>
+    </g>
+
+    <!-- Background Waves & Water Details -->
+    <g class="wave-layer-1" fill="none" stroke="#1A1A1A" stroke-width="6" stroke-linecap="round">
+      <path d="M 50 700 Q 150 680 250 700 T 450 700 T 650 700 T 850 700 T 1050 700" opacity="0.3"/>
+      <path d="M 100 900 Q 200 880 300 900 T 500 900 T 700 900 T 900 900" opacity="0.2"/>
+    </g>
+
+    <!-- SUBMARINE GROUP (Centered & Animated) -->
+    <g class="animated-sub">
+
+      <!-- Drop shadow for sub -->
+      <ellipse cx="540" cy="980" rx="320" ry="40" fill="#02283A" opacity="0.4" filter="url(#soft-shadow)"/>
+
+      <!-- External Water Stream / Dynamic Push Effects -->
+      <g stroke="#1A1A1A" stroke-width="6" fill="none" stroke-linecap="round">
+        <path d="M 200 920 C 150 930 100 900 70 850" class="up-arrow" opacity="0.7"/>
+        <path d="M 880 920 C 930 930 980 900 1010 850" class="up-arrow" opacity="0.7"/>
+      </g>
+
+      <!-- SUBMARINE HULL STRUCTURE -->
+      <!-- Main Hull (Yellow/Amber) -->
+      <g filter="url(#flat-shadow)">
+        <rect x="240" y="830" width="600" height="180" rx="90" fill="#F59E0B" stroke="#1A1A1A" stroke-width="8"/>
+      </g>
+
+      <!-- Hull Stripe Accent -->
+      <path d="M 400 830 L 440 1010" stroke="#1A1A1A" stroke-width="6" opacity="0.3"/>
+      <path d="M 680 830 L 640 1010" stroke="#1A1A1A" stroke-width="6" opacity="0.3"/>
+
+      <!-- Propeller Assembly (Rear) -->
+      <g stroke="#1A1A1A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="180" y="890" width="70" height="60" rx="10" fill="#64748B"/>
+        <!-- Blades -->
+        <path d="M 180 870 L 150 840 L 195 890 Z" fill="#94A3B8"/>
+        <path d="M 180 970 L 150 1000 L 195 950 Z" fill="#94A3B8"/>
+        <rect x="210" y="910" width="30" height="20" fill="#1A1A1A"/>
+      </g>
+
+      <!-- Sail / Conning Tower -->
+      <g filter="url(#flat-shadow)">
+        <path d="M 480 830 L 490 690 C 490 670 510 660 530 660 L 610 660 C 630 660 640 670 640 690 L 640 830 Z" fill="#F59E0B" stroke="#1A1A1A" stroke-width="8" stroke-linejoin="round"/>
+      </g>
+
+      <!-- Periscope & Masts -->
+      <g stroke="#1A1A1A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="#64748B">
+        <!-- Periscope 1 -->
+        <path d="M 530 660 L 530 580 L 565 580"/>
+        <!-- Radar Mast -->
+        <line x1="590" y1="660" x2="590" y2="590"/>
+        <circle cx="590" cy="585" r="8" fill="#EF4444"/>
+        <!-- Snorkel -->
+        <path d="M 610 660 L 610 610 L 625 610"/>
+      </g>
+
+      <!-- Air Vent / Compressed Air Release Indicator (Blue Glow) -->
+      <circle cx="580" cy="690" r="14" class="air-vent" stroke="#1A1A1A" stroke-width="6"/>
+      <circle cx="580" cy="690" r="6" fill="#FFFFFF"/>
+
+      <!-- Portholes / Windows -->
+      <g stroke="#1A1A1A" stroke-width="6" fill="#38BDF8">
+        <circle cx="680" cy="920" r="22"/>
+        <circle cx="750" cy="920" r="22"/>
+        <circle cx="680" cy="920" r="12" fill="#BAE6FD" opacity="0.6"/>
+        <circle cx="750" cy="920" r="12" fill="#BAE6FD" opacity="0.6"/>
+      </g>
+
+      <!-- Hull Panel Lines & Rivets -->
+      <g stroke="#1A1A1A" stroke-width="4" stroke-linecap="round" opacity="0.4">
+        <line x1="320" y1="830" x2="320" y2="1010"/>
+        <line x1="800" y1="830" x2="800" y2="1010"/>
+        <circle cx="280" cy="860" r="3" fill="#1A1A1A"/>
+        <circle cx="280" cy="980" r="3" fill="#1A1A1A"/>
+        <circle cx="820" cy="860" r="3" fill="#1A1A1A"/>
+        <circle cx="820" cy="980" r="3" fill="#1A1A1A"/>
+      </g>
+
+      <!-- Ballast Tanks (Cutaway view / Visualizing water emptying out) -->
+      <g class="water-ballast">
+        <!-- Front Tank Emptying -->
+        <rect x="730" y="940" width="80" height="50" rx="10" fill="#38BDF8" opacity="0.6" stroke="#1A1A1A" stroke-width="5"/>
+        <!-- Rear Tank Emptying -->
+        <rect x="270" y="940" width="80" height="50" rx="10" fill="#38BDF8" opacity="0.6" stroke="#1A1A1A" stroke-width="5"/>
+      </g>
+
+      <!-- Water Drain Outflow Streams / Jets -->
+      <g stroke="#38BDF8" stroke-width="6" stroke-linecap="round" fill="none">
+        <path d="M 290 1000 Q 270 1050 250 1080" opacity="0.8"/>
+        <path d="M 310 1000 Q 310 1060 300 1090" opacity="0.8"/>
+        <path d="M 770 1000 Q 790 1050 810 1080" opacity="0.8"/>
+        <path d="M 750 1000 Q 750 1060 760 1090" opacity="0.8"/>
+      </g>
+
+    </g>
+
+    <!-- Rising Bubbles Field (Surrounding sub & floating up) -->
+    <g fill="#BAE6FD" stroke="#1A1A1A" stroke-width="5" opacity="0.8">
+      <!-- Bubble Cluster 1 -->
+      <circle cx="480" cy="830" r="16" class="bubble-1"/>
+      <circle cx="460" cy="780" r="10" class="bubble-2"/>
+      <circle cx="500" cy="740" r="22" class="bubble-3"/>
+      
+      <!-- Bubble Cluster 2 -->
+      <circle cx="620" cy="800" r="14" class="bubble-2"/>
+      <circle cx="640" cy="730" r="18" class="bubble-1"/>
+      <circle cx="600" cy="670" r="12" class="bubble-4"/>
+
+      <!-- Ambient Tiny Bubbles -->
+      <circle cx="350" cy="890" r="8" class="bubble-4"/>
+      <circle cx="780" cy="850" r="10" class="bubble-3"/>
+      <circle cx="540" cy="700" r="14" class="bubble-2"/>
+    </g>
+
+    <!-- Foreground Ocean Surface Waves (Overlap effect) -->
+    <g fill="#0EA5E9" stroke="#1A1A1A" stroke-width="8" stroke-linejoin="round" class="wave-layer-2">
+      <path d="M -50 560 Q 100 530 250 560 T 550 560 T 850 560 T 1150 560 L 1150 620 L -50 620 Z"/>
+    </g>
+    <g fill="#38BDF8" stroke="#1A1A1A" stroke-width="8" stroke-linejoin="round" class="wave-layer-1">
+      <path d="M 0 570 Q 150 540 300 570 T 600 570 T 900 570 T 1100 570 L 1100 610 L 0 610 Z" opacity="0.7"/>
+    </g>
+
+    <!-- Directional Upward Floating Arrows (Clean Modern UI Graphics) -->
+    <g class="up-arrow" stroke="#1A1A1A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="#10B981">
+      <!-- Left Arrow -->
+      <g transform="translate(180, 1150)">
+        <path d="M 30 100 L 30 20 L 10 40 M 30 20 L 50 40" fill="none"/>
+        <circle cx="30" cy="60" r="25" fill="#10B981" stroke="#1A1A1A" stroke-width="7"/>
+        <path d="M 30 45 L 30 75 M 20 55 L 30 45 L 40 55" fill="none" stroke="#FFFFFF" stroke-width="6"/>
+      </g>
+      <!-- Right Arrow -->
+      <g transform="translate(850, 1150)">
+        <circle cx="30" cy="60" r="25" fill="#10B981" stroke="#1A1A1A" stroke-width="7"/>
+        <path d="M 30 75 L 30 45 M 20 65 L 30 75 L 40 65" fill="none" stroke="#FFFFFF" stroke-width="6"/>
+      </g>
+    </g>
+
+    <!-- Top & Bottom Cinematic Vignette / Framing Lines -->
+    <rect x="0" y="0" width="1080" height="1920" fill="none" stroke="#1A1A1A" stroke-width="24" pointer-events="none"/>
+  </svg>
+</div>
+
+</body>
+</html>

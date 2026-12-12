@@ -1,0 +1,13 @@
+{
+  "id": "jayanthkarthikeya/yt-shorts-video-worker",
+  "title": "YT Shorts Video Worker",
+  "code_file": "render_clips.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "jayanthkarthikeya/yt-shorts-staging"
+  ]
+}

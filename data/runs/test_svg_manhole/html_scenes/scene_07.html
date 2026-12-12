@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920, initial-scale=1.0">
+<title>Manhole Cover Animation</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1080px;
+    height: 1920px;
+    background: #F5F0E6;
+    overflow: hidden;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  .scene-container {
+    width: 1080px;
+    height: 1920px;
+    position: relative;
+  }
+  svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* CSS Animations matching the 3.67s loop */
+  @keyframes rollLid {
+    0% {
+      transform: translate(220px, 1020px) rotate(0deg);
+    }
+    100% {
+      transform: translate(740px, 1020px) rotate(360deg);
+    }
+  }
+
+  @keyframes moveWorker {
+    0% {
+      transform: translate(120px, 790px);
+    }
+    100% {
+      transform: translate(640px, 790px);
+    }
+  }
+
+  @keyframes pushBody {
+    0% { transform: rotate(0deg); }
+    50% { transform: rotate(12deg); }
+    100% { transform: rotate(0deg); }
+  }
+
+  @keyframes pushArms {
+    0% { transform: rotate(0deg); }
+    50% { transform: rotate(-8deg); }
+    100% { transform: rotate(0deg); }
+  }
+
+  @keyframes pulseArrow {
+    0%, 100% { opacity: 0.6; transform: translateX(0); }
+    50% { opacity: 1; transform: translateX(15px); }
+  }
+
+  @keyframes floatSpeedLines {
+    0% { transform: translateX(0px); opacity: 0; }
+    50% { opacity: 0.8; }
+    100% { transform: translateX(-120px); opacity: 0; }
+  }
+
+  .animated-lid {
+    animation: rollLid 3.67s linear infinite;
+    transform-origin: 0px 0px;
+  }
+
+  .animated-worker {
+    animation: moveWorker 3.67s linear infinite;
+  }
+
+  .worker-torso {
+    animation: pushBody 0.917s ease-in-out infinite;
+    transform-origin: 70px 180px;
+  }
+
+  .worker-arms {
+    animation: pushArms 0.917s ease-in-out infinite;
+    transform-origin: 70px 80px;
+  }
+
+  .motion-arrow {
+    animation: pulseArrow 0.917s ease-in-out infinite;
+  }
+
+  .speed-line-1 { animation: floatSpeedLines 0.8s linear infinite; }
+  .speed-line-2 { animation: floatSpeedLines 0.8s linear infinite 0.4s; }
+
+  /* Blueprint background grid pattern */
+  .grid-line {
+    stroke: #E5DFD3;
+    stroke-width: 2;
+  }
+</style>
+</head>
+<body>
+
+<div class="scene-container">
+  <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- Drop shadow filter for cel-shading depth -->
+      <filter id="drop-shadow" x="-10%" y="-10%" width="120%" height="120%">
+        <feDropShadow dx="0" dy="12" stdDeviation="0" flood-color="#1A1A1A" flood-opacity="0.15"/>
+      </filter>
+      <filter id="hard-shadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feOffset dx="8" dy="12"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 0.1   0 0 0 0 0.1   0 0 0 0 0.1  0 0 0 1 0"/>
+      </filter>
+    </defs>
+
+    <!-- Background Blueprint Grid -->
+    <g>
+      <path d="M 0,320 H 1080 M 0,520 H 1080 M 0,720 H 1080 M 0,920 H 1080 M 0,1120 H 1080 M 0,1320 H 1080 M 0,1420 H 1080" class="grid-line" />
+      <path d="M 180,320 V 1420 M 380,320 V 1420 M 580,320 V 1420 M 780,320 V 1420 M 980,320 V 1420" class="grid-line" />
+    </g>
+
+    <!-- SCENE CONTENT: Safe zone vertical middle (320px to 1420px) -->
+
+    <!-- Ground / Pavement Base -->
+    <g transform="translate(0, 1020)">
+      <!-- Ground Shadow -->
+      <path d="M 100,100 Q 540,130 980,100 L 980,160 Q 540,190 100,160 Z" fill="#E2DCD2" />
+      <!-- Road Surface -->
+      <rect x="80" y="0" width="920" height="120" rx="20" fill="#64748B" stroke="#1A1A1A" stroke-width="8" filter="url(#drop-shadow)" />
+      <!-- Road Texture Lines -->
+      <line x1="160" y1="60" x2="320" y2="60" stroke="#475569" stroke-width="6" stroke-linecap="round" />
+      <line x1="760" y1="60" x2="920" y2="60" stroke="#475569" stroke-width="6" stroke-linecap="round" />
+    </g>
+
+    <!-- Destination Manhole (Open Hole) at right -->
+    <g transform="translate(740, 1000)">
+      <ellipse cx="100" cy="20" rx="75" ry="35" fill="#1A1A1A" />
+      <ellipse cx="100" cy="15" rx="75" ry="35" fill="#334155" stroke="#1A1A1A" stroke-width="6" />
+    </g>
+
+    <!-- Motion Speed Lines (Behind Lid) -->
+    <g transform="translate(450, 960)">
+      <line x1="200" y1="0" x2="80" y2="0" stroke="#10B981" stroke-width="6" stroke-linecap="round" class="speed-line-1" />
+      <line x1="160" y1="30" x2="40" y2="30" stroke="#38BDF8" stroke-width="6" stroke-linecap="round" class="speed-line-2" />
+    </g>
+
+    <!-- ROLLING MANHOLE COVER (Animated) -->
+    <!-- The container moves horizontally, the inner group rotates -->
+    <g class="animated-lid">
+      <g filter="url(#hard-shadow)">
+        <!-- Outer Steel Rim -->
+        <circle cx="0" cy="0" r="100" fill="#64748B" stroke="#1A1A1A" stroke-width="8" />
+        <!-- Inner Geometric Waffle Pattern (Typical manhole design) -->
+        <circle cx="0" cy="0" r="75" fill="#475569" stroke="#1A1A1A" stroke-width="6" />
+        <!-- Cross ribs -->
+        <line x1="-53" y1="-53" x2="53" y2="53" stroke="#1A1A1A" stroke-width="6" />
+        <line x1="-53" y1="53" x2="53" y2="-53" stroke="#1A1A1A" stroke-width="6" />
+        <line x1="-75" y1="0" x2="75" y2="0" stroke="#1A1A1A" stroke-width="6" />
+        <line x1="0" y1="-75" x2="0" y2="75" stroke="#1A1A1A" stroke-width="6" />
+        <!-- Center Handle Hub -->
+        <circle cx="0" cy="0" r="25" fill="#F59E0B" stroke="#1A1A1A" stroke-width="6" />
+      </g>
+    </g>
+
+    <!-- WORKER CHARACTER (Animated matching lid speed) -->
+    <g class="animated-worker">
+      <!-- Legs (Static stance walking) -->
+      <g transform="translate(70, 230)">
+        <!-- Back Leg -->
+        <path d="M 0,0 L -25,140 L -50,140" fill="none" stroke="#334155" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+        <!-- Back Boot -->
+        <path d="M -65,140 L -25,140" stroke="#1A1A1A" stroke-width="18" stroke-linecap="round" />
+
+        <!-- Front Leg -->
+        <path d="M 0,0 L 30,140 L 60,140" fill="none" stroke="#38BDF8" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+        <!-- Front Boot -->
+        <path d="M 45,140 L 75,140" stroke="#1A1A1A" stroke-width="18" stroke-linecap="round" />
+      </g>
+
+      <!-- Torso & Arms (Animated pushing motion) -->
+      <g class="worker-torso">
+        <!-- Body / Vest -->
+        <path d="M 20,20 L 120,30 L 105,180 L 25,180 Z" fill="#EF4444" stroke="#1A1A1A" stroke-width="8" stroke-linejoin="round" />
+        <!-- Reflective Stripe -->
+        <path d="M 40,75 L 112,85" stroke="#F5F0E6" stroke-width="16" stroke-linecap="round" />
+
+        <!-- Head & Hard Hat -->
+        <g transform="translate(65, -45)">
+          <!-- Neck -->
+          <rect x="15" y="35" width="20" height="25" fill="#FCD34D" stroke="#1A1A1A" stroke-width="6" />
+          <!-- Head Skin -->
+          <circle cx="25" cy="20" r="25" fill="#FCD34D" stroke="#1A1A1A" stroke-width="6" />
+          <!-- Hard Hat Yellow -->
+          <path d="M -5,10 Q 25,-15 55,10 Z" fill="#F59E0B" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round" />
+          <rect x="-10" y="8" width="70" height="8" rx="4" fill="#F59E0B" stroke="#1A1A1A" stroke-width="6" />
+        </g>
+
+        <!-- Arms pushing forward -->
+        <g class="worker-arms" transform="translate(70, 80)">
+          <!-- Upper Arm -->
+          <path d="M 0,0 L 70,20" fill="none" stroke="#EF4444" stroke-width="18" stroke-linecap="round" />
+          <!-- Forearm & Hands pushing against the lid edge -->
+          <path d="M 70,20 L 130,25" fill="none" stroke="#FCD34D" stroke-width="16" stroke-linecap="round" />
+          <!-- Hands Gripping -->
+          <circle cx="135" cy="25" r="12" fill="#FCD34D" stroke="#1A1A1A" stroke-width="6" />
+        </g>
+      </g>
+    </g>
+
+    <!-- Floating Physics / Action UI Arrow (Pertaining to rolling mechanics) -->
+    <g transform="translate(420, 680)" class="motion-arrow">
+      <path d="M 0,40 L 140,40 M 100,20 L 140,40 L 100,60" fill="none" stroke="#10B981" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+      <rect x="30" y="0" width="80" height="36" rx="8" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="4" />
+      <!-- Simple mini wheel icon inside label -->
+      <circle cx="70" cy="18" r="10" fill="none" stroke="#1A1A1A" stroke-width="4" />
+      <path d="M 60,18 H 80" stroke="#1A1A1A" stroke-width="4" />
+    </g>
+
+    <!-- Decorative Corner Blueprint Markers -->
+    <g stroke="#1A1A1A" stroke-width="4" fill="none" opacity="0.3">
+      <path d="M 60,380 V 340 H 100" />
+      <path d="M 1020,380 V 340 H 980" />
+      <path d="M 60,1360 V 1400 H 100" />
+      <path d="M 1020,1360 V 1400 H 980" />
+    </g>
+
+  </svg>
+</div>
+
+</body>
+</html>

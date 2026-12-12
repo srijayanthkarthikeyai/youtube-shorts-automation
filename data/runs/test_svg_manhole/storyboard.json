@@ -1,0 +1,108 @@
+{
+  "job_id": "test_svg_manhole",
+  "topic": "Why manhole covers are always round",
+  "style_preset": "2d_blueprint",
+  "aspect_ratio": "9:16",
+  "hook": "Have you ever wondered why manhole covers are always perfectly round?",
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Have you ever wondered why manhole covers are always perfectly round?",
+      "visual_prompt": "Clean 2D cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern YouTube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, no text or letters inside the image, showing a single circular manhole cover on a paved city street",
+      "camera_motion": "slow_push_in",
+      "callout_text": "ALWAYS ROUND",
+      "sfx_cue": "pop",
+      "audio_duration_sec": 3.792,
+      "keyframe_path": null,
+      "clip_path": "data\\runs\\test_svg_manhole\\clips\\scene_01.mp4"
+    },
+    {
+      "id": 2,
+      "narration": "Square covers have a dangerous flaw waiting to happen.",
+      "visual_prompt": "Clean 2D cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern YouTube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, no text or letters inside the image, showing a square hatch tilted precariously over a dark underground opening",
+      "camera_motion": "pan_left",
+      "callout_text": "DANGEROUS",
+      "sfx_cue": "whoosh",
+      "audio_duration_sec": 3.072,
+      "keyframe_path": null,
+      "clip_path": "data\\runs\\test_svg_manhole\\clips\\scene_02.mp4"
+    },
+    {
+      "id": 3,
+      "narration": "Turn a square lid diagonally and it slips right through.",
+      "visual_prompt": "Clean 2D cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern YouTube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, no text or letters inside the image, showing a square lid falling diagonally down a square shaft",
+      "camera_motion": "macro_zoom",
+      "callout_text": "FALLS IN",
+      "sfx_cue": "rewind",
+      "audio_duration_sec": 3.432,
+      "keyframe_path": null,
+      "clip_path": "data\\runs\\test_svg_manhole\\clips\\scene_03.mp4"
+    },
+    {
+      "id": 4,
+      "narration": "That happens because the diagonal is longer than the side.",
+      "visual_prompt": "Clean 2D cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern YouTube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, no text or letters inside the image, showing geometric lines measuring a square diagonal",
+      "camera_motion": "static_cutaway",
+      "callout_text": null,
+      "sfx_cue": null,
+      "audio_duration_sec": 3.048,
+      "keyframe_path": null,
+      "clip_path": "data\\runs\\test_svg_manhole\\clips\\scene_04.mp4"
+    },
+    {
+      "id": 5,
+      "narration": "But a circle has the exact same width from every angle.",
+      "visual_prompt": "Clean 2D cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern YouTube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, no text or letters inside the image, showing a round disk with multiple diameter lines crossing through the center",
+      "camera_motion": "pan_right",
+      "callout_text": "EQUAL WIDTH",
+      "sfx_cue": "pop",
+      "audio_duration_sec": 3.312,
+      "keyframe_path": null,
+      "clip_path": "data\\runs\\test_svg_manhole\\clips\\scene_05.mp4"
+    },
+    {
+      "id": 6,
+      "narration": "No matter how you rotate it, it never falls inside.",
+      "visual_prompt": "Clean 2D cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern YouTube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, no text or letters inside the image, showing a round manhole cover resting safely over its hole while tilted",
+      "camera_motion": "slow_push_in",
+      "callout_text": "SAFE",
+      "sfx_cue": "whoosh",
+      "audio_duration_sec": 3.0,
+      "keyframe_path": null,
+      "clip_path": "data\\runs\\test_svg_manhole\\clips\\scene_06.mp4"
+    },
+    {
+      "id": 7,
+      "narration": "Plus, workers can easily roll heavy round lids around.",
+      "visual_prompt": "Clean 2D cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern YouTube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, no text or letters inside the image, showing a worker easily rolling a heavy circular metal lid on its edge",
+      "camera_motion": "pan_left",
+      "callout_text": null,
+      "sfx_cue": null,
+      "audio_duration_sec": 3.672,
+      "keyframe_path": null,
+      "clip_path": "data\\runs\\test_svg_manhole\\clips\\scene_07.mp4"
+    },
+    {
+      "id": 8,
+      "narration": "Simple geometry keeps our city streets completely safe everyday.",
+      "visual_prompt": "Clean 2D cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern YouTube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, no text or letters inside the image, showing a bright city street overview with glowing geometric shapes",
+      "camera_motion": "macro_zoom",
+      "callout_text": "GEOMETRY",
+      "sfx_cue": "pop",
+      "audio_duration_sec": 4.56,
+      "keyframe_path": null,
+      "clip_path": "data\\runs\\test_svg_manhole\\clips\\scene_08.mp4"
+    }
+  ],
+  "metadata": {
+    "title": "Why Manhole Covers Are Always Round",
+    "description": "Discover the brilliant engineering and geometry behind why manhole covers can never fall into the hole.",
+    "tags": [
+      "engineering",
+      "geometry",
+      "didyouknow",
+      "science",
+      "design"
+    ]
+  }
+}

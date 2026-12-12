@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920, initial-scale=1.0">
+<title>Bridge Physics - Squares vs Triangles</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background-color: #F5F0E6;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  .stage {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+  }
+  
+  /* Background grid pattern */
+  .grid-bg {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: 
+      linear-gradient(to right, rgba(26,26,26,0.04) 2px, transparent 2px),
+      linear-gradient(to bottom, rgba(26,26,26,0.04) 2px, transparent 2px);
+    background-size: 60px 60px;
+  }
+
+  /* Ground base */
+  .ground {
+    position: absolute;
+    bottom: 450px;
+    left: 140px;
+    width: 800px;
+    height: 30px;
+    background: #64748B;
+    border: 6px solid #1A1A1A;
+    border-radius: 6px;
+    box-shadow: 0 10px 0 rgba(26,26,26,0.15);
+  }
+
+  /* Structural container for animation */
+  .scene-container {
+    position: absolute;
+    top: 550px;
+    left: 290px;
+    width: 500px;
+    height: 600px;
+  }
+
+  svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  /* Animations */
+  @keyframes shearSquare {
+    0% {
+      transform: skew(0deg);
+    }
+    40% {
+      transform: skew(0deg);
+    }
+    100% {
+      transform: skew(-28deg);
+    }
+  }
+
+  @keyframes dropWeight {
+    0% {
+      transform: translateY(-200px);
+      opacity: 0;
+    }
+    20% {
+      transform: translateY(-120px);
+      opacity: 1;
+    }
+    40% {
+      transform: translateY(0px);
+    }
+    100% {
+      transform: translateY(125px);
+    }
+  }
+
+  @keyframes pulseArrow {
+    0%, 100% { transform: translateX(0); opacity: 0.6; }
+    50% { transform: translateX(15px); opacity: 1; }
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translate(0, 125px) rotate(0deg); }
+    25% { transform: translate(-3px, 127px) rotate(-1deg); }
+    75% { transform: translate(3px, 123px) rotate(1deg); }
+  }
+
+  .square-structure {
+    transform-origin: bottom left;
+    animation: shearSquare 2.64s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+  }
+
+  .weight-group {
+    transform-origin: center;
+    animation: dropWeight 2.64s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+  }
+
+  .force-arrow {
+    animation: pulseArrow 2.64s ease-in-out infinite;
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <!-- Blueprint Grid Backdrop -->
+  <div class="grid-bg"></div>
+
+  <!-- Ground Platform -->
+  <div class="ground"></div>
+
+  <!-- Main Animation Container -->
+  <div class="scene-container">
+    <svg viewBox="0 0 500 600">
+      
+      <!-- Shadow on ground -->
+      <ellipse cx="250" cy="545" rx="160" ry="20" fill="rgba(26,26,26,0.15)" />
+
+      <!-- SQUARE STRUCTURE (Bending/Shearing) -->
+      <g class="square-structure">
+        
+        <!-- Flat shadow under structure elements -->
+        <rect x="100" y="200" width="300" height="300" fill="none" />
+
+        <!-- Vertical and Horizontal Beams (Wood/Amber Theme) -->
+        <!-- Left Pillar -->
+        <rect x="90" y="200" width="40" height="300" fill="#F59E0B" stroke="#1A1A1A" stroke-width="6" rx="6" />
+        <line x1="110" y1="220" x2="110" y2="480" stroke="#D97706" stroke-width="4" stroke-linecap="round" />
+
+        <!-- Right Pillar -->
+        <rect x="370" y="200" width="40" height="300" fill="#F59E0B" stroke="#1A1A1A" stroke-width="6" rx="6" />
+        <line x1="390" y1="220" x2="390" y2="480" stroke="#D97706" stroke-width="4" stroke-linecap="round" />
+
+        <!-- Top Beam -->
+        <rect x="80" y="180" width="340" height="40" fill="#F59E0B" stroke="#1A1A1A" stroke-width="6" rx="6" />
+        <line x1="100" y1="200" x2="400" y2="200" stroke="#D97706" stroke-width="4" stroke-linecap="round" />
+
+        <!-- Bottom Beam -->
+        <rect x="80" y="480" width="340" height="40" fill="#F59E0B" stroke="#1A1A1A" stroke-width="6" rx="6" />
+        <line x1="100" y1="500" x2="400" y2="500" stroke="#D97706" stroke-width="4" stroke-linecap="round" />
+
+        <!-- Joints (Pins/Bolts) -->
+        <circle cx="110" cy="200" r="10" fill="#64748B" stroke="#1A1A1A" stroke-width="6" />
+        <circle cx="390" cy="200" r="10" fill="#64748B" stroke="#1A1A1A" stroke-width="6" />
+        <circle cx="110" cy="500" r="10" fill="#64748B" stroke="#1A1A1A" stroke-width="6" />
+        <circle cx="390" cy="500" r="10" fill="#64748B" stroke="#1A1A1A" stroke-width="6" />
+
+        <!-- Weakness indicator (Dotted shear diagonal) -->
+        <line x1="130" y1="220" x2="370" y2="480" stroke="#EF4444" stroke-width="6" stroke-dasharray="12 12" opacity="0.8" />
+      </g>
+
+      <!-- FALLING HEAVY WEIGHT (Steel Gray Ball with Coral Red Accent) -->
+      <g class="weight-group">
+        <!-- Danger Warning Ring -->
+        <circle cx="250" cy="120" r="55" fill="none" stroke="#EF4444" stroke-width="4" stroke-dasharray="8 8" opacity="0.6" />
+        
+        <!-- Main Weight Body -->
+        <circle cx="250" cy="120" r="45" fill="#64748B" stroke="#1A1A1A" stroke-width="8" />
+        
+        <!-- Inner Highlight -->
+        <circle cx="235" cy="105" r="10" fill="#F5F0E6" opacity="0.4" />
+        
+        <!-- Weight Hook -->
+        <path d="M 235 75 C 235 55, 265 55, 265 75" fill="none" stroke="#1A1A1A" stroke-width="6" stroke-linecap="round" />
+
+        <!-- Downward Force Arrowhead attached to weight bottom -->
+        <polygon points="250,185 235,165 265,165" fill="#EF4444" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round" />
+      </g>
+
+      <!-- SIDE IMPACT / SHEAR FORCE ARROW (Mint Green / Coral) -->
+      <g class="force-arrow" transform="translate(40, 320)">
+        <path d="M 0 20 L 80 20 L 80 5 L 120 35 L 80 65 L 80 50 L 0 50 Z" fill="#EF4444" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round" />
+      </g>
+
+    </svg>
+  </div>
+
+</div>
+
+</body>
+</html>

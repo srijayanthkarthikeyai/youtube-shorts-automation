@@ -1,0 +1,108 @@
+{
+  "job_id": "test_how_a_submarine_dives_an",
+  "topic": "How a submarine dives and surfaces",
+  "style_preset": "2d_blueprint",
+  "aspect_ratio": "9:16",
+  "hook": "Ever wonder how massive submarines dive into the ocean deep and magically float back up?",
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Ever wonder how massive submarines dive deep and float back up?",
+      "visual_prompt": "Clean 2d cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern youtube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, no text or letters inside the image, showing a yellow submarine on ocean surface",
+      "camera_motion": "slow_push_in",
+      "callout_text": "DEEP DIVE",
+      "sfx_cue": "whoosh",
+      "audio_duration_sec": 4.104,
+      "keyframe_path": null,
+      "clip_path": "data\\runs\\test_how_a_submarine_dives_an\\clips\\scene_01.mp4"
+    },
+    {
+      "id": 2,
+      "narration": "The secret lies inside giant metal compartments called ballast tanks.",
+      "visual_prompt": "Clean 2d cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern youtube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, no text or letters inside the image, showing cutaway of submarine ballast tanks",
+      "camera_motion": "pan_left",
+      "callout_text": "BALLAST TANKS",
+      "sfx_cue": "pop",
+      "audio_duration_sec": 4.44,
+      "keyframe_path": null,
+      "clip_path": "data\\runs\\test_how_a_submarine_dives_an\\clips\\scene_02.mp4"
+    },
+    {
+      "id": 3,
+      "narration": "To dive down, crew members open top and bottom vents.",
+      "visual_prompt": "Clean 2d cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern youtube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, no text or letters inside the image, showing water rushing into open submarine vents",
+      "camera_motion": "pan_right",
+      "callout_text": "OPEN VENTS",
+      "sfx_cue": "whoosh",
+      "audio_duration_sec": 3.456,
+      "keyframe_path": null,
+      "clip_path": "data\\runs\\test_how_a_submarine_dives_an\\clips\\scene_03.mp4"
+    },
+    {
+      "id": 4,
+      "narration": "Heavy ocean water rushes in and pushes all the air out.",
+      "visual_prompt": "Clean 2d cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern youtube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, no text or letters inside the image, showing water filling submarine tanks and air escaping",
+      "camera_motion": "macro_zoom",
+      "callout_text": null,
+      "sfx_cue": "gurgle",
+      "audio_duration_sec": 3.216,
+      "keyframe_path": null,
+      "clip_path": "data\\runs\\test_how_a_submarine_dives_an\\clips\\scene_04.mp4"
+    },
+    {
+      "id": 5,
+      "narration": "This extra water weight makes the entire submarine sink.",
+      "visual_prompt": "Clean 2d cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern youtube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, no text or letters inside the image, showing heavy submarine sinking downward in blue water",
+      "camera_motion": "static_cutaway",
+      "callout_text": "SINK",
+      "sfx_cue": "beep",
+      "audio_duration_sec": 3.696,
+      "keyframe_path": null,
+      "clip_path": "data\\runs\\test_how_a_submarine_dives_an\\clips\\scene_05.mp4"
+    },
+    {
+      "id": 6,
+      "narration": "To surface again, pumps force compressed air inside the tanks.",
+      "visual_prompt": "Clean 2d cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern youtube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, no text or letters inside the image, showing compressed air tanks releasing air bubbles",
+      "camera_motion": "slow_push_in",
+      "callout_text": "COMPRESSED AIR",
+      "sfx_cue": "whoosh",
+      "audio_duration_sec": 4.008,
+      "keyframe_path": null,
+      "clip_path": "data\\runs\\test_how_a_submarine_dives_an\\clips\\scene_06.mp4"
+    },
+    {
+      "id": 7,
+      "narration": "The incoming air pushes the heavy water right back out.",
+      "visual_prompt": "Clean 2d cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern youtube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, no text or letters inside the image, showing water being forced out of submarine bottom vents",
+      "camera_motion": "pan_left",
+      "callout_text": null,
+      "sfx_cue": "pop",
+      "audio_duration_sec": 3.168,
+      "keyframe_path": null,
+      "clip_path": "data\\runs\\test_how_a_submarine_dives_an\\clips\\scene_07.mp4"
+    },
+    {
+      "id": 8,
+      "narration": "With tanks empty of water, the submarine floats safely up.",
+      "visual_prompt": "Clean 2d cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern youtube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, no text or letters inside the image, showing submarine rising back up to ocean surface",
+      "camera_motion": "pan_right",
+      "callout_text": "FLOAT UP",
+      "sfx_cue": "bell",
+      "audio_duration_sec": 3.912,
+      "keyframe_path": null,
+      "clip_path": "data\\runs\\test_how_a_submarine_dives_an\\clips\\scene_08.mp4"
+    }
+  ],
+  "metadata": {
+    "title": "How a Submarine Dives and Surfaces",
+    "description": "Discover the physics and mechanics behind how submarines submerge and resurface using ballast tanks and compressed air.",
+    "tags": [
+      "submarine",
+      "physics",
+      "explainer",
+      "stem",
+      "howitworks"
+    ]
+  }
+}

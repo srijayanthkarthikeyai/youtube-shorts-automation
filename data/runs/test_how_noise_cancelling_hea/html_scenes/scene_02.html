@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Noise Cancelling Headphone Animation</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #F5F0E6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  .stage {
+    width: 1080px;
+    height: 1920px;
+    position: relative;
+    overflow: hidden;
+    background: #F5F0E6;
+  }
+
+  /* Grid background */
+  .grid-bg {
+    position: absolute;
+    top: 0; left: 0; width: 1080px; height: 1920px;
+    background-image: 
+      linear-gradient(to right, rgba(26,26,26,0.04) 2px, transparent 2px),
+      linear-gradient(to bottom, rgba(26,26,26,0.04) 2px, transparent 2px);
+    background-size: 60px 60px;
+  }
+
+  svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1080px;
+    height: 1920px;
+  }
+
+  /* Continuous Motion via CSS Keyframes */
+  @keyframes pulseMic {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+    100% { transform: scale(1); }
+  }
+
+  @keyframes waveSlide {
+    0% { transform: translateX(0px); }
+    100% { transform: translateX(-160px); }
+  }
+
+  @keyframes soundRing {
+    0% { r: 20px; opacity: 1; stroke-width: 8px; }
+    100% { r: 180px; opacity: 0; stroke-width: 2px; }
+  }
+
+  @keyframes soundRingAlt {
+    0% { r: 20px; opacity: 1; stroke-width: 8px; }
+    100% { r: 220px; opacity: 0; stroke-width: 2px; }
+  }
+
+  @keyframes floatUpDown {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+    100% { transform: translateY(0px); }
+  }
+
+  .mic-group {
+    transform-origin: 540px 850px;
+    animation: pulseMic 1.5s infinite ease-in-out;
+  }
+
+  .incoming-wave {
+    animation: waveSlide 0.6s infinite linear;
+  }
+
+  .ping-1 {
+    animation: soundRing 1.5s infinite cubic-bezier(0, 0.5, 0.5, 1);
+  }
+  .ping-2 {
+    animation: soundRingAlt 1.5s infinite 0.75s cubic-bezier(0, 0.5, 0.5, 1);
+  }
+
+  .headphone-float {
+    animation: floatUpDown 3s infinite ease-in-out;
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="grid-bg"></div>
+  
+  <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- Drop Shadow Filter -->
+      <filter id="drop-shadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="12" stdDeviation="0" flood-color="#1A1A1A" flood-opacity="1"/>
+      </filter>
+      <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="8" stdDeviation="4" flood-color="#1A1A1A" flood-opacity="0.15"/>
+      </filter>
+
+      <!-- Waveform clipping path for incoming sound -->
+      <clipPath id="incoming-clip">
+        <rect x="100" y="700" width="400" height="300" />
+      </clipPath>
+    </defs>
+
+    <!-- SCENE BACKDROP / ANNOTATION ACCENTS (Safe Zone: 320px to 1420px) -->
+    <g class="headphone-float">
+      <!-- Ambient Sound Waves Radiating Out (Left Side Background) -->
+      <circle cx="200" cy="870" class="ping-1" fill="none" stroke="#EF4444" />
+      <circle cx="200" cy="870" class="ping-2" fill="none" stroke="#EF4444" />
+
+      <!-- BIG HEADPHONE EAR-CUP SECTION (Center-Right Focus) -->
+      <!-- Outer Shadow / Base Plate -->
+      <path d="M 520, 550 
+               C 720, 550 820, 700 820, 870 
+               C 820, 1040 720, 1190 520, 1190 
+               L 480, 1190 L 480, 550 Z" 
+            fill="#64748B" stroke="#1A1A1A" stroke-width="8" filter="url(#drop-shadow)" />
+
+      <!-- Ear Cushion (Plush Navy/Grey) -->
+      <path d="M 500, 600 
+               C 680, 600 760, 720 760, 870 
+               C 760, 1020 680, 1140 500, 1140 
+               L 470, 1140 L 470, 600 Z" 
+            fill="#334155" stroke="#1A1A1A" stroke-width="8" />
+
+      <!-- Inner Cup Metallic Plate -->
+      <path d="M 530, 670 
+               C 640, 670 700, 750 700, 870 
+               C 700, 990 640, 1070 530, 1070 
+               L 500, 1070 L 500, 670 Z" 
+            fill="#CBD5E1" stroke="#1A1A1A" stroke-width="8" />
+
+      <!-- Headband Arc extending upwards -->
+      <path d="M 650, 580 
+               C 780, 450 780, 250 540, 250" 
+            fill="none" stroke="#1A1A1A" stroke-width="24" stroke-linecap="round" />
+      <path d="M 650, 580 
+               C 780, 450 780, 250 540, 250" 
+            fill="none" stroke="#64748B" stroke-width="12" stroke-linecap="round" />
+
+      <!-- MICROPHONE (The 'Ear' listening to external sound) -->
+      <g class="mic-group">
+        <!-- Mic stem attached to cup -->
+        <path d="M 480, 870 L 380, 870" fill="none" stroke="#1A1A1A" stroke-width="8" stroke-linecap="round" />
+        
+        <!-- Mic Capsule Body -->
+        <rect x="300" y="810" width="90" height="120" rx="45" fill="#F59E0B" stroke="#1A1A1A" stroke-width="8" filter="url(#soft-shadow)" />
+        
+        <!-- Mic Grill Details -->
+        <line x1="320" y1="845" x2="370" y2="845" stroke="#1A1A1A" stroke-width="6" stroke-linecap="round" />
+        <line x1="320" y1="870" x2="370" y2="870" stroke="#1A1A1A" stroke-width="6" stroke-linecap="round" />
+        <line x1="320" y1="895" x2="370" y2="895" stroke="#1A1A1A" stroke-width="6" stroke-linecap="round" />
+
+        <!-- Sound Capture Field Arc -->
+        <path d="M 280, 770 C 240, 810 240, 930 280, 970" fill="none" stroke="#EF4444" stroke-width="6" stroke-dasharray="12 12" stroke-linecap="round" />
+      </g>
+
+    </g>
+
+    <!-- INCOMING SOUND WAVE (Red/Coral - Threat/Noise) -->
+    <g>
+      <!-- Sound Wave Path traveling left to right into the mic -->
+      <g class="incoming-wave">
+        <path d="M -200, 870 
+                 Q -150, 770 -100, 870 
+                 T 0, 870 
+                 T 100, 870 
+                 T 200, 870 
+                 T 300, 870" 
+              fill="none" stroke="#EF4444" stroke-width="16" stroke-linecap="round" />
+      </g>
+      <!-- Second duplicated wave offset for seamless loop appearance -->
+      <g class="incoming-wave" style="transform: translateX(400px);">
+        <path d="M -200, 870 
+                 Q -150, 770 -100, 870 
+                 T 0, 870 
+                 T 100, 870 
+                 T 200, 870 
+                 T 300, 870" 
+              fill="none" stroke="#EF4444" stroke-width="16" stroke-linecap="round" />
+      </g>
+    </g>
+
+    <!-- ACTIVE DESTRUCTION / ANTIMATTER WAVE (Sky Blue - Inside/Cancelling) -->
+    <!-- Represents active phase inversion countering the noise -->
+    <g opacity="0.85">
+      <path d="M 380, 870 
+               Q 430, 970 480, 870 
+               T 580, 870 
+               T 680, 870" 
+            fill="none" stroke="#38BDF8" stroke-width="12" stroke-linecap="round" stroke-dasharray="16 8" />
+    </g>
+
+    <!-- ENERGY BURST / ERASURE SPARKS (Center point of collision) -->
+    <g transform="translate(390, 870)">
+      <circle cx="0" cy="0" r="15" fill="#10B981" stroke="#1A1A1A" stroke-width="6" />
+      <line x1="-30" y1="-30" x2="-15" y2="-15" stroke="#1A1A1A" stroke-width="6" stroke-linecap="round" />
+      <line x1="30" y1="30" x2="15" y2="15" stroke="#1A1A1A" stroke-width="6" stroke-linecap="round" />
+      <line x1="-30" y1="30" x2="-15" y2="15" stroke="#1A1A1A" stroke-width="6" stroke-linecap="round" />
+      <line x1="30" y1="-30" x2="15" y2="-15" stroke="#1A1A1A" stroke-width="6" stroke-linecap="round" />
+    </g>
+
+    <!-- FOCUS / ACTION ANCHORS (Minimal diagram indicators) -->
+    <!-- Top-left indicator bracket -->
+    <path d="M 80, 360 L 80, 320 L 120, 320" fill="none" stroke="#1A1A1A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+    <!-- Bottom-right indicator bracket -->
+    <path d="M 1000, 1380 L 1000, 1420 L 960, 1420" fill="none" stroke="#1A1A1A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+
+  </svg>
+</div>
+</body>
+</html>

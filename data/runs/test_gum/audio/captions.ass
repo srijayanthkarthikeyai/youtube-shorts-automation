@@ -1,0 +1,41 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: ShortsCap,Arial,74,&H00FFFFFF,&H0000FFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,6,2,2,60,60,340,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.10,0:00:00.81,ShortsCap,,0,0,0,,You are chewing
+Dialogue: 0,0:00:00.82,0:00:01.62,ShortsCap,,0,0,0,,on tree sap
+Dialogue: 0,0:00:01.64,0:00:02.60,ShortsCap,,0,0,0,,right now and
+Dialogue: 0,0:00:02.61,0:00:03.48,ShortsCap,,0,0,0,,you probably had
+Dialogue: 0,0:00:03.49,0:00:04.90,ShortsCap,,0,0,0,,no idea Deep
+Dialogue: 0,0:00:04.91,0:00:05.60,ShortsCap,,0,0,0,,in the tropical
+Dialogue: 0,0:00:05.61,0:00:07.25,ShortsCap,,0,0,0,,jungle expert harvesters
+Dialogue: 0,0:00:07.26,0:00:08.35,ShortsCap,,0,0,0,,make zigzag cuts
+Dialogue: 0,0:00:08.36,0:00:09.15,ShortsCap,,0,0,0,,into the bark
+Dialogue: 0,0:00:09.50,0:00:10.35,ShortsCap,,0,0,0,,A milky white
+Dialogue: 0,0:00:10.36,0:00:11.36,ShortsCap,,0,0,0,,liquid called chicle
+Dialogue: 0,0:00:11.38,0:00:12.46,ShortsCap,,0,0,0,,slowly bleeds out
+Dialogue: 0,0:00:12.47,0:00:12.89,ShortsCap,,0,0,0,,of the tree
+Dialogue: 0,0:00:12.90,0:00:14.68,ShortsCap,,0,0,0,,trunks Workers collect
+Dialogue: 0,0:00:14.69,0:00:15.80,ShortsCap,,0,0,0,,this natural latex
+Dialogue: 0,0:00:15.82,0:00:16.44,ShortsCap,,0,0,0,,and boil it
+Dialogue: 0,0:00:16.45,0:00:17.18,ShortsCap,,0,0,0,,down until it
+Dialogue: 0,0:00:17.19,0:00:18.74,ShortsCap,,0,0,0,,thickens This turns
+Dialogue: 0,0:00:18.75,0:00:19.60,ShortsCap,,0,0,0,,the sticky sap
+Dialogue: 0,0:00:19.61,0:00:20.40,ShortsCap,,0,0,0,,into a solid
+Dialogue: 0,0:00:20.65,0:00:21.82,ShortsCap,,0,0,0,,rubbery gum base
+Dialogue: 0,0:00:22.17,0:00:23.26,ShortsCap,,0,0,0,,Factories mix in
+Dialogue: 0,0:00:23.27,0:00:24.78,ShortsCap,,0,0,0,,sweet sugar refreshing
+Dialogue: 0,0:00:24.80,0:00:25.81,ShortsCap,,0,0,0,,mint oils and
+Dialogue: 0,0:00:25.82,0:00:28.23,ShortsCap,,0,0,0,,softeners Finally machines
+Dialogue: 0,0:00:28.24,0:00:29.04,ShortsCap,,0,0,0,,slice and wrap
+Dialogue: 0,0:00:29.05,0:00:29.79,ShortsCap,,0,0,0,,the pieces so
+Dialogue: 0,0:00:29.80,0:00:30.34,ShortsCap,,0,0,0,,they are ready
+Dialogue: 0,0:00:30.35,0:00:30.90,ShortsCap,,0,0,0,,to chew

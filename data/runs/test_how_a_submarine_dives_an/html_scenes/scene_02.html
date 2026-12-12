@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #F5F0E6;
+    font-family: system-ui, sans-serif;
+  }
+  .stage {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+  }
+  /* Background grid pattern */
+  .bg-grid {
+    position: absolute;
+    top: 0; left: 0; width: 1080px; height: 1920px;
+    background-image: 
+      linear-gradient(to right, rgba(26,26,26,0.04) 2px, transparent 2px),
+      linear-gradient(to bottom, rgba(26,26,26,0.04) 2px, transparent 2px);
+    background-size: 60px 60px;
+  }
+  /* Waterline separator */
+  .waterline-container {
+    position: absolute;
+    top: 320px;
+    left: 0;
+    width: 1080px;
+    height: 1100px;
+    pointer-events: none;
+  }
+  svg {
+    width: 1080px;
+    height: 1920px;
+    display: block;
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="bg-grid"></div>
+  <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- Drop Shadow Filter -->
+      <filter id="drop-shadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="12" stdDeviation="0" flood-color="#1A1A1A" flood-opacity="1"/>
+      </filter>
+      <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur stdDeviation="8" result="blur" />
+        <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+      </filter>
+
+      <!-- Water pattern clip -->
+      <clipPath id="water-clip">
+        <rect x="0" y="550" width="1080" height="870" />
+      </clipPath>
+    </defs>
+
+    <!-- STAGE BACKGROUND & WATER -->
+    <!-- Sky area -->
+    <rect x="0" y="320" width="1080" height="230" fill="#E2ECE9" />
+    
+    <!-- Water area -->
+    <g clip-path="url(#water-clip)">
+      <rect x="0" y="550" width="1080" height="870" fill="#38BDF8" fill-opacity="0.15" />
+      
+      <!-- Animated Water Surface Line -->
+      <path d="M 0 550 Q 135 535, 270 550 T 540 550 T 810 550 T 1080 550 L 1080 1420 L 0 1420 Z" fill="#38BDF8" fill-opacity="0.3">
+        <animate attributeName="d" 
+          values="M 0 550 Q 135 535, 270 550 T 540 550 T 810 550 T 1080 550 L 1080 1420 L 0 1420 Z;
+                  M 0 550 Q 135 565, 270 550 T 540 550 T 810 550 T 1080 550 L 1080 1420 L 0 1420 Z;
+                  M 0 550 Q 135 535, 270 550 T 540 550 T 810 550 T 1080 550 L 1080 1420 L 0 1420 Z" 
+          dur="3s" repeatCount="indefinite" />
+      </path>
+
+      <!-- Bubbles rising continuously -->
+      <circle cx="350" cy="1100" r="8" fill="#FFF" stroke="#1A1A1A" stroke-width="4">
+        <animate attributeName="cy" values="1200;700" dur="2.5s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="1;0" dur="2.5s" repeatCount="indefinite" />
+      </circle>
+      <circle cx="730" cy="1250" r="12" fill="#FFF" stroke="#1A1A1A" stroke-width="4">
+        <animate attributeName="cy" values="1300;750" dur="3.2s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="1;0" dur="3.2s" repeatCount="indefinite" />
+      </circle>
+      <circle cx="680" cy="1000" r="6" fill="#FFF" stroke="#1A1A1A" stroke-width="3">
+        <animate attributeName="cy" values="1150;650" dur="2s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="1;0" dur="2s" repeatCount="indefinite" />
+      </circle>
+    </g>
+
+    <!-- Water Surface Line (Static crisp border) -->
+    <line x1="0" y1="550" x2="1080" y2="550" stroke="#1A1A1A" stroke-width="6" />
+
+    <!-- CENTRAL SUBMARINE GROUP (Y-centered around 870) -->
+    <g id="submarine" transform="translate(0, 0)">
+      <animateTransform attributeName="transform" type="translate" 
+        values="0 -15; 0 15; 0 -15" 
+        dur="4s" repeatCount="indefinite" additive="sum" />
+
+      <!-- SUBMARINE HULL STRUCTURE -->
+      <!-- Drop shadow base for hull -->
+      <g filter="url(#drop-shadow)">
+        
+        <!-- Outer Hull Body -->
+        <g>
+          <!-- Main Cylinder + Rounded Bow & Stern -->
+          <path d="M 260 770 
+                   L 820 770 
+                   C 940 770, 940 970, 820 970 
+                   L 260 970 
+                   C 140 970, 140 770, 260 770 Z" 
+                fill="#64748B" stroke="#1A1A1A" stroke-width="8" />
+
+          <!-- Sail / Conning Tower -->
+          <path d="M 480 770 
+                   L 510 650 
+                   C 515 635, 530 630, 545 630 
+                   L 610 630 
+                   C 625 630, 635 640, 635 650 
+                   L 660 770 Z" 
+                fill="#64748B" stroke="#1A1A1A" stroke-width="8" />
+
+          <!-- Periscope -->
+          <path d="M 560 630 L 560 580 L 590 580" fill="none" stroke="#1A1A1A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="590" cy="580" r="8" fill="#F59E0B" stroke="#1A1A1A" stroke-width="6" />
+
+          <!-- Propeller at Stern -->
+          <g>
+            <rect x="110" y="845" width="30" height="80" rx="8" fill="#F59E0B" stroke="#1A1A1A" stroke-width="6" />
+            <path d="M 125 830 L 100 780 L 150 780 Z" fill="#EF4444" stroke="#1A1A1A" stroke-width="6" />
+            <path d="M 125 940 L 100 990 L 150 990 Z" fill="#EF4444" stroke="#1A1A1A" stroke-width="6" />
+            <!-- Spin animation for propeller lines -->
+            <animateTransform attributeName="transform" type="rotate" from="0 125 885" to="360 125 885" dur="1s" repeatCount="indefinite" />
+          </g>
+        </g>
+
+      </g> <!-- End of Hull Drop Shadow Group -->
+
+
+      <!-- CUTAWAY INTERIOR & BALLAST TANKS (The Core Subject) -->
+      <g>
+        <!-- Inner Pressure Hull Cutaway Mask/Window frame -->
+        <!-- Forward Ballast Tank -->
+        <rect x="730" y="795" width="120" height="150" rx="20" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="6" />
+        
+        <!-- Aft Ballast Tank -->
+        <rect x="230" y="795" width="120" height="150" rx="20" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="6" />
+
+        <!-- Center Control Room (Warm amber tech glow) -->
+        <rect x="380" y="795" width="320" height="150" rx="10" fill="#FFF9ED" stroke="#1A1A1A" stroke-width="6" />
+        <!-- Control room detail lines -->
+        <line x1="450" y1="795" x2="450" y2="945" stroke="#1A1A1A" stroke-width="4" stroke-dasharray="8 8" />
+        <line x1="630" y1="795" x2="630" y2="945" stroke="#1A1A1A" stroke-width="4" stroke-dasharray="8 8" />
+        <circle cx="540" cy="870" r="25" fill="#F59E0B" stroke="#1A1A1A" stroke-width="6" />
+        <line x1="515" y1="870" x2="565" y2="870" stroke="#1A1A1A" stroke-width="6" />
+
+        <!-- WATER FILLING ANIMATION INSIDE BALLAST TANKS -->
+        <!-- Forward Tank Water Filling -->
+        <g clip-path="url(#forward-tank-clip)">
+          <clipPath id="forward-tank-clip">
+            <rect x="732" y="797" width="116" height="146" rx="18" />
+          </clipPath>
+          <rect x="730" y="945" width="120" height="150" fill="#38BDF8">
+            <animate attributeName="y" values="945; 820; 820; 945" keyTimes="0; 0.4; 0.7; 1" dur="4.44s" repeatCount="indefinite" />
+          </rect>
+        </g>
+
+        <!-- Aft Tank Water Filling -->
+        <g clip-path="url(#aft-tank-clip)">
+          <clipPath id="aft-tank-clip">
+            <rect x="232" y="797" width="116" height="146" rx="18" />
+          </clipPath>
+          <rect x="230" y="945" width="120" height="150" fill="#38BDF8">
+            <animate attributeName="y" values="945; 820; 820; 945" keyTimes="0; 0.4; 0.7; 1" dur="4.44s" repeatCount="indefinite" />
+          </rect>
+        </g>
+
+        <!-- Tank Vents / Valves (Top) -->
+        <rect x="770" y="775" width="40" height="25" fill="#EF4444" stroke="#1A1A1A" stroke-width="6" />
+        <rect x="270" y="775" width="40" height="25" fill="#EF4444" stroke="#1A1A1A" stroke-width="6" />
+
+        <!-- Water Flow Intake Arrows (Animated entering bottom hull) -->
+        <!-- Forward intake arrow -->
+        <g>
+          <path d="M 790 980 L 790 950" fill="none" stroke="#38BDF8" stroke-width="8" stroke-linecap="round" />
+          <path d="M 775 965 L 790 945 L 805 965" fill="none" stroke="#38BDF8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+          <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.3;0.4;1" dur="4.44s" repeatCount="indefinite" />
+        </g>
+        <!-- Aft intake arrow -->
+        <g>
+          <path d="M 290 980 L 290 950" fill="none" stroke="#38BDF8" stroke-width="8" stroke-linecap="round" />
+          <path d="M 275 965 L 290 945 L 305 965" fill="none" stroke="#38BDF8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+          <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.3;0.4;1" dur="4.44s" repeatCount="indefinite" />
+        </g>
+
+        <!-- Air Bubble Exhaust Arrows (Venting out top during surfacing phase) -->
+        <g>
+          <path d="M 790 760 L 790 730" fill="none" stroke="#10B981" stroke-width="8" stroke-linecap="round" />
+          <path d="M 775 745 L 790 725 L 805 745" fill="none" stroke="#10B981" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+          <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.6;0.7;0.9;1" dur="4.44s" repeatCount="indefinite" />
+        </g>
+        <g>
+          <path d="M 290 760 L 290 730" fill="none" stroke="#10B981" stroke-width="8" stroke-linecap="round" />
+          <path d="M 275 745 L 290 725 L 305 745" fill="none" stroke="#10B981" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+          <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.6;0.7;0.9;1" dur="4.44s" repeatCount="indefinite" />
+        </g>
+
+      </g> <!-- End of Cutaway & Ballast Group -->
+
+    </g> <!-- End of Submarine Group -->
+
+
+    <!-- TECHNICAL HUD / CALLOUT BRACKETS (Focusing on Ballast Tanks) -->
+    <g transform="translate(0, 0)">
+      <!-- Forward Tank Bracket -->
+      <path d="M 720 765 L 710 765 L 710 965 L 720 965" fill="none" stroke="#1A1A1A" stroke-width="5" stroke-dasharray="10 10" />
+      <circle cx="710" cy="865" r="6" fill="#F59E0B" stroke="#1A1A1A" stroke-width="4" />
+
+      <!-- Aft Tank Bracket -->
+      <path d="M 360 765 L 370 765 L 370 965 L 360 965" fill="none" stroke="#1A1A1A" stroke-width="5" stroke-dasharray="10 10" />
+      <circle cx="370" cy="865" r="6" fill="#F59E0B" stroke="#1A1A1A" stroke-width="4" />
+
+      <!-- Pulsing Focus Rings on Ballast Tanks -->
+      <rect x="725" y="790" width="130" height="160" rx="24" fill="none" stroke="#EF4444" stroke-width="6" opacity="0.8">
+        <animate attributeName="transform" type="scale" values="1; 1.03; 1" 
+                 transform-origin="790 870" dur="2s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0.8; 0; 0.8" dur="2s" repeatCount="indefinite" />
+      </rect>
+      
+      <rect x="225" y="790" width="130" height="160" rx="24" fill="none" stroke="#EF4444" stroke-width="6" opacity="0.8">
+        <animate attributeName="transform" type="scale" values="1; 1.03; 1" 
+                 transform-origin="290 870" dur="2s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0.8; 0; 0.8" dur="2s" repeatCount="indefinite" />
+      </rect>
+    </g>
+
+    <!-- FOREGROUND DEPTH PARTICLES (Floating ambient plankton/bubbles) -->
+    <g fill="#1A1A1A" opacity="0.2">
+      <circle cx="150" cy="1200" r="5" />
+      <circle cx="920" cy="1150" r="8" />
+      <circle cx="850" cy="650" r="4" />
+      <circle cx="200" cy="680" r="6" />
+    </g>
+
+  </svg>
+</div>
+</body>
+</html>

@@ -1,0 +1,108 @@
+{
+  "job_id": "job_20261212_3b8039",
+  "topic": "Why a mechanical watch never needs a battery",
+  "style_preset": "2d_blueprint",
+  "aspect_ratio": "9:16",
+  "hook": "Ever wonder how a luxury watch ticks forever without a single battery?",
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Ever wonder how a luxury watch ticks forever without a single battery?",
+      "visual_prompt": "A stylish mechanical wristwatch floating in mid-air, glowing slightly, clean 2D cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern YouTube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, vertical 9:16 framing, no text or letters inside the image.",
+      "camera_motion": "slow_push_in",
+      "callout_text": "NO BATTERY",
+      "sfx_cue": "whoosh",
+      "audio_duration_sec": 3.6,
+      "keyframe_path": null,
+      "clip_path": "C:\\Users\\karthikeya\\OneDrive\\Desktop\\projects\\youtube-shorts-automation\\data\\runs\\job_20261212_3b8039\\clips\\scene_01.mp4"
+    },
+    {
+      "id": 2,
+      "narration": "Look inside and you won't find a single wire or microchip.",
+      "visual_prompt": "The transparent back of a watch showing empty space with no wires or electronics, clean 2D cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern YouTube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, vertical 9:16 framing, no text or letters inside the image.",
+      "camera_motion": "pan_left",
+      "callout_text": null,
+      "sfx_cue": "pop",
+      "audio_duration_sec": 3.144,
+      "keyframe_path": null,
+      "clip_path": "C:\\Users\\karthikeya\\OneDrive\\Desktop\\projects\\youtube-shorts-automation\\data\\runs\\job_20261212_3b8039\\clips\\scene_02.mp4"
+    },
+    {
+      "id": 3,
+      "narration": "Instead, it is powered entirely by a tightly wound metal ribbon.",
+      "visual_prompt": "A tightly coiled shiny metal spring ribbon resting on a clean surface, clean 2D cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern YouTube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, vertical 9:16 framing, no text or letters inside the image.",
+      "camera_motion": "macro_zoom",
+      "callout_text": "MAINSPRING",
+      "sfx_cue": "whoosh",
+      "audio_duration_sec": 3.624,
+      "keyframe_path": null,
+      "clip_path": "C:\\Users\\karthikeya\\OneDrive\\Desktop\\projects\\youtube-shorts-automation\\data\\runs\\job_20261212_3b8039\\clips\\scene_03.mp4"
+    },
+    {
+      "id": 4,
+      "narration": "As you move your wrist, a heavy half-circle weight swings back and forth.",
+      "visual_prompt": "A semicircular metal rotor weight pivoting inside a watch mechanism, clean 2D cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern YouTube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, vertical 9:16 framing, no text or letters inside the image.",
+      "camera_motion": "pan_right",
+      "callout_text": null,
+      "sfx_cue": "pop",
+      "audio_duration_sec": 3.36,
+      "keyframe_path": null,
+      "clip_path": "C:\\Users\\karthikeya\\OneDrive\\Desktop\\projects\\youtube-shorts-automation\\data\\runs\\job_20261212_3b8039\\clips\\scene_04.mp4"
+    },
+    {
+      "id": 5,
+      "narration": "Gravity pulls that spinning weight down, twisting the metal spring tighter and tighter.",
+      "visual_prompt": "A simple gravity arrow pulling down on a rotating metal gear wheel, clean 2D cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern YouTube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, vertical 9:16 framing, no text or letters inside the image.",
+      "camera_motion": "slow_push_in",
+      "callout_text": "GRAVITY",
+      "sfx_cue": "whoosh",
+      "audio_duration_sec": 3.984,
+      "keyframe_path": null,
+      "clip_path": "C:\\Users\\karthikeya\\OneDrive\\Desktop\\projects\\youtube-shorts-automation\\data\\runs\\job_20261212_3b8039\\clips\\scene_05.mp4"
+    },
+    {
+      "id": 6,
+      "narration": "Stored energy then slowly pushes through a complex chain of tiny brass gears.",
+      "visual_prompt": "Three interlocking brass watch gears slowly rotating together, clean 2D cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern YouTube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, vertical 9:16 framing, no text or letters inside the image.",
+      "camera_motion": "pan_left",
+      "callout_text": null,
+      "sfx_cue": "pop",
+      "audio_duration_sec": 4.2,
+      "keyframe_path": null,
+      "clip_path": "C:\\Users\\karthikeya\\OneDrive\\Desktop\\projects\\youtube-shorts-automation\\data\\runs\\job_20261212_3b8039\\clips\\scene_06.mp4"
+    },
+    {
+      "id": 7,
+      "narration": "An escape wheel acts like a tiny turnstile, releasing power in precise pulses.",
+      "visual_prompt": "A small star-shaped escape wheel interacting with a tiny anchor lever, clean 2D cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern YouTube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, vertical 9:16 framing, no text or letters inside the image.",
+      "camera_motion": "macro_zoom",
+      "callout_text": "ESCAPE",
+      "sfx_cue": "whoosh",
+      "audio_duration_sec": 4.368,
+      "keyframe_path": null,
+      "clip_path": "C:\\Users\\karthikeya\\OneDrive\\Desktop\\projects\\youtube-shorts-automation\\data\\runs\\job_20261212_3b8039\\clips\\scene_07.mp4"
+    },
+    {
+      "id": 8,
+      "narration": "Every swing of your arm recharges the watch so it runs forever.",
+      "visual_prompt": "A human arm wearing a ticking wristwatch making a gentle waving motion, clean 2D cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern YouTube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, vertical 9:16 framing, no text or letters inside the image.",
+      "camera_motion": "static_cutaway",
+      "callout_text": null,
+      "sfx_cue": "pop",
+      "audio_duration_sec": 3.096,
+      "keyframe_path": null,
+      "clip_path": "C:\\Users\\karthikeya\\OneDrive\\Desktop\\projects\\youtube-shorts-automation\\data\\runs\\job_20261212_3b8039\\clips\\scene_08.mp4"
+    }
+  ],
+  "metadata": {
+    "title": "Why A Mechanical Watch Never Needs A Battery",
+    "description": "Discover the ingenious physics and engineering behind self-winding mechanical watches that run entirely without electricity or batteries.",
+    "tags": [
+      "watches",
+      "engineering",
+      "physics",
+      "mechanics",
+      "howitworks"
+    ]
+  }
+}

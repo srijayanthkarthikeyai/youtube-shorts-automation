@@ -1,0 +1,97 @@
+{
+  "job_id": "test_gum",
+  "topic": "How chewing gum is made from tree sap",
+  "style_preset": "3d_explainer",
+  "aspect_ratio": "9:16",
+  "hook": "You are chewing on tree sap right now, and you probably had no idea.",
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "You are chewing on tree sap right now, and you probably had no idea.",
+      "visual_prompt": "Stylized 3D Pixar-like CGI educational animation, bright studio lighting, macro close-ups, clean 3D cross-section cutaways, vertical 9:16 framing, no text or letters inside the image, showing a vibrant green sapodilla tree in a lush tropical rainforest.",
+      "camera_motion": "slow_push_in",
+      "callout_text": "TREE SAP",
+      "sfx_cue": "whoosh",
+      "audio_duration_sec": 4.5,
+      "keyframe_path": "data\\runs\\test_gum\\keyframes\\scene_01.png",
+      "clip_path": "data\\runs\\test_gum\\clips\\scene_01.mp4"
+    },
+    {
+      "id": 2,
+      "narration": "Deep in the tropical jungle, expert harvesters make zigzag cuts into the bark.",
+      "visual_prompt": "Stylized 3D Pixar-like CGI educational animation, bright studio lighting, macro close-ups, clean 3D cross-section cutaways, vertical 9:16 framing, no text or letters inside the image, showing a close-up of a friendly 3D worker making cuts on tree bark.",
+      "camera_motion": "pan_left",
+      "callout_text": "HARVESTING",
+      "sfx_cue": "pop",
+      "audio_duration_sec": 4.9,
+      "keyframe_path": "data\\runs\\test_gum\\keyframes\\scene_02.png",
+      "clip_path": "data\\runs\\test_gum\\clips\\scene_02.mp4"
+    },
+    {
+      "id": 3,
+      "narration": "A milky white liquid called chicle slowly bleeds out of the tree trunks.",
+      "visual_prompt": "Stylized 3D Pixar-like CGI educational animation, bright studio lighting, macro close-ups, clean 3D cross-section cutaways, vertical 9:16 framing, no text or letters inside the image, showing thick white sap dripping slowly down textured bark into a small cup.",
+      "camera_motion": "macro_zoom",
+      "callout_text": "CHICLE SAP",
+      "sfx_cue": "drip",
+      "audio_duration_sec": 4.33,
+      "keyframe_path": "data\\runs\\test_gum\\keyframes\\scene_03.png",
+      "clip_path": "data\\runs\\test_gum\\clips\\scene_03.mp4"
+    },
+    {
+      "id": 4,
+      "narration": "Workers collect this natural latex and boil it down until it thickens.",
+      "visual_prompt": "Stylized 3D Pixar-like CGI educational animation, bright studio lighting, macro close-ups, clean 3D cross-section cutaways, vertical 9:16 framing, no text or letters inside the image, showing bubbling white liquid in a large metallic boiling cauldron.",
+      "camera_motion": "static_cutaway",
+      "callout_text": "BOILING",
+      "sfx_cue": "bubble",
+      "audio_duration_sec": 4.31,
+      "keyframe_path": "data\\runs\\test_gum\\keyframes\\scene_04.png",
+      "clip_path": "data\\runs\\test_gum\\clips\\scene_04.mp4"
+    },
+    {
+      "id": 5,
+      "narration": "This turns the sticky sap into a solid, rubbery gum base.",
+      "visual_prompt": "Stylized 3D Pixar-like CGI educational animation, bright studio lighting, macro close-ups, clean 3D cross-section cutaways, vertical 9:16 framing, no text or letters inside the image, showing a block of rubbery golden-brown gum base cooling down.",
+      "camera_motion": "pan_right",
+      "callout_text": "GUM BASE",
+      "sfx_cue": "thud",
+      "audio_duration_sec": 4.03,
+      "keyframe_path": "data\\runs\\test_gum\\keyframes\\scene_05.png",
+      "clip_path": "data\\runs\\test_gum\\clips\\scene_05.mp4"
+    },
+    {
+      "id": 6,
+      "narration": "Factories mix in sweet sugar, refreshing mint oils, and softeners.",
+      "visual_prompt": "Stylized 3D Pixar-like CGI educational animation, bright studio lighting, macro close-ups, clean 3D cross-section cutaways, vertical 9:16 framing, no text or letters inside the image, showing giant industrial rollers blending white powder and green mint leaves into a smooth sheet.",
+      "camera_motion": "slow_push_in",
+      "callout_text": "MIXING FLAVOR",
+      "sfx_cue": "whir",
+      "audio_duration_sec": 4.78,
+      "keyframe_path": "data\\runs\\test_gum\\keyframes\\scene_06.png",
+      "clip_path": "data\\runs\\test_gum\\clips\\scene_06.mp4"
+    },
+    {
+      "id": 7,
+      "narration": "Finally, machines slice and wrap the pieces so they are ready to chew.",
+      "visual_prompt": "Stylized 3D Pixar-like CGI educational animation, bright studio lighting, macro close-ups, clean 3D cross-section cutaways, vertical 9:16 framing, no text or letters inside the image, showing shiny silver foil wrapping around colorful sticks of gum on a fast conveyor belt.",
+      "camera_motion": "pan_left",
+      "callout_text": "FINAL PACK",
+      "sfx_cue": "ding",
+      "audio_duration_sec": 4.3,
+      "keyframe_path": "data\\runs\\test_gum\\keyframes\\scene_07.png",
+      "clip_path": "data\\runs\\test_gum\\clips\\scene_07.mp4"
+    }
+  ],
+  "metadata": {
+    "title": "How Chewing Gum Is Made From Tree Sap",
+    "description": "Discover the wild origin of chewing gum! From tropical rainforest trees to factory assembly lines, see how chicle sap becomes your favorite minty treat.",
+    "tags": [
+      "science",
+      "education",
+      "howitsmade",
+      "gum",
+      "animation"
+    ]
+  }
+}

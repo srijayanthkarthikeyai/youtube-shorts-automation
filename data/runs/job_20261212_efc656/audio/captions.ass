@@ -1,0 +1,51 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: ShortsCap,Arial,74,&H00FFFFFF,&H0000FFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,6,2,2,60,60,340,1
+Style: Callout,Arial,86,&H0000E5FF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,2,0,1,8,3,8,80,80,280,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.10,0:00:00.79,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}Ever noticed that
+Dialogue: 0,0:00:00.80,0:00:01.45,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}tiny hole in
+Dialogue: 0,0:00:01.46,0:00:02.30,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}your airplane window
+Dialogue: 0,0:00:02.72,0:00:03.51,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}It actually keeps
+Dialogue: 0,0:00:03.52,0:00:04.05,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}you safe at
+Dialogue: 0,0:00:04.06,0:00:04.96,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}thirty five thousand
+Dialogue: 0,0:00:04.97,0:00:06.55,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}feet Commercial airplane
+Dialogue: 0,0:00:06.56,0:00:07.32,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}windows are made
+Dialogue: 0,0:00:07.33,0:00:07.96,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}of three thick
+Dialogue: 0,0:00:07.97,0:00:09.53,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}acrylic layers Inside
+Dialogue: 0,0:00:09.54,0:00:10.12,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}the cabin the
+Dialogue: 0,0:00:10.13,0:00:10.93,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}air pressure stays
+Dialogue: 0,0:00:10.94,0:00:11.92,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}comfortable and high
+Dialogue: 0,0:00:12.34,0:00:13.18,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}Outside the plane
+Dialogue: 0,0:00:13.20,0:00:13.78,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}the air pressure
+Dialogue: 0,0:00:13.79,0:00:14.50,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}drops to almost
+Dialogue: 0,0:00:14.51,0:00:15.80,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}nothing This creates
+Dialogue: 0,0:00:15.81,0:00:16.55,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}a massive force
+Dialogue: 0,0:00:16.56,0:00:17.32,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}pushing outward on
+Dialogue: 0,0:00:17.33,0:00:18.34,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}the glass The
+Dialogue: 0,0:00:18.35,0:00:19.24,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}outer pane handles
+Dialogue: 0,0:00:19.25,0:00:19.78,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}all this heavy
+Dialogue: 0,0:00:19.79,0:00:20.77,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}load from outside
+Dialogue: 0,0:00:21.20,0:00:21.85,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}The tiny hole
+Dialogue: 0,0:00:21.86,0:00:22.55,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}lets air flow
+Dialogue: 0,0:00:22.57,0:00:23.32,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}between the inner
+Dialogue: 0,0:00:23.33,0:00:24.03,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}and middle panes
+Dialogue: 0,0:00:24.46,0:00:25.00,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}So the middle
+Dialogue: 0,0:00:25.01,0:00:25.69,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}pane acts as
+Dialogue: 0,0:00:25.70,0:00:26.51,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}a backup safety
+Dialogue: 0,0:00:26.52,0:00:27.74,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}shield That tiny
+Dialogue: 0,0:00:27.75,0:00:28.30,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}hole is the
+Dialogue: 0,0:00:28.35,0:00:28.99,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}only reason your
+Dialogue: 0,0:00:29.00,0:00:29.94,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}flight stays safe
+Dialogue: 1,0:00:00.30,0:00:02.47,Callout,,0,0,0,,{\fscx0\fscy0\t(0,180,\fscx112\fscy112)\t(180,280,\fscx100\fscy100)}TINY HOLE
+Dialogue: 1,0:00:05.84,0:00:08.90,Callout,,0,0,0,,{\fscx0\fscy0\t(0,180,\fscx112\fscy112)\t(180,280,\fscx100\fscy100)}THREE LAYERS
+Dialogue: 1,0:00:21.40,0:00:24.21,Callout,,0,0,0,,{\fscx0\fscy0\t(0,180,\fscx112\fscy112)\t(180,280,\fscx100\fscy100)}AIR FLOW
+Dialogue: 1,0:00:24.66,0:00:27.04,Callout,,0,0,0,,{\fscx0\fscy0\t(0,180,\fscx112\fscy112)\t(180,280,\fscx100\fscy100)}SAFE SHIELD

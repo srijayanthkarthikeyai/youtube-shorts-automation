@@ -1,0 +1,119 @@
+{
+  "job_id": "test_why_airplane_wings_gener",
+  "topic": "Why airplane wings generate lift",
+  "style_preset": "2d_blueprint",
+  "aspect_ratio": "9:16",
+  "hook": "Ever wonder how a heavy metal tube actually stays up in the sky?",
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Ever wonder how a heavy metal tube actually stays up in the sky?",
+      "visual_prompt": "A giant commercial airplane flying through a bright blue sky, angled upward slightly, viewed from the side. Clean 2D cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern YouTube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, vertical 9:16 framing, no text or letters inside the image.",
+      "camera_motion": "slow_push_in",
+      "callout_text": null,
+      "sfx_cue": "whoosh",
+      "audio_duration_sec": 3.312,
+      "keyframe_path": null,
+      "clip_path": "data\\runs\\test_why_airplane_wings_gener\\clips\\scene_01.mp4"
+    },
+    {
+      "id": 2,
+      "narration": "It all comes down to the special shape of the airplane wing.",
+      "visual_prompt": "A cross-section of an airplane wing shaped like an airfoil, floating in the center of the frame. Clean 2D cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern YouTube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, vertical 9:16 framing, no text or letters inside the image.",
+      "camera_motion": "pan_left",
+      "callout_text": "AIRFOIL SHAPE",
+      "sfx_cue": "pop",
+      "audio_duration_sec": 2.808,
+      "keyframe_path": null,
+      "clip_path": "data\\runs\\test_why_airplane_wings_gener\\clips\\scene_02.mp4"
+    },
+    {
+      "id": 3,
+      "narration": "As the plane moves forward, air rushes directly toward the wing.",
+      "visual_prompt": "Straight parallel blue lines representing wind flowing horizontally toward the left side of a wing cross-section. Clean 2D cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern YouTube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, vertical 9:16 framing, no text or letters inside the image.",
+      "camera_motion": "macro_zoom",
+      "callout_text": null,
+      "sfx_cue": "whoosh",
+      "audio_duration_sec": 3.24,
+      "keyframe_path": null,
+      "clip_path": "data\\runs\\test_why_airplane_wings_gener\\clips\\scene_03.mp4"
+    },
+    {
+      "id": 4,
+      "narration": "The wing splits the oncoming airflow into two separate paths.",
+      "visual_prompt": "Parallel blue airflow lines splitting cleanly, with one stream going over the curved top and one going under the flat bottom. Clean 2D cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern YouTube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, vertical 9:16 framing, no text or letters inside the image.",
+      "camera_motion": "static_cutaway",
+      "callout_text": null,
+      "sfx_cue": null,
+      "audio_duration_sec": 3.384,
+      "keyframe_path": null,
+      "clip_path": "data\\runs\\test_why_airplane_wings_gener\\clips\\scene_04.mp4"
+    },
+    {
+      "id": 5,
+      "narration": "Because of the curved top, air rushing over must move much faster.",
+      "visual_prompt": "Curved blue airflow lines speeding up and bending tightly over the top hump of the wing shape. Clean 2D cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern YouTube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, vertical 9:16 framing, no text or letters inside the image.",
+      "camera_motion": "pan_right",
+      "callout_text": "FASTER TOP",
+      "sfx_cue": "whoosh",
+      "audio_duration_sec": 3.336,
+      "keyframe_path": null,
+      "clip_path": "data\\runs\\test_why_airplane_wings_gener\\clips\\scene_05.mp4"
+    },
+    {
+      "id": 6,
+      "narration": "Fast moving air creates lower pressure right above the wing surface.",
+      "visual_prompt": "A cluster of light blue translucent bubbles hovering closely above the top surface of the wing. Clean 2D cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern YouTube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, vertical 9:16 framing, no text or letters inside the image.",
+      "camera_motion": "slow_push_in",
+      "callout_text": null,
+      "sfx_cue": "pop",
+      "audio_duration_sec": 3.528,
+      "keyframe_path": null,
+      "clip_path": "data\\runs\\test_why_airplane_wings_gener\\clips\\scene_06.mp4"
+    },
+    {
+      "id": 7,
+      "narration": "Meanwhile, slower air underneath pushes up with much higher pressure.",
+      "visual_prompt": "Dense red airflow lines pressing firmly against the flat bottom side of the wing cross-section. Clean 2D cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern YouTube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, vertical 9:16 framing, no text or letters inside the image.",
+      "camera_motion": "macro_zoom",
+      "callout_text": "HIGH PRESSURE",
+      "sfx_cue": "whoosh",
+      "audio_duration_sec": 3.552,
+      "keyframe_path": null,
+      "clip_path": "data\\runs\\test_why_airplane_wings_gener\\clips\\scene_07.mp4"
+    },
+    {
+      "id": 8,
+      "narration": "This massive difference in pressure forces the entire wing upward.",
+      "visual_prompt": "A bold upward pointing vertical arrow glowing bright yellow underneath the center of the wing shape. Clean 2D cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern YouTube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, vertical 9:16 framing, no text or letters inside the image.",
+      "camera_motion": "static_cutaway",
+      "callout_text": "TOTAL LIFT",
+      "sfx_cue": "pop",
+      "audio_duration_sec": 3.36,
+      "keyframe_path": null,
+      "clip_path": "data\\runs\\test_why_airplane_wings_gener\\clips\\scene_08.mp4"
+    },
+    {
+      "id": 9,
+      "narration": "And that is how pressure differences keep massive planes flying high.",
+      "visual_prompt": "A full commercial airplane soaring upward into a sunny sky, framed perfectly in the center. Clean 2D cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern YouTube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, vertical 9:16 framing, no text or letters inside the image.",
+      "camera_motion": "pan_left",
+      "callout_text": null,
+      "sfx_cue": "whoosh",
+      "audio_duration_sec": 3.264,
+      "keyframe_path": null,
+      "clip_path": "data\\runs\\test_why_airplane_wings_gener\\clips\\scene_09.mp4"
+    }
+  ],
+  "metadata": {
+    "title": "Why Airplane Wings Generate Lift Explained",
+    "description": "Learn how air pressure and airfoil shapes work together to keep heavy airplanes flying in the sky.",
+    "tags": [
+      "science",
+      "physics",
+      "aviation",
+      "airplanes",
+      "education"
+    ]
+  }
+}

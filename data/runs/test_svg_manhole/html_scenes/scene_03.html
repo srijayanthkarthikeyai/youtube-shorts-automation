@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<title>Why Manhole Covers Are Round - Scene 3</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background-color: #F5F0E6;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  .scene-container {
+    width: 1080px;
+    height: 1920px;
+    position: relative;
+  }
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* CSS Keyframe Animations for 4.58s loop/sequence */
+  @keyframes lid-fall {
+    0% {
+      transform: translate(0px, 0px) rotate(0deg);
+      animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    30% {
+      transform: translate(-180px, 120px) rotate(-32deg);
+      animation-timing-function: ease-in;
+    }
+    100% {
+      transform: translate(-320px, 750px) rotate(-55deg);
+    }
+  }
+
+  @keyframes arrow-pulse {
+    0%, 100% { opacity: 0.3; transform: scale(0.98); }
+    50% { opacity: 1; transform: scale(1.02); }
+  }
+
+  @keyframes alert-scale {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+  }
+
+  @keyframes float-dust {
+    0% { transform: translateY(0px) scale(0.8); opacity: 0; }
+    50% { opacity: 0.8; }
+    100% { transform: translateY(-120px) scale(1.2); opacity: 0; }
+  }
+
+  .anim-lid {
+    animation: lid-fall 4.58s infinite;
+    transform-origin: 540px 650px;
+  }
+
+  .anim-arrow {
+    animation: arrow-pulse 1.2s infinite ease-in-out;
+    transform-origin: 360px 720px;
+  }
+
+  .anim-alert {
+    animation: alert-scale 1.5s infinite ease-in-out;
+    transform-origin: 540px 520px;
+  }
+
+  .dust-1 { animation: float-dust 2s infinite ease-out; animation-delay: 0.2s; }
+  .dust-2 { animation: float-dust 2.4s infinite ease-out; animation-delay: 0.8s; }
+  .dust-3 { animation: float-dust 1.8s infinite ease-out; animation-delay: 1.4s; }
+</style>
+</head>
+<body>
+
+<div class="scene-container">
+  <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <!-- Definitions for shadows and filters -->
+    <defs>
+      <!-- Drop Shadows -->
+      <filter id="drop-shadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="16" stdDeviation="0" flood-color="#1A1A1A" flood-opacity="0.15"/>
+      </filter>
+      <filter id="lid-shadow" x="-40%" y="-40%" width="180%" height="180%">
+        <feDropShadow dx="15" dy="25" stdDeviation="0" flood-color="#1A1A1A" flood-opacity="0.25"/>
+      </filter>
+      
+      <!-- Blueprint Grid Pattern -->
+      <pattern id="bg-grid" width="80" height="80" patternUnits="userSpaceOnUse">
+        <path d="M 80 0 L 0 0 0 80" fill="none" stroke="#E5DED0" stroke-width="2"/>
+      </pattern>
+    </defs>
+
+    <!-- Background Layer -->
+    <rect width="1080" height="1920" fill="#F5F0E6"/>
+    <rect width="1080" height="1920" fill="url(#bg-grid)" opacity="0.7"/>
+
+    <!-- SCENE CONTENT: Focused precisely in the vertical middle (320px to 1420px) -->
+    
+    <!-- Underground Depth / Manhole Interior (Darker Gradient/Fill) -->
+    <g transform="translate(0, 300)">
+      <!-- Ground cross-section surface -->
+      <path d="M 140 350 L 940 350 L 940 1000 L 140 1000 Z" fill="#EAE2D0" stroke="#1A1A1A" stroke-width="8" stroke-linejoin="round" filter="url(#drop-shadow)"/>
+      
+      <!-- Dirt texture / hatching -->
+      <path d="M 180 400 L 220 370 M 260 500 L 300 470 M 820 400 L 780 370 M 850 600 L 810 570 M 200 700 L 240 670 M 800 800 L 760 770" stroke="#D5CBB8" stroke-width="6" stroke-linecap="round"/>
+
+      <!-- Deep Shaft Hollow -->
+      <path d="M 380 350 L 380 950 C 380 980 400 1000 430 1000 L 650 1000 C 680 1000 700 980 700 950 L 700 350" fill="#2C3E50" stroke="#1A1A1A" stroke-width="8"/>
+      <!-- Shaft back wall shading -->
+      <rect x="420" y="350" width="240" height="650" fill="#1E293B"/>
+      
+      <!-- Pipe elements inside shaft -->
+      <path d="M 430 500 L 380 520" stroke="#64748B" stroke-width="12" stroke-linecap="round"/>
+      <path d="M 650 700 L 700 720" stroke="#64748B" stroke-width="12" stroke-linecap="round"/>
+
+      <!-- Falling Dust Particles -->
+      <g>
+        <circle cx="500" cy="500" r="8" fill="#F59E0B" class="dust-1" />
+        <circle cx="580" cy="650" r="12" fill="#38BDF8" class="dust-2" />
+        <circle cx="460" cy="800" r="6" fill="#EF4444" class="dust-3" />
+      </g>
+
+      <!-- Geometry / Danger Overlay (Dashed projection lines) -->
+      <g class="anim-arrow">
+        <!-- Diagonal slip trajectory line -->
+        <line x1="540" y1="350" x2="320" y2="750" stroke="#EF4444" stroke-width="6" stroke-dasharray="12 12" />
+        <!-- Arrowhead at danger zone -->
+        <path d="M 310 720 L 320 750 L 350 740" fill="none" stroke="#EF4444" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+
+      <!-- The Manhole Rim / Collar -->
+      <path d="M 340 350 L 740 350 L 720 320 L 360 320 Z" fill="#64748B" stroke="#1A1A1A" stroke-width="8" stroke-linejoin="round"/>
+
+      <!-- ANIME-STYLE SQUARE MANHOLE LID (The core subject falling) -->
+      <g class="anim-lid" filter="url(#lid-shadow)">
+        <!-- Square Lid Body -->
+        <rect x="390" y="270" width="300" height="300" rx="24" fill="#64748B" stroke="#1A1A1A" stroke-width="8"/>
+        
+        <!-- Lid Inner Geometric Ribs (Blueprint cel-shaded look) -->
+        <rect x="430" y="310" width="220" height="220" rx="12" fill="none" stroke="#1A1A1A" stroke-width="6"/>
+        
+        <!-- Center Handle / Square recess -->
+        <rect x="510" y="390" width="60" height="60" rx="8" fill="#475569" stroke="#1A1A1A" stroke-width="6"/>
+        
+        <!-- Diagonal dimension indicator line across the square -->
+        <line x1="390" y1="270" x2="690" y2="570" stroke="#EF4444" stroke-width="6" stroke-dasharray="10 10" opacity="0.8"/>
+      </g>
+
+      <!-- Top surface street grade overlay details -->
+      <rect x="140" y="335" width="800" height="15" fill="#334155" stroke="#1A1A1A" stroke-width="6" rx="4"/>
+
+      <!-- Warning / Alert Icon floating above -->
+      <g class="anim-alert" transform="translate(540, 200)">
+        <circle cx="0" cy="0" r="45" fill="#EF4444" stroke="#1A1A1A" stroke-width="6"/>
+        <path d="M 0 -20 L 0 5 M 0 18 L 0 24" stroke="#F5F0E6" stroke-width="8" stroke-linecap="round"/>
+      </g>
+
+      <!-- Geometry Dimension Callout: Square Diagonal vs Diameter comparison graphics -->
+      <g transform="translate(160, 150)">
+        <!-- Side length label box -->
+        <rect x="0" y="0" width="160" height="60" rx="12" fill="#F59E0B" stroke="#1A1A1A" stroke-width="6" />
+        <!-- Mini square icon inside box -->
+        <rect x="20" y="18" width="24" height="24" fill="none" stroke="#1A1A1A" stroke-width="4"/>
+        <line x1="55" y1="30" x2="85" y2="30" stroke="#1A1A1A" stroke-width="4" stroke-linecap="round"/>
+        <path d="M 75 22 L 85 30 L 75 38" fill="none" stroke="#1A1A1A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="95" y="38" font-size="28" font-weight="bold" fill="#1A1A1A">s</text>
+      </g>
+
+      <g transform="translate(760, 150)">
+        <!-- Diagonal label box -->
+        <rect x="0" y="0" width="160" height="60" rx="12" fill="#38BDF8" stroke="#1A1A1A" stroke-width="6" />
+        <!-- Mini diagonal icon inside box -->
+        <line x1="20" y1="42" x2="44" y2="18" stroke="#1A1A1A" stroke-width="4" stroke-linecap="round"/>
+        <path d="M 55" y="30" x="" stroke="#1A1A1A"/>
+        <text x="25" y="40" font-size="22" font-weight="bold" fill="#1A1A1A">d &gt; s</text>
+      </g>
+      
+    </g>
+
+    <!-- Decorative Corner Blueprint Accents (Uncluttered, framing the scene) -->
+    <path d="M 60 60 L 120 60 M 60 60 L 60 120" fill="none" stroke="#64748B" stroke-width="6" stroke-linecap="round" opacity="0.5"/>
+    <path d="M 1020 60 L 960 60 M 1020 60 L 1020 120" fill="none" stroke="#64748B" stroke-width="6" stroke-linecap="round" opacity="0.5"/>
+    <path d="M 60 1860 L 120 1860 M 60 1860 L 60 1800" fill="none" stroke="#64748B" stroke-width="6" stroke-linecap="round" opacity="0.5"/>
+    <path d="M 1020 1860 L 960 1860 M 1020 1860 L 1020 1800" fill="none" stroke="#64748B" stroke-width="6" stroke-linecap="round" opacity="0.5"/>
+
+  </svg>
+</div>
+
+</body>
+</html>

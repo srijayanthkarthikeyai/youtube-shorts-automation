@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920, initial-scale=1.0">
+<title>Bridge Engineering Animation</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #F5F0E6;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  .stage {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+  }
+  
+  /* Background grid pattern */
+  .grid-bg {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: 
+      linear-gradient(to right, rgba(0,0,0,0.03) 2px, transparent 2px),
+      linear-gradient(to bottom, rgba(0,0,0,0.03) 2px, transparent 2px);
+    background-size: 60px 60px;
+  }
+
+  svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  /* CSS Animations for Kurzegast/Blueprintoon style motion graphics */
+  @keyframes floatScene {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.03); opacity: 1; filter: drop-shadow(0 15px 25px rgba(245, 158, 11, 0.4)); }
+  }
+
+  @keyframes checkBounce {
+    0% { transform: scale(0) rotate(-20deg); }
+    60% { transform: scale(1.2) rotate(10deg); }
+    100% { transform: scale(1) rotate(0deg); }
+  }
+
+  @keyframes scanline {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100%); }
+  }
+
+  .animated-bridge {
+    animation: floatScene 4s ease-in-out infinite, pulseGlow 3s ease-in-out infinite;
+    transform-origin: center;
+  }
+
+  .badge-pop {
+    animation: checkBounce 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    animation-delay: 0.4s;
+    transform-origin: center;
+    transform: scale(0);
+  }
+
+  /* Rotating gears/accents in background */
+  @keyframes spinSlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  .rotator {
+    animation: spinSlow 20s linear infinite;
+    transform-origin: center;
+  }
+  .rotator-rev {
+    animation: spinSlow 15s linear infinite reverse;
+    transform-origin: center;
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <!-- Subtle Blueprint Grid -->
+  <div class="grid-bg"></div>
+
+  <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- Drop shadows for cel-shaded pop -->
+      <filter id="shadow" x="-10%" y="-10%" width="130%" height="130%">
+        <feDropShadow dx="0" dy="12" stdDeviation="0" flood-color="#1A1A1A" flood-opacity="1"/>
+      </filter>
+      <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="20" stdDeviation="15" flood-color="#000000" flood-opacity="0.15"/>
+      </filter>
+
+      <!-- Gradients -->
+      <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#E0F2FE" />
+        <stop offset="100%" stop-color="#F5F0E6" />
+      </linearGradient>
+
+      <linearGradient id="metalGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#94A3B8" />
+        <stop offset="100%" stop-color="#64748B" />
+      </linearGradient>
+
+      <linearGradient id="amberGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#FBBF24" />
+        <stop offset="100%" stop-color="#F59E0B" />
+      </linearGradient>
+
+      <linearGradient id="greenGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#34D399" />
+        <stop offset="100%" stop-color="#10B981" />
+      </linearGradient>
+    </defs>
+
+    <!-- BACKGROUNDDECORATION: Engineering circles & blueprint marks -->
+    <g opacity="0.6">
+      <circle cx="540" cy="870" r="420" fill="none" stroke="#64748B" stroke-width="3" stroke-dasharray="12 12" class="rotator" />
+      <circle cx="540" cy="870" r="340" fill="none" stroke="#38BDF8" stroke-width="2" opacity="0.5" class="rotator-rev" />
+    </g>
+
+    <!-- SCENE CONTAINER (Centered in safe zone: top 320 to 1420) -->
+    <g class="animated-bridge" filter="url(#soft-shadow)">
+      
+      <!-- River / Valley Foundation -->
+      <path d="M 140 1150 Q 540 1250 940 1150 L 980 1250 L 100 1250 Z" fill="#CBD5E1" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round"/>
+      <!-- Water stream -->
+      <path d="M 220 1200 Q 540 1230 860 1200" fill="none" stroke="#38BDF8" stroke-width="8" stroke-linecap="round"/>
+
+      <!-- Concrete Bridge Piers (Left & Right) -->
+      <path d="M 220 1150 L 260 850 L 340 850 L 380 1150 Z" fill="#94A3B8" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round" />
+      <path d="M 700 1150 L 740 850 L 820 850 L 860 1150 Z" fill="#94A3B8" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round" />
+
+      <!-- MAIN TRUSS BRIDGE STRUCTURE (Built entirely of Triangles!) -->
+      <!-- Bottom Chord -->
+      <line x1="180" y1="850" x2="900" y2="850" stroke="#1A1A1A" stroke-width="8" stroke-linecap="round"/>
+      
+      <!-- Top Chord -->
+      <line x1="260" y1="550" x2="820" y2="550" stroke="#1A1A1A" stroke-width="8" stroke-linecap="round"/>
+
+      <!-- Interlocking Triangles (The Core Structural Motif) -->
+      <!-- We construct precise coordinates for Warren Truss triangles -->
+      <!-- Fill polygons for vibrant flat cel-shaded look -->
+      
+      <!-- Triangle 1 -->
+      <polygon points="180,850 340,550 340,850" fill="#64748B" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round"/>
+      <polygon points="180,850 340,550 340,850" fill="#38BDF8" fill-opacity="0.2"/>
+
+      <!-- Triangle 2 -->
+      <polygon points="340,850 340,550 500,850" fill="#475569" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round"/>
+      <polygon points="340,850 340,550 500,850" fill="#F59E0B" fill-opacity="0.2"/>
+
+      <!-- Triangle 3 -->
+      <polygon points="500,850 500,550 660,850" fill="#64748B" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round"/>
+      <polygon points="500,850 500,550 660,850" fill="#38BDF8" fill-opacity="0.2"/>
+
+      <!-- Triangle 4 -->
+      <polygon points="660,850 660,550 820,850" fill="#475569" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round"/>
+      <polygon points="660,850 660,550 820,850" fill="#F59E0B" fill-opacity="0.2"/>
+
+      <!-- Triangle 5 (End ramp) -->
+      <polygon points="820,850 660,550 900,850" fill="#64748B" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round"/>
+      
+      <!-- Internal diagonal web members to complete the rigid truss geometry -->
+      <line x1="340" y1="850" x2="260" y2="550" stroke="#1A1A1A" stroke-width="6" stroke-linecap="round"/>
+      <line x1="500" y1="850" x2="340" y2="550" stroke="#1A1A1A" stroke-width="6" stroke-linecap="round"/>
+      <line x1="660" y1="850" x2="500" y2="550" stroke="#1A1A1A" stroke-width="6" stroke-linecap="round"/>
+      <line x1="820" y1="850" x2="660" y2="550" stroke="#1A1A1A" stroke-width="6" stroke-linecap="round"/>
+
+      <!-- Road Deck Overlay -->
+      <rect x="140" y="830" width="800" height="40" rx="8" fill="#334155" stroke="#1A1A1A" stroke-width="6" filter="url(#shadow)" />
+      <!-- Yellow lane divider -->
+      <line x1="180" y1="850" x2="900" y2="850" stroke="#FBBF24" stroke-width="6" stroke-dasharray="20 15" stroke-linecap="round"/>
+
+      <!-- Cute Minimalist Flat Vector Truck crossing the bridge -->
+      <g transform="translate(420, 775)">
+        <!-- Truck Body -->
+        <rect x="0" y="20" width="120" height="40" rx="6" fill="#EF4444" stroke="#1A1A1A" stroke-width="6"/>
+        <!-- Truck Cab -->
+        <path d="M 120 60 L 120 30 C 120 20, 130 15, 140 15 L 170 15 C 180 15, 185 20, 185 30 L 185 60 Z" fill="#EF4444" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round"/>
+        <!-- Windshield -->
+        <path d="M 140 22 L 170 22 L 175 42 L 135 42 Z" fill="#38BDF8" stroke="#1A1A1A" stroke-width="4"/>
+        <!-- Wheels -->
+        <circle cx="50" cy="65" r="15" fill="#1A1A1A" stroke="#64748B" stroke-width="4"/>
+        <circle cx="50" cy="65" r="5" fill="#F1F5F9"/>
+        <circle cx="150" cy="65" r="15" fill="#1A1A1A" stroke="#64748B" stroke-width="4"/>
+        <circle cx="150" cy="65" r="5" fill="#F1F5F9"/>
+      </g>
+
+      <!-- FORCE VECTOR ARROWS (Demonstrating structural stability & weight distribution) -->
+      <!-- Downward load arrow on top -->
+      <g transform="translate(540, 420)">
+        <path d="M 0 0 L 0 90" stroke="#EF4444" stroke-width="12" stroke-linecap="round"/>
+        <path d="M -20 70 L 0 100 L 20 70" fill="none" stroke="#EF4444" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="0" cy="0" r="12" fill="#EF4444" stroke="#1A1A1A" stroke-width="4"/>
+      </g>
+
+      <!-- Upward reaction force arrows at supports -->
+      <g transform="translate(260, 960)">
+        <path d="M 0 40 L 0 -20" stroke="#10B981" stroke-width="10" stroke-linecap="round"/>
+        <path d="M -15 0 L 0 -30 L 15 0" fill="none" stroke="#10B981" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g transform="translate(780, 960)">
+        <path d="M 0 40 L 0 -20" stroke="#10B981" stroke-width="10" stroke-linecap="round"/>
+        <path d="M -15 0 L 0 -30 L 15 0" fill="none" stroke="#10B981" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+
+    </g>
+
+    <!-- SUCCESS / VALIDATION BADGE (Top Center focal popup) -->
+    <g transform="translate(540, 330)" class="badge-pop" filter="url(#shadow)">
+      <!-- Outer gold glowing ring -->
+      <circle cx="0" cy="0" r="85" fill="url(#amberGrad)" stroke="#1A1A1A" stroke-width="8"/>
+      <!-- Inner Mint Circle -->
+      <circle cx="0" cy="0" r="65" fill="url(#greenGrad)" stroke="#1A1A1A" stroke-width="6"/>
+      <!-- Giant Bold Checkmark -->
+      <path d="M -25 -5 L -8 18 L 30 -22" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- FLOATING ACCENT SYMBOLS (Physics / Engineering glyphs) -->
+    <!-- Triangle Blueprint Icon Top Left -->
+    <g transform="translate(180, 420)" class="animated-bridge" style="animation-delay: -1s;">
+      <circle cx="0" cy="0" r="50" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="6" filter="url(#shadow)"/>
+      <polygon points="0,-25 -22,18 22,18" fill="none" stroke="#F59E0B" stroke-width="8" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Structural node dot Top Right -->
+    <g transform="translate(900, 480)" class="animated-bridge" style="animation-delay: -2s;">
+      <circle cx="0" cy="0" r="40" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="6" filter="url(#shadow)"/>
+      <circle cx="0" cy="0" r="12" fill="#38BDF8" stroke="#1A1A1A" stroke-width="4"/>
+    </g>
+
+  </svg>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Airfoil Aerodynamics - High Velocity Camber</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html, body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background-color: #F5F0E6;
+      font-family: sans-serif;
+    }
+    #stage {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      background-color: #F5F0E6;
+      overflow: hidden;
+    }
+
+    /* Subtle blueprint engineering grid in background */
+    .grid-pattern {
+      opacity: 0.45;
+    }
+
+    /* Airfoil float / gentle aerodynamic lift reaction */
+    .airfoil-assembly {
+      animation: wingLift 3.34s ease-in-out infinite;
+      transform-origin: 520px 880px;
+    }
+
+    @keyframes wingLift {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      35% {
+        transform: translateY(-16px) rotate(-1.2deg);
+      }
+      70% {
+        transform: translateY(-6px) rotate(-0.4deg);
+      }
+    }
+
+    /* Top Airflow (RUSHING & FAST) - completes cycle in 0.835s (4x per 3.34s) */
+    .flow-top-fast {
+      stroke-dasharray: 140 180;
+      animation: streamFast 0.835s linear infinite;
+    }
+    .flow-top-superfast {
+      stroke-dasharray: 220 120;
+      animation: streamFast 0.668s linear infinite;
+    }
+    .flow-top-particles {
+      stroke-dasharray: 24 160;
+      animation: streamFast 0.835s linear infinite;
+    }
+
+    @keyframes streamFast {
+      0% {
+        stroke-dashoffset: 640;
+      }
+      100% {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    /* Bottom Airflow (SLOWER & RELAXED) - completes 1 cycle per 3.34s */
+    .flow-bottom-slow {
+      stroke-dasharray: 80 180;
+      animation: streamSlow 3.34s linear infinite;
+    }
+    .flow-bottom-particles {
+      stroke-dasharray: 18 200;
+      animation: streamSlow 3.34s linear infinite;
+    }
+
+    @keyframes streamSlow {
+      0% {
+        stroke-dashoffset: 520;
+      }
+      100% {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    /* Low-pressure upper acceleration aura */
+    .suction-aura {
+      animation: auraPulse 3.34s ease-in-out infinite;
+      transform-origin: 530px 690px;
+    }
+
+    @keyframes auraPulse {
+      0%, 100% {
+        opacity: 0.35;
+        transform: scale(0.96) translateY(0);
+      }
+      50% {
+        opacity: 0.65;
+        transform: scale(1.04) translateY(-8px);
+      }
+    }
+
+    /* High-speed velocity chevron pulses over the top hump */
+    .speed-chevron-1 {
+      animation: chevronRun 1.113s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+    .speed-chevron-2 {
+      animation: chevronRun 1.113s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      animation-delay: -0.371s;
+    }
+    .speed-chevron-3 {
+      animation: chevronRun 1.113s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      animation-delay: -0.742s;
+    }
+
+    @keyframes chevronRun {
+      0% {
+        opacity: 0;
+        transform: translate(-160px, -40px) scale(0.85);
+      }
+      25% {
+        opacity: 0.95;
+      }
+      80% {
+        opacity: 0.85;
+      }
+      100% {
+        opacity: 0;
+        transform: translate(240px, 80px) scale(1.1);
+      }
+    }
+
+    /* Vector lift indicator arrows */
+    .lift-arrow {
+      animation: arrowSurge 3.34s ease-in-out infinite;
+    }
+
+    @keyframes arrowSurge {
+      0%, 100% {
+        transform: translateY(0);
+        opacity: 0.85;
+      }
+      40% {
+        transform: translateY(-22px);
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <svg width="1080" height="1920" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- Blueprint Grid Pattern -->
+        <pattern id="blueprintGrid" width="60" height="60" patternUnits="userSpaceOnUse">
+          <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#1A1A1A" stroke-width="1" stroke-opacity="0.07"/>
+          <circle cx="60" cy="60" r="2" fill="#1A1A1A" fill-opacity="0.12"/>
+        </pattern>
+
+        <!-- Gradients -->
+        <linearGradient id="lowPressureGlow" x1="530" y1="520" x2="530" y2="820" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.45"/>
+          <stop offset="60%" stop-color="#38BDF8" stop-opacity="0.18"/>
+          <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+        </linearGradient>
+
+        <linearGradient id="wingBodyGrad" x1="300" y1="720" x2="720" y2="920" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#94A3B8"/>
+          <stop offset="45%" stop-color="#64748B"/>
+          <stop offset="100%" stop-color="#475569"/>
+        </linearGradient>
+
+        <linearGradient id="sparGrad" x1="440" y1="760" x2="560" y2="870" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#F59E0B"/>
+          <stop offset="100%" stop-color="#D97706"/>
+        </linearGradient>
+
+        <linearGradient id="topStreamGrad" x1="100" y1="650" x2="980" y2="760" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.3"/>
+          <stop offset="45%" stop-color="#0284C7"/>
+          <stop offset="70%" stop-color="#38BDF8"/>
+          <stop offset="100%" stop-color="#0284C7" stop-opacity="0.2"/>
+        </linearGradient>
+
+        <!-- Arrow Markers -->
+        <marker id="arrowUp" markerWidth="10" markerHeight="10" refX="5" refY="3" orient="auto">
+          <path d="M0,6 L5,0 L10,6 Z" fill="#10B981" stroke="#1A1A1A" stroke-width="2"/>
+        </marker>
+        <marker id="streamHead" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+          <path d="M1,1 L7,4 L1,7 Z" fill="#0284C7"/>
+        </marker>
+      </defs>
+
+      <!-- 1. Background Grid Backdrop (320px to 1420px focal zone) -->
+      <rect x="0" y="0" width="1080" height="1920" fill="#F5F0E6"/>
+      <rect x="40" y="320" width="1000" height="1100" fill="url(#blueprintGrid)" class="grid-pattern" rx="24"/>
+
+      <!-- Blueprint Technical Framing Guides -->
+      <g stroke="#1A1A1A" stroke-opacity="0.12" stroke-width="2" stroke-dasharray="8 8">
+        <line x1="80" y1="870" x2="1000" y2="870"/>
+        <line x1="530" y1="360" x2="530" y2="1380"/>
+        <!-- Camber Height Reference Line -->
+        <line x1="490" y1="640" x2="490" y2="920"/>
+        <!-- Leading edge radius circle outline -->
+        <circle cx="310" cy="850" r="42" fill="none"/>
+      </g>
+
+      <!-- 2. Low-Pressure Dynamic Aura (over the hump) -->
+      <g class="suction-aura airfoil-assembly">
+        <ellipse cx="510" cy="710" rx="260" ry="150" fill="url(#lowPressureGlow)"/>
+        <!-- Constriction Speed Field Lines -->
+        <path d="M 330 720 C 420 620, 580 620, 700 750" stroke="#38BDF8" stroke-width="4" stroke-opacity="0.4" stroke-dasharray="10 14" fill="none"/>
+        <path d="M 370 680 C 450 590, 560 590, 660 710" stroke="#38BDF8" stroke-width="3" stroke-opacity="0.3" stroke-dasharray="6 10" fill="none"/>
+      </g>
+
+      <!-- 3. Streamlines (Ambient Guides) -->
+      <g stroke-linecap="round" fill="none">
+        <!-- TOP STREAMS: Tightly bending and bunched over the crest -->
+        <!-- Top Track 1 (Very tight to hump) -->
+        <path id="topPath1" d="M 80 810 C 210 810, 260 765, 340 705 C 420 645, 570 650, 710 755 C 810 830, 910 860, 1000 865"
+              stroke="#BAE6FD" stroke-width="12" stroke-linecap="round"/>
+
+        <!-- Top Track 2 (Mid-crest constriction) -->
+        <path id="topPath2" d="M 80 750 C 220 750, 275 700, 360 635 C 445 570, 585 580, 720 705 C 820 795, 910 830, 1000 835"
+              stroke="#BAE6FD" stroke-width="10" stroke-linecap="round"/>
+
+        <!-- Top Track 3 (Upper layer) -->
+        <path id="topPath3" d="M 80 680 C 230 680, 300 630, 390 575 C 480 520, 600 525, 730 655 C 830 755, 915 795, 1000 805"
+              stroke="#E0F2FE" stroke-width="8" stroke-linecap="round"/>
+
+        <!-- Top Track 4 (High boundary) -->
+        <path id="topPath4" d="M 80 600 C 250 600, 330 560, 420 515 C 510 470, 620 480, 750 605 C 840 705, 920 755, 1000 765"
+              stroke="#E0F2FE" stroke-width="6" stroke-linecap="round"/>
+
+        <!-- BOTTOM STREAMS: Relatively flat, widely spaced, lazy -->
+        <path id="botPath1" d="M 80 885 C 240 885, 290 895, 390 910 C 530 925, 680 925, 800 910 C 880 900, 940 895, 1000 895"
+              stroke="#E2E8F0" stroke-width="10"/>
+
+        <path id="botPath2" d="M 80 960 C 260 960, 380 970, 530 975 C 680 975, 820 965, 1000 960"
+              stroke="#E2E8F0" stroke-width="10"/>
+
+        <path id="botPath3" d="M 80 1040 C 280 1040, 440 1045, 600 1045 C 760 1045, 880 1040, 1000 1040"
+              stroke="#E2E8F0" stroke-width="8"/>
+      </g>
+
+      <!-- 4. Active Animated Airflow (Dash & Particle Velocity) -->
+      <g stroke-linecap="round" fill="none">
+        <!-- Rushing Top Fast Streams (Sky Blue #38BDF8 / Deep Blue #0284C7) -->
+        <path d="M 80 810 C 210 810, 260 765, 340 705 C 420 645, 570 650, 710 755 C 810 830, 910 860, 1000 865"
+              stroke="#0284C7" stroke-width="10" class="flow-top-superfast"/>
+        <path d="M 80 810 C 210 810, 260 765, 340 705 C 420 645, 570 650, 710 755 C 810 830, 910 860, 1000 865"
+              stroke="#38BDF8" stroke-width="5" class="flow-top-particles"/>
+
+        <path d="M 80 750 C 220 750, 275 700, 360 635 C 445 570, 585 580, 720 705 C 820 795, 910 830, 1000 835"
+              stroke="#0284C7" stroke-width="9" class="flow-top-fast"/>
+        <path d="M 80 750 C 220 750, 275 700, 360 635 C 445 570, 585 580, 720 705 C 820 795, 910 830, 1000 835"
+              stroke="#FFFFFF" stroke-width="4" class="flow-top-particles"/>
+
+        <path d="M 80 680 C 230 680, 300 630, 390 575 C 480 520, 600 525, 730 655 C 830 755, 915 795, 1000 805"
+              stroke="#38BDF8" stroke-width="7" class="flow-top-fast"/>
+
+        <path d="M 80 600 C 250 600, 330 560, 420 515 C 510 470, 620 480, 750 605 C 840 705, 920 755, 1000 765"
+              stroke="#38BDF8" stroke-width="6" class="flow-top-superfast"/>
+
+        <!-- Slower Bottom Airflow (Steel Gray / Slate, 3x slower) -->
+        <path d="M 80 885 C 240 885, 290 895, 390 910 C 530 925, 680 925, 800 910 C 880 900, 940 895, 1000 895"
+              stroke="#64748B" stroke-width="8" class="flow-bottom-slow"/>
+        <path d="M 80 885 C 240 885, 290 895, 390 910 C 530 925, 680 925, 800 910 C 880 900, 940 895, 1000 895"
+              stroke="#94A3B8" stroke-width="4" class="flow-bottom-particles"/>
+
+        <path d="M 80 960 C 260 960, 380 970, 530 975 C 680 975, 820 965, 1000 960"
+              stroke="#64748B" stroke-width="8" class="flow-bottom-slow"/>
+
+        <path d="M 80 1040 C 280 1040, 440 1045, 600 1045 C 760 1045, 880 1040, 1000 1040"
+              stroke="#94A3B8" stroke-width="6" class="flow-bottom-slow"/>
+      </g>
+
+      <!-- 5. Dynamic Curved Velocity Chevrons over the Camber Hump -->
+      <g id="velocityMarkers" class="airfoil-assembly">
+        <!-- Chevron 1 -->
+        <g class="speed-chevron-1" transform="translate(430, 630)">
+          <path d="M -24 -14 L 0 0 L -24 14" stroke="#F59E0B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M -44 -14 L -20 0 L -44 14" stroke="#F59E0B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.6"/>
+        </g>
+        <!-- Chevron 2 -->
+        <g class="speed-chevron-2" transform="translate(530, 640)">
+          <path d="M -24 -14 L 0 0 L -24 14" stroke="#38BDF8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M -44 -14 L -20 0 L -44 14" stroke="#38BDF8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.6"/>
+        </g>
+        <!-- Chevron 3 -->
+        <g class="speed-chevron-3" transform="translate(630, 680)">
+          <path d="M -24 -14 L 0 0 L -24 14" stroke="#F59E0B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M -44 -14 L -20 0 L -44 14" stroke="#F59E0B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.6"/>
+        </g>
+      </g>
+
+      <!-- 6. Airfoil Wing Cross Section (Bold Kurzgesagt Cel-Shaded Style) -->
+      <g class="airfoil-assembly">
+        <!-- Soft Drop Shadow under wing -->
+        <path d="M 285 860 C 370 780, 510 740, 650 800 C 740 840, 810 885, 840 892 C 770 918, 620 930, 480 922 C 370 915, 305 895, 285 860 Z"
+              fill="#1A1A1A" fill-opacity="0.12" transform="translate(10, 24)"/>
+
+        <!-- Main Wing Body -->
+        <!-- Curved top hump, flatter bottom, crisp trailing edge -->
+        <path id="wingShape"
+              d="M 830 890 
+                 C 740 850, 610 735, 470 730 
+                 C 370 726, 300 760, 275 815 
+                 C 255 855, 275 885, 320 885 
+                 C 430 885, 590 898, 730 894 
+                 C 780 893, 815 891, 830 890 Z"
+              fill="url(#wingBodyGrad)"
+              stroke="#1A1A1A"
+              stroke-width="8"
+              stroke-linejoin="round"
+              stroke-linecap="round"/>
+
+        <!-- Wing Top Camber Cel-Shade Highlight -->
+        <path d="M 285 810 
+                 C 310 765, 380 738, 475 738 
+                 C 595 738, 715 825, 785 865 
+                 C 700 820, 580 755, 470 755 
+                 C 380 755, 320 780, 285 810 Z"
+              fill="#CBD5E1"/>
+
+        <!-- Wing Bottom Shade Tone -->
+        <path d="M 320 885 
+                 C 440 885, 590 896, 730 894 
+                 C 780 893, 815 891, 830 890 
+                 C 760 900, 630 904, 500 901 
+                 C 390 899, 325 892, 320 885 Z"
+              fill="#334155"/>
+
+        <!-- Internal Technical Cutout: Structural Spar & Ribs (Cartoon Blueprint detail) -->
+        <g stroke="#1A1A1A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Main Circular Spar -->
+          <circle cx="430" cy="815" r="42" fill="url(#sparGrad)"/>
+          <circle cx="430" cy="815" r="22" fill="#F5F0E6"/>
+          <circle cx="430" cy="815" r="8" fill="#1A1A1A"/>
+
+          <!-- Secondary Rear Spar -->
+          <circle cx="610" cy="840" r="26" fill="url(#sparGrad)"/>
+          <circle cx="610" cy="840" r="12" fill="#F5F0E6"/>
+
+          <!-- Structural Rib Truss Ribbons -->
+          <line x1="430" y1="773" x2="350" y2="835" stroke="#1A1A1A" stroke-width="5"/>
+          <line x1="430" y1="857" x2="350" y2="835" stroke="#1A1A1A" stroke-width="5"/>
+          <line x1="472" y1="815" x2="584" y2="840" stroke="#1A1A1A" stroke-width="5"/>
+          <line x1="450" y1="780" x2="610" y2="840" stroke="#1A1A1A" stroke-width="4" stroke-dasharray="6 6"/>
+          <line x1="636" y1="840" x2="740" y2="875" stroke="#1A1A1A" stroke-width="5"/>
+        </g>
+
+        <!-- Stagnation Point Splitting Marker (Leading Edge) -->
+        <circle cx="266" cy="848" r="9" fill="#EF4444" stroke="#1A1A1A" stroke-width="5"/>
+
+        <!-- Flow Separation Vectors at Nose -->
+        <path d="M 230 848 L 252 848" stroke="#EF4444" stroke-width="5" stroke-linecap="round"/>
+        <path d="M 252 848 C 258 820, 275 790, 310 770" stroke="#0284C7" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <path d="M 252 848 C 258 870, 275 885, 310 892" stroke="#64748B" stroke-width="5" stroke-linecap="round" fill="none"/>
+      </g>
+
+      <!-- 7. Upward Aerodynamic Lift Force Indicators (Mint Green Arrows) -->
+      <g class="airfoil-assembly lift-arrow">
+        <!-- Central Primary Lift Arrow -->
+        <g transform="translate(485, 590)">
+          <line x1="0" y1="90" x2="0" y2="0" stroke="#1A1A1A" stroke-width="9" stroke-linecap="round"/>
+          <line x1="0" y1="90" x2="0" y2="0" stroke="#10B981" stroke-width="5" stroke-linecap="round"/>
+          <path d="M -18 24 L 0 -4 L 18 24 Z" fill="#10B981" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round"/>
+        </g>
+
+        <!-- Secondary Forward Lift Arrow -->
+        <g transform="translate(400, 625)">
+          <line x1="0" y1="70" x2="0" y2="0" stroke="#1A1A1A" stroke-width="8" stroke-linecap="round"/>
+          <line x1="0" y1="70" x2="0" y2="0" stroke="#10B981" stroke-width="4" stroke-linecap="round"/>
+          <path d="M -14 20 L 0 -3 L 14 20 Z" fill="#10B981" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
+        </g>
+
+        <!-- Secondary Aft Lift Arrow -->
+        <g transform="translate(575, 635)">
+          <line x1="0" y1="70" x2="0" y2="0" stroke="#1A1A1A" stroke-width="8" stroke-linecap="round"/>
+          <line x1="0" y1="70" x2="0" y2="0" stroke="#10B981" stroke-width="4" stroke-linecap="round"/>
+          <path d="M -14 20 L 0 -3 L 14 20 Z" fill="#10B981" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
+        </g>
+      </g>
+
+      <!-- 8. Technical Dimension Arc Showing Camber Curve -->
+      <g stroke="#1A1A1A" stroke-width="3" stroke-opacity="0.3" fill="none" stroke-linecap="round">
+        <!-- Chord line (Leading Edge to Trailing Edge) -->
+        <line x1="275" y1="848" x2="830" y2="890" stroke-dasharray="8 8"/>
+        <!-- Camber Displacement Arrow at Max Height -->
+        <line x1="470" y1="730" x2="470" y2="865" stroke="#EF4444" stroke-width="4" stroke-opacity="0.7"/>
+        <circle cx="470" cy="730" r="5" fill="#EF4444"/>
+        <circle cx="470" cy="865" r="5" fill="#EF4444"/>
+      </g>
+    </svg>
+  </div>
+</body>
+</html>

@@ -1,0 +1,129 @@
+{
+  "job_id": "job_20261212_efc656",
+  "topic": "Why airplane windows have a tiny hole",
+  "style_preset": "3d_explainer",
+  "aspect_ratio": "9:16",
+  "hook": "Ever noticed that tiny hole in your airplane window? It is not a mistake.",
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Ever noticed that tiny hole in your airplane window?",
+      "visual_prompt": "A close-up view of a circular airplane window frame with a tiny hole at the bottom, glowing blue cabin light reflecting on the thick glass pane, Stylized 3D Pixar-like CGI educational animation, bright studio lighting, macro close-ups, clean 3D cross-section cutaways, vertical 9:16 framing, no text or letters inside the image.",
+      "camera_motion": "slow_push_in",
+      "callout_text": "TINY HOLE",
+      "sfx_cue": "pop",
+      "audio_duration_sec": 2.616,
+      "keyframe_path": null,
+      "clip_path": "C:\\Users\\karthikeya\\OneDrive\\Desktop\\projects\\youtube-shorts-automation\\data\\runs\\job_20261212_efc656\\clips\\scene_01.mp4"
+    },
+    {
+      "id": 2,
+      "narration": "It actually keeps you safe at thirty five thousand feet.",
+      "visual_prompt": "A giant commercial airplane soaring high above white fluffy clouds under a bright blue sky, Stylized 3D Pixar-like CGI educational animation, bright studio lighting, macro close-ups, clean 3D cross-section cutaways, vertical 9:16 framing, no text or letters inside the image.",
+      "camera_motion": "pan_right",
+      "callout_text": null,
+      "sfx_cue": "whoosh",
+      "audio_duration_sec": 2.928,
+      "keyframe_path": null,
+      "clip_path": "C:\\Users\\karthikeya\\OneDrive\\Desktop\\projects\\youtube-shorts-automation\\data\\runs\\job_20261212_efc656\\clips\\scene_02.mp4"
+    },
+    {
+      "id": 3,
+      "narration": "Commercial airplane windows are made of three thick acrylic layers.",
+      "visual_prompt": "A cross-section cutaway showing three stacked transparent acrylic window panes separated by small air gaps, Stylized 3D Pixar-like CGI educational animation, bright studio lighting, macro close-ups, clean 3D cross-section cutaways, vertical 9:16 framing, no text or letters inside the image.",
+      "camera_motion": "macro_zoom",
+      "callout_text": "THREE LAYERS",
+      "sfx_cue": "pop",
+      "audio_duration_sec": 3.504,
+      "keyframe_path": null,
+      "clip_path": "C:\\Users\\karthikeya\\OneDrive\\Desktop\\projects\\youtube-shorts-automation\\data\\runs\\job_20261212_efc656\\clips\\scene_03.mp4"
+    },
+    {
+      "id": 4,
+      "narration": "Inside the cabin, the air pressure stays comfortable and high.",
+      "visual_prompt": "Inside a cozy airplane cabin with glowing overhead lights and comfortable passenger seats, Stylized 3D Pixar-like CGI educational animation, bright studio lighting, macro close-ups, clean 3D cross-section cutaways, vertical 9:16 framing, no text or letters inside the image.",
+      "camera_motion": "pan_left",
+      "callout_text": null,
+      "sfx_cue": "whoosh",
+      "audio_duration_sec": 3.192,
+      "keyframe_path": null,
+      "clip_path": "C:\\Users\\karthikeya\\OneDrive\\Desktop\\projects\\youtube-shorts-automation\\data\\runs\\job_20261212_efc656\\clips\\scene_04.mp4"
+    },
+    {
+      "id": 5,
+      "narration": "Outside the plane, the air pressure drops to almost nothing.",
+      "visual_prompt": "A dark, freezing outer space background with swirling wisps of thin air surrounding the exterior fuselage of an airplane, Stylized 3D Pixar-like CGI educational animation, bright studio lighting, macro close-ups, clean 3D cross-section cutaways, vertical 9:16 framing, no text or letters inside the image.",
+      "camera_motion": "slow_push_in",
+      "callout_text": null,
+      "sfx_cue": "whoosh",
+      "audio_duration_sec": 2.904,
+      "keyframe_path": null,
+      "clip_path": "C:\\Users\\karthikeya\\OneDrive\\Desktop\\projects\\youtube-shorts-automation\\data\\runs\\job_20261212_efc656\\clips\\scene_05.mp4"
+    },
+    {
+      "id": 6,
+      "narration": "This creates a massive force pushing outward on the glass.",
+      "visual_prompt": "A thick glass window pane flexing outward slightly under intense internal pressure with glowing stress lines, Stylized 3D Pixar-like CGI educational animation, bright studio lighting, macro close-ups, clean 3D cross-section cutaways, vertical 9:16 framing, no text or letters inside the image.",
+      "camera_motion": "static_cutaway",
+      "callout_text": null,
+      "sfx_cue": "pop",
+      "audio_duration_sec": 2.952,
+      "keyframe_path": null,
+      "clip_path": "C:\\Users\\karthikeya\\OneDrive\\Desktop\\projects\\youtube-shorts-automation\\data\\runs\\job_20261212_efc656\\clips\\scene_06.mp4"
+    },
+    {
+      "id": 7,
+      "narration": "The outer pane handles all this heavy load from outside.",
+      "visual_prompt": "A single heavy-duty outer window pane glowing with a bright orange stress shield against dark space, Stylized 3D Pixar-like CGI educational animation, bright studio lighting, macro close-ups, clean 3D cross-section cutaways, vertical 9:16 framing, no text or letters inside the image.",
+      "camera_motion": "pan_right",
+      "callout_text": null,
+      "sfx_cue": "whoosh",
+      "audio_duration_sec": 3.0,
+      "keyframe_path": null,
+      "clip_path": "C:\\Users\\karthikeya\\OneDrive\\Desktop\\projects\\youtube-shorts-automation\\data\\runs\\job_20261212_efc656\\clips\\scene_07.mp4"
+    },
+    {
+      "id": 8,
+      "narration": "The tiny hole lets air flow between the inner and middle panes.",
+      "visual_prompt": "A close-up of the tiny breather hole with glowing air particles gently flowing through it into the gap, Stylized 3D Pixar-like CGI educational animation, bright studio lighting, macro close-ups, clean 3D cross-section cutaways, vertical 9:16 framing, no text or letters inside the image.",
+      "camera_motion": "macro_zoom",
+      "callout_text": "AIR FLOW",
+      "sfx_cue": "pop",
+      "audio_duration_sec": 3.264,
+      "keyframe_path": null,
+      "clip_path": "C:\\Users\\karthikeya\\OneDrive\\Desktop\\projects\\youtube-shorts-automation\\data\\runs\\job_20261212_efc656\\clips\\scene_08.mp4"
+    },
+    {
+      "id": 9,
+      "narration": "So the middle pane acts as a backup safety shield.",
+      "visual_prompt": "A secure backup glass pane glowing with a safe green light behind the primary window structure, Stylized 3D Pixar-like CGI educational animation, bright studio lighting, macro close-ups, clean 3D cross-section cutaways, vertical 9:16 framing, no text or letters inside the image.",
+      "camera_motion": "pan_left",
+      "callout_text": "SAFE SHIELD",
+      "sfx_cue": "whoosh",
+      "audio_duration_sec": 2.832,
+      "keyframe_path": null,
+      "clip_path": "C:\\Users\\karthikeya\\OneDrive\\Desktop\\projects\\youtube-shorts-automation\\data\\runs\\job_20261212_efc656\\clips\\scene_09.mp4"
+    },
+    {
+      "id": 10,
+      "narration": "That tiny hole is the only reason your flight stays safe.",
+      "visual_prompt": "A peaceful airplane window reflecting soft clouds with the tiny breather hole centered perfectly in the frame, Stylized 3D Pixar-like CGI educational animation, bright studio lighting, macro close-ups, clean 3D cross-section cutaways, vertical 9:16 framing, no text or letters inside the image.",
+      "camera_motion": "slow_push_in",
+      "callout_text": null,
+      "sfx_cue": "pop",
+      "audio_duration_sec": 3.072,
+      "keyframe_path": null,
+      "clip_path": "C:\\Users\\karthikeya\\OneDrive\\Desktop\\projects\\youtube-shorts-automation\\data\\runs\\job_20261212_efc656\\clips\\scene_10.mp4"
+    }
+  ],
+  "metadata": {
+    "title": "Why Airplane Windows Have a Tiny Hole",
+    "description": "Discover the hidden physics behind the tiny hole in your airplane window and how it keeps you safe at 35,000 feet.",
+    "tags": [
+      "science",
+      "airplanes",
+      "physics",
+      "shorts"
+    ]
+  }
+}

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Bridge Physics - Square Collapse</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #F5F0E6;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  .scene-container {
+    width: 1080px;
+    height: 1920px;
+    position: relative;
+    overflow: hidden;
+  }
+  svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* CSS Animations mapped to the 2.47s duration loop */
+  @keyframes slideInHand {
+    0%   { transform: translate(150px, -450px) rotate(-15deg); opacity: 0; }
+    20%  { transform: translate(0px, 0px) rotate(0deg); opacity: 1; }
+    50%  { transform: translate(-30px, 120px) rotate(5deg); opacity: 1; }
+    75%  { transform: translate(-50px, 200px) rotate(8deg); opacity: 1; }
+    90%  { transform: translate(-50px, 200px) rotate(8deg); opacity: 1; }
+    100% { transform: translate(150px, -450px) rotate(-15deg); opacity: 0; }
+  }
+
+  @keyframes shearSquare {
+    0%   { transform: skewX(0deg) scaleY(1); }
+    20%  { transform: skewX(0deg) scaleY(1); }
+    50%  { transform: skewX(-35deg) scaleY(0.75); }
+    75%  { transform: skewX(-55deg) scaleY(0.45); }
+    90%  { transform: skewX(-55deg) scaleY(0.45); }
+    100% { transform: skewX(0deg) scaleY(1); }
+  }
+
+  @keyframes pulseForceArrow {
+    0%   { transform: scaleY(0.5); opacity: 0; }
+    15%  { transform: scaleY(1); opacity: 1; }
+    50%  { transform: scaleY(1.2); opacity: 1; }
+    75%  { transform: scaleY(0.9); opacity: 1; }
+    90%  { transform: opacity: 0; }
+    100% { transform: scaleY(0.5); opacity: 0; }
+  }
+
+  @keyframes dangerGlow {
+    0%   { opacity: 0; }
+    30%  { opacity: 0; }
+    50%  { opacity: 0.8; }
+    75%  { opacity: 1; }
+    90%  { opacity: 0.5; }
+    100% { opacity: 0; }
+  }
+
+  @keyframes floatParticles {
+    0%   { transform: translateY(0px); opacity: 0; }
+    30%  { opacity: 1; }
+    100% { transform: translateY(-100px); opacity: 0; }
+  }
+
+  .animated-hand {
+    animation: slideInHand 2.47s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+    transform-origin: 540px 600px;
+  }
+
+  .deformable-square {
+    animation: shearSquare 2.47s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+    transform-origin: 340px 1160px;
+  }
+
+  .force-arrow {
+    animation: pulseForceArrow 2.47s ease-in-out infinite;
+    transform-origin: 540px 580px;
+  }
+
+  .danger-bg {
+    animation: dangerGlow 2.47s ease-in-out infinite;
+  }
+
+  .dust-1 { animation: floatParticles 2.47s ease-out infinite; }
+  .dust-2 { animation: floatParticles 2.47s ease-out 0.4s infinite; }
+  .dust-3 { animation: floatParticles 2.47s ease-out 0.8s infinite; }
+</style>
+</head>
+<body>
+
+<div class="scene-container">
+  <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- Drop Shadows -->
+      <filter id="drop-shadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="16" stdDeviation="0" flood-color="#1A1A1A" flood-opacity="1"/>
+      </filter>
+      <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="8" stdDeviation="4" flood-color="#1A1A1A" flood-opacity="0.15"/>
+      </filter>
+
+      <!-- Blueprint Grid Pattern -->
+      <pattern id="blueprint-grid" width="60" height="60" patternUnits="userSpaceOnUse">
+        <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#E5DCC9" stroke-width="2"/>
+      </pattern>
+    </defs>
+
+    <!-- Background -->
+    <rect width="1080" height="1920" fill="#F5F0E6" />
+    <rect width="1080" height="1920" fill="url(#blueprint-grid)" opacity="0.7"/>
+
+    <!-- Dynamic Danger Background Flash -->
+    <rect class="danger-bg" width="1080" height="1920" fill="#EF4444" opacity="0" style="mix-blend-mode: overlay;" />
+
+    <!-- SCENE GRAPHICS (Safe Zone: Top 320px to 1420px) -->
+
+    <!-- Floor / Ground Base -->
+    <g transform="translate(0, 1260)">
+      <!-- Ground Shadow -->
+      <ellipse cx="540" cy="0" rx="420" ry="30" fill="#1A1A1A" opacity="0.1" />
+      <!-- Ground Line -->
+      <rect x="120" y="-10" width="840" height="20" rx="10" fill="#64748B" stroke="#1A1A1A" stroke-width="6" filter="url(#drop-shadow)" />
+      <!-- Hatching details on ground -->
+      <line x1="200" y1="10" x2="170" y2="30" stroke="#1A1A1A" stroke-width="4" stroke-linecap="round"/>
+      <line x1="350" y1="10" x2="320" y2="30" stroke="#1A1A1A" stroke-width="4" stroke-linecap="round"/>
+      <line x1="500" y1="10" x2="470" y2="30" stroke="#1A1A1A" stroke-width="4" stroke-linecap="round"/>
+      <line x1="650" y1="10" x2="620" y2="30" stroke="#1A1A1A" stroke-width="4" stroke-linecap="round"/>
+      <line x1="800" y1="10" x2="770" y2="30" stroke="#1A1A1A" stroke-width="4" stroke-linecap="round"/>
+    </g>
+
+    <!-- Falling Dust / Debris Particles -->
+    <g fill="#EF4444" stroke="#1A1A1A" stroke-width="4">
+      <circle class="dust-1" cx="300" cy="1150" r="12" />
+      <circle class="dust-2" cx="750" cy="1180" r="16" />
+      <circle class="dust-3" cx="500" cy="1200" r="10" />
+    </g>
+
+    <!-- DEFORMABLE SQUARE STRUCTURE -->
+    <!-- Base center at X: 540, Y: 1260. Square size: 400x400. Top-left: 340, 860 -->
+    <g class="deformable-square" filter="url(#drop-shadow)">
+      
+      <!-- Square Interior Fill with Blueprint hatch -->
+      <rect x="340" y="860" width="400" height="400" fill="#38BDF8" fill-opacity="0.25" />
+
+      <!-- Joint Pins (Corners) -->
+      <!-- Top-Left Joint -->
+      <circle cx="340" cy="860" r="20" fill="#F59E0B" stroke="#1A1A1A" stroke-width="6" />
+      <circle cx="340" cy="860" r="7" fill="#1A1A1A" />
+
+      <!-- Top-Right Joint -->
+      <circle cx="740" cy="860" r="20" fill="#F59E0B" stroke="#1A1A1A" stroke-width="6" />
+      <circle cx="740" cy="860" r="7" fill="#1A1A1A" />
+
+      <!-- Bottom-Right Joint -->
+      <circle cx="740" cy="1260" r="20" fill="#F59E0B" stroke="#1A1A1A" stroke-width="6" />
+      <circle cx="740" cy="1260" r="7" fill="#1A1A1A" />
+
+      <!-- Bottom-Left Joint -->
+      <circle cx="340" cy="1260" r="20" fill="#F59E0B" stroke="#1A1A1A" stroke-width="6" />
+      <circle cx="340" cy="1260" r="7" fill="#1A1A1A" />
+
+      <!-- Structural Beams (Steel Gray with thick black outlines) -->
+      <!-- Top Beam -->
+      <rect x="330" y="846" width="420" height="28" rx="6" fill="#64748B" stroke="#1A1A1A" stroke-width="6" />
+      <!-- Bottom Beam -->
+      <rect x="330" y="1246" width="420" height="28" rx="6" fill="#64748B" stroke="#1A1A1A" stroke-width="6" />
+      <!-- Left Beam -->
+      <rect x="326" y="860" width="28" height="400" rx="6" fill="#64748B" stroke="#1A1A1A" stroke-width="6" />
+      <!-- Right Beam -->
+      <rect x="726" y="860" width="28" height="400" rx="6" fill="#64748B" stroke="#1A1A1A" stroke-width="6" />
+
+      <!-- Inner Rivet Details -->
+      <circle cx="360" cy="860" r="4" fill="#1A1A1A" />
+      <circle cx="720" cy="860" r="4" fill="#1A1A1A" />
+      <circle cx="360" cy="1260" r="4" fill="#1A1A1A" />
+      <circle cx="720" cy="1260" r="4" fill="#1A1A1A" />
+    </g>
+
+    <!-- PUSHING FORCE ARROW & SHOCKWAVE -->
+    <g class="force-arrow">
+      <!-- Pulsing Downward Arrow pointing onto the square roof -->
+      <path d="M 500 500 L 580 500 L 580 680 L 640 680 L 540 800 L 440 680 L 500 680 Z" 
+            fill="#EF4444" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round" filter="url(#drop-shadow)" />
+      
+      <!-- Motion Speed Lines inside Arrow -->
+      <line x1="540" y1="530" x2="540" y2="630" stroke="#1A1A1A" stroke-width="6" stroke-linecap="round" />
+      <line x1="510" y1="560" x2="510" y2="610" stroke="#1A1A1A" stroke-width="6" stroke-linecap="round" />
+      <line x1="570" y1="560" x2="570" y2="610" stroke="#1A1A1A" stroke-width="6" stroke-linecap="round" />
+    </g>
+
+    <!-- ANIMATED GLOVE / HAND PUSHING DOWN -->
+    <g class="animated-hand" filter="url(#drop-shadow)">
+      <!-- Arm -->
+      <path d="M 460 150 L 460 400 L 620 400 L 620 150 Z" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="6" />
+      
+      <!-- Cartoon Hand Palm / Glove (Warm Amber skin/glove tone) -->
+      <rect x="380" y="360" width="320" height="180" rx="60" fill="#F59E0B" stroke="#1A1A1A" stroke-width="6" />
+      
+      <!-- Fingers wrapped over -->
+      <path d="M 400 360 C 400 310, 460 310, 480 360" fill="#F59E0B" stroke="#1A1A1A" stroke-width="6" stroke-linecap="round" />
+      <path d="M 480 360 C 480 310, 540 310, 560 360" fill="#F59E0B" stroke="#1A1A1A" stroke-width="6" stroke-linecap="round" />
+      <path d="M 560 360 C 560 310, 620 310, 640 360" fill="#F59E0B" stroke="#1A1A1A" stroke-width="6" stroke-linecap="round" />
+
+      <!-- Palm crease lines -->
+      <path d="M 440 450 Q 540 490 640 430" fill="none" stroke="#1A1A1A" stroke-width="6" stroke-linecap="round" />
+    </g>
+
+    <!-- Atmospheric Focus Vignette / Frame Border -->
+    <rect x="0" y="0" width="1080" height="1920" fill="none" stroke="#1A1A1A" stroke-width="24" pointer-events="none" />
+
+  </svg>
+</div>
+
+</body>
+</html>

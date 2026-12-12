@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<title>Bridge Physics Animation</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background-color: #F5F0E6;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  .stage {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+  }
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+  
+  /* CSS Keyframes for dynamic continuous motion matching 2.57s loop/duration */
+  @keyframes pulseGlow {
+    0% { opacity: 0.4; filter: drop-shadow(0 0 2px rgba(239, 68, 68, 0)); }
+    50% { opacity: 1; filter: drop-shadow(0 0 16px rgba(239, 68, 68, 0.8)); }
+    100% { opacity: 0.4; filter: drop-shadow(0 0 2px rgba(239, 68, 68, 0)); }
+  }
+
+  @keyframes pulseBlueGlow {
+    0% { opacity: 0.4; filter: drop-shadow(0 0 2px rgba(56, 189, 248, 0)); }
+    50% { opacity: 1; filter: drop-shadow(0 0 16px rgba(56, 189, 248, 0.8)); }
+    100% { opacity: 0.4; filter: drop-shadow(0 0 2px rgba(56, 189, 248, 0)); }
+  }
+
+  @keyframes arrowFlowRight {
+    0% { stroke-dashoffset: 40; }
+    100% { stroke-dashoffset: 0; }
+  }
+
+  @keyframes arrowFlowLeft {
+    0% { stroke-dashoffset: 0; }
+    100% { stroke-dashoffset: 40; }
+  }
+
+  @keyframes arrowFlowUpRight {
+    0% { stroke-dashoffset: 40; }
+    100% { stroke-dashoffset: 0; }
+  }
+
+  @keyframes arrowFlowUpLeft {
+    0% { stroke-dashoffset: 40; }
+    100% { stroke-dashoffset: 0; }
+  }
+
+  @keyframes weightPress {
+    0% { transform: translateY(820px); }
+    50% { transform: translateY(850px); }
+    100% { transform: translateY(820px); }
+  }
+
+  @keyframes triangleCompress {
+    0% { transform: scaleY(1) scaleX(1); transform-origin: 540px 1150px; }
+    50% { transform: scaleY(0.985) scaleX(1.005); transform-origin: 540px 1150px; }
+    100% { transform: scaleY(1) scaleX(1); transform-origin: 540px 1150px; }
+  }
+
+  .animated-triangle {
+    animation: triangleCompress 2.57s ease-in-out infinite;
+  }
+
+  .weight-group {
+    animation: weightPress 2.57s ease-in-out infinite;
+  }
+
+  .pull-beam-glow {
+    animation: pulseGlow 1.28s ease-in-out infinite;
+  }
+
+  .push-beam-glow {
+    animation: pulseBlueGlow 1.28s ease-in-out infinite;
+  }
+
+  .flow-line-pull {
+    stroke-dasharray: 12, 8;
+    animation: arrowFlowRight 0.8s linear infinite;
+  }
+
+  .flow-line-push-right {
+    stroke-dasharray: 12, 8;
+    animation: arrowFlowUpRight 0.8s linear infinite;
+  }
+
+  .flow-line-push-left {
+    stroke-dasharray: 12, 8;
+    animation: arrowFlowUpLeft 0.8s linear infinite;
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- Drop Shadows for Cel-Shaded Depth -->
+      <filter id="flat-shadow" x="-10%" y="-10%" width="120%" height="120%">
+        <feDropShadow dx="0" dy="16" stdDeviation="0" flood-color="#1A1A1A" flood-opacity="1"/>
+      </filter>
+      
+      <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="12"/>
+        <feOffset dx="0" dy="20"/>
+        <feComponentTransfer><feFuncA type="linear" slope="0.15"/></feComponentTransfer>
+        <feMerge>
+          <feMergeNode/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+
+      <!-- Grid Pattern for Background Blueprint feel -->
+      <pattern id="blueprint-grid" width="60" height="60" patternUnits="userSpaceOnUse">
+        <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#E5E0D5" stroke-width="2"/>
+      </pattern>
+    </defs>
+
+    <!-- Background Layer -->
+    <rect width="1080" height="1920" fill="#F5F0E6"/>
+    <rect width="1080" height="1920" fill="url(#blueprint-grid)" opacity="0.7"/>
+
+    <!-- Scene Backdrop / Ground Platform -->
+    <g transform="translate(0, 1250)">
+      <!-- Ground Shadow -->
+      <ellipse cx="540" cy="50" rx="420" ry="30" fill="#1A1A1A" opacity="0.1"/>
+      
+      <!-- Ground Pillars -->
+      <rect x="220" y="-30" width="80" height="80" fill="#64748B" stroke="#1A1A1A" stroke-width="6" rx="8"/>
+      <rect x="780" y="-30" width="80" height="80" fill="#64748B" stroke="#1A1A1A" stroke-width="6" rx="8"/>
+      
+      <!-- Foundation Base -->
+      <rect x="140" y="40" width="800" height="40" fill="#CBD5E1" stroke="#1A1A1A" stroke-width="6" rx="8" filter="url(#flat-shadow)"/>
+    </g>
+
+    <!-- MAIN CENTERED FOCAL SUBJECT: The Triangle Bridge Truss -->
+    <g class="animated-triangle">
+      
+      <!-- Background structural fill for depth -->
+      <polygon points="540,590 180,1170 900,1170" fill="#E2E8F0" stroke="#1A1A1A" stroke-width="8" stroke-linejoin="round"/>
+
+      <!-- Side Beams (PUSH - Sky Blue) -->
+      <!-- Left Side Beam -->
+      <g>
+        <!-- Shadow/Base Line -->
+        <line x1="540" y1="590" x2="180" y2="1170" stroke="#1A1A1A" stroke-width="16" stroke-linecap="round"/>
+        <!-- Main Colored Beam -->
+        <line x1="540" y1="590" x2="180" y2="1170" stroke="#38BDF8" stroke-width="12" stroke-linecap="round"/>
+        <!-- Glowing Force Indicators (Pushing Outward / Resisting) -->
+        <line x1="540" y1="590" x2="180" y2="1170" class="flow-line-push-right push-beam-glow" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+      </g>
+
+      <!-- Right Side Beam -->
+      <g>
+        <!-- Shadow/Base Line -->
+        <line x1="540" y1="590" x2="900" y2="1170" stroke="#1A1A1A" stroke-width="16" stroke-linecap="round"/>
+        <!-- Main Colored Beam -->
+        <line x1="540" y1="590" x2="900" y2="1170" stroke="#38BDF8" stroke-width="12" stroke-linecap="round"/>
+        <!-- Glowing Force Indicators -->
+        <line x1="540" y1="590" x2="900" y2="1170" class="flow-line-push-left push-beam-glow" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+      </g>
+
+      <!-- Bottom Beam (PULL - Coral Red) -->
+      <g>
+        <!-- Shadow/Base Line -->
+        <line x1="180" y1="1170" x2="900" y2="1170" stroke="#1A1A1A" stroke-width="16" stroke-linecap="round"/>
+        <!-- Main Colored Beam -->
+        <line x1="180" y1="1170" x2="900" y2="1170" stroke="#EF4444" stroke-width="12" stroke-linecap="round"/>
+        <!-- Glowing Force Indicators (Pulling Inward / Tension) -->
+        <line x1="180" y1="1170" x2="900" y2="1170" class="flow-line-pull pull-beam-glow" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+      </g>
+
+      <!-- Structural Joint Nodes (Bolts) -->
+      <!-- Top Node -->
+      <circle cx="540" cy="590" r="32" fill="#1A1A1A"/>
+      <circle cx="540" cy="590" r="16" fill="#F59E0B" stroke="#1A1A1A" stroke-width="6"/>
+
+      <!-- Bottom Left Node -->
+      <circle cx="180" cy="1170" r="32" fill="#1A1A1A"/>
+      <circle cx="180" cy="1170" r="16" fill="#F59E0B" stroke="#1A1A1A" stroke-width="6"/>
+
+      <!-- Bottom Right Node -->
+      <circle cx="900" cy="1170" r="32" fill="#1A1A1A"/>
+      <circle cx="900" cy="1170" r="16" fill="#F59E0B" stroke="#1A1A1A" stroke-width="6"/>
+
+    </g>
+
+    <!-- PUSH FORCE ARROWS (Pointing Up-Left & Up-Right along side beams) -->
+    <g>
+      <!-- Left Beam Push Chevrons -->
+      <g transform="translate(360, 880) rotate(58)">
+        <path d="M-20,-10 L0,10 L20,-10" fill="none" stroke="#1A1A1A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M-20,-10 L0,10 L20,-10" fill="none" stroke="#38BDF8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g transform="translate(270, 1025) rotate(58)">
+        <path d="M-20,-10 L0,10 L20,-10" fill="none" stroke="#1A1A1A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M-20,-10 L0,10 L20,-10" fill="none" stroke="#38BDF8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g transform="translate(450, 735) rotate(58)">
+        <path d="M-20,-10 L0,10 L20,-10" fill="none" stroke="#1A1A1A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M-20,-10 L0,10 L20,-10" fill="none" stroke="#38BDF8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+
+      <!-- Right Beam Push Chevrons -->
+      <g transform="translate(720, 880) rotate(-58)">
+        <path d="M-20,-10 L0,10 L20,-10" fill="none" stroke="#1A1A1A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M-20,-10 L0,10 L20,-10" fill="none" stroke="#38BDF8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g transform="translate(810, 1025) rotate(-58)">
+        <path d="M-20,-10 L0,10 L20,-10" fill="none" stroke="#1A1A1A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M-20,-10 L0,10 L20,-10" fill="none" stroke="#38BDF8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g transform="translate(630, 735) rotate(-58)">
+        <path d="M-20,-10 L0,10 L20,-10" fill="none" stroke="#1A1A1A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M-20,-10 L0,10 L20,-10" fill="none" stroke="#38BDF8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </g>
+
+    <!-- PULL FORCE ARROWS (Pointing Inward on Bottom Beam) -->
+    <g>
+      <!-- Left pulling right -->
+      <g transform="translate(400, 1170)">
+        <path d="M-15,-15 L5,0 L-15,15" fill="none" stroke="#1A1A1A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M-15,-15 L5,0 L-15,15" fill="none" stroke="#EF4444" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <!-- Right pulling left -->
+      <g transform="translate(680, 1170) rotate(180)">
+        <path d="M-15,-15 L5,0 L-15,15" fill="none" stroke="#1A1A1A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M-15,-15 L5,0 L-15,15" fill="none" stroke="#EF4444" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </g>
+
+    <!-- TOP LOAD / WEIGHT (Amber Heavy Object pressing down on apex) -->
+    <g class="weight-group">
+      <!-- Force Vector Arrow Down -->
+      <g transform="translate(540, 480)">
+        <path d="M0,0 L0,80" fill="none" stroke="#1A1A1A" stroke-width="12" stroke-linecap="round"/>
+        <path d="M0,0 L0,80" fill="none" stroke="#F59E0B" stroke-width="8" stroke-linecap="round"/>
+        <path d="M-15,65 L0,85 L15,65" fill="none" stroke="#1A1A1A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M-15,65 L0,85 L15,65" fill="#F59E0B" stroke="#F59E0B" stroke-width="2" stroke-linejoin="round"/>
+      </g>
+
+      <!-- Weight Box -->
+      <rect x="460" y="360" width="160" height="120" rx="16" fill="#F59E0B" stroke="#1A1A1A" stroke-width="8" filter="url(#flat-shadow)"/>
+      <!-- Inner weight detail -->
+      <rect x="490" y="390" width="100" height="60" rx="8" fill="#D97706" stroke="#1A1A1A" stroke-width="6"/>
+      <circle cx="540" cy="420" r="10" fill="#1A1A1A"/>
+    </g>
+
+  </svg>
+</div>
+
+</body>
+</html>

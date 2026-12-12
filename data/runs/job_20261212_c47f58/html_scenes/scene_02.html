@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #F5F0E6;
+    font-family: system-ui, sans-serif;
+  }
+  .stage {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+  }
+  svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Keyframe Animations for 2.69s loop */
+  @keyframes cableTension {
+    0% { transform: translateY(0px) scaleY(1); }
+    50% { transform: translateY(35px) scaleY(0.96) skewX(2deg); }
+    100% { transform: translateY(0px) scaleY(1); }
+  }
+
+  @keyframes shadowPulse {
+    0% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.15) translateY(20px); }
+    100% { opacity: 0.3; transform: scale(1); }
+  }
+
+  @keyframes weightBob {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(40px); }
+    100% { transform: translateY(0px); }
+  }
+
+  @keyframes arrowPulse {
+    0% { opacity: 0.4; transform: scale(0.95); }
+    50% { opacity: 1; transform: scale(1.05); }
+    100% { opacity: 0.4; transform: scale(0.95); }
+  }
+
+  @keyframes warningFlash {
+    0%, 100% { opacity: 0.2; }
+    50% { opacity: 0.5; }
+  }
+
+  .animated-cable {
+    animation: cableTension 2.69s ease-in-out infinite;
+    transform-origin: 540px 350px;
+  }
+
+  .animated-weight {
+    animation: weightBob 2.69s ease-in-out infinite;
+    transform-origin: 540px 1150px;
+  }
+
+  .animated-shadow {
+    animation: shadowPulse 2.69s ease-in-out infinite;
+    transform-origin: 540px 1450px;
+  }
+
+  .pulse-indicator {
+    animation: arrowPulse 1.345s ease-in-out infinite;
+    transform-origin: 540px 870px;
+  }
+
+  .bg-grid {
+    animation: warningFlash 2.69s ease-in-out infinite;
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <!-- Definitions for drop shadows and gradients -->
+    <defs>
+      <filter id="drop-shadow" x="-10%" y="-10%" width="130%" height="130%">
+        <feDropShadow dx="0" dy="12" stdDeviation="0" flood-color="#1A1A1A" flood-opacity="1"/>
+      </filter>
+      <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="25"/>
+        <feOffset dx="0" dy="40" result="offsetblur"/>
+        <feComponentTransfer>
+          <feFuncA type="linear" slope="0.15"/>
+        </feComponentTransfer>
+        <feMerge> 
+          <feMergeNode/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+      <linearGradient id="steel-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#475569" />
+        <stop offset="30%" stop-color="#94A3B8" />
+        <stop offset="70%" stop-color="#64748B" />
+        <stop offset="100%" stop-color="#334155" />
+      </linearGradient>
+      <linearGradient id="steel-highlight" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.4"/>
+        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="amber-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#FBBF24" />
+        <stop offset="100%" stop-color="#D97706" />
+      </linearGradient>
+    </defs>
+
+    <!-- Blueprint Grid Background -->
+    <g class="bg-grid" stroke="#1A1A1A" stroke-width="2" opacity="0.15">
+      <path d="M 0,320 L 1080,320 M 0,640 L 1080,640 M 0,960 L 1080,960 M 0,1280 L 1080,1280 M 0,1600 L 1080,1600" />
+      <path d="M 270,0 L 270,1920 M 540,0 L 540,1920 M 810,0 L 810,1920" />
+    </g>
+
+    <!-- Ambient Shadow on Ground for Weight -->
+    <ellipse class="animated-shadow" cx="540" cy="1480" rx="180" ry="35" fill="#1A1A1A" opacity="0.3" />
+
+    <!-- UPPER ANCHOR / ANCHOR PLATE -->
+    <g filter="url(#drop-shadow)">
+      <path d="M 440,280 L 640,280 L 660,350 L 420,350 Z" fill="#64748B" stroke="#1A1A1A" stroke-width="8" stroke-linejoin="round" />
+      <circle cx="540" cy="315" r="16" fill="#1A1A1A" />
+    </g>
+
+    <!-- MAIN ANIMATED CABLE ASSEMBLY -->
+    <g class="animated-cable">
+      <!-- Cable Background Shadow Line -->
+      <path d="M 524,350 L 524,1150" stroke="#1A1A1A" stroke-width="8" stroke-dasharray="12 12" opacity="0.2"/>
+
+      <!-- Multi-strand Steel Cable (Detailed Flat Cel-Shaded Vector) -->
+      <!-- Left Strand -->
+      <path d="M 515,350 C 505,550 535,950 515,1150" fill="none" stroke="#475569" stroke-width="16" stroke-linecap="round" filter="url(#drop-shadow)"/>
+      <path d="M 515,350 C 505,550 535,950 515,1150" fill="none" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+
+      <!-- Center Strand -->
+      <path d="M 540,350 C 530,550 550,950 540,1150" fill="none" stroke="url(#steel-grad)" stroke-width="24" stroke-linecap="round" filter="url(#drop-shadow)"/>
+      <path d="M 534,350 C 524,550 544,950 534,1150" fill="none" stroke="url(#steel-highlight)" stroke-width="6" stroke-linecap="round"/>
+
+      <!-- Right Strand -->
+      <path d="M 565,350 C 575,550 545,950 565,1150" fill="none" stroke="#334155" stroke-width="16" stroke-linecap="round" filter="url(#drop-shadow)"/>
+      <path d="M 565,350 C 575,550 545,950 565,1150" fill="none" stroke="#64748B" stroke-width="6" stroke-linecap="round"/>
+
+      <!-- Cross-hatch helical texture highlights for cable realism -->
+      <path d="M 515,400 L 565,430 M 520,500 L 560,530 M 518,600 L 562,630 M 515,700 L 565,730 M 520,800 L 560,830 M 518,900 L 562,930 M 515,1000 L 565,1030 M 520,1100 L 560,1130" 
+            stroke="#1A1A1A" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+    </g>
+
+    <!-- TENSION FOCUS / MAGNIFIER HUD RING (Centered safely in frame) -->
+    <g class="pulse-indicator" filter="url(#drop-shadow)">
+      <circle cx="540" cy="750" r="110" fill="none" stroke="#EF4444" stroke-width="6" stroke-dasharray="16 10" opacity="0.8"/>
+      <circle cx="540" cy="750" r="125" fill="none" stroke="#1A1A1A" stroke-width="4" opacity="0.3"/>
+      <!-- Target crosshairs -->
+      <path d="M 540,610 L 540,630 M 540,870 L 540,890 M 400,750 L 420,750 M 660,750 L 680,750" stroke="#1A1A1A" stroke-width="6" stroke-linecap="round"/>
+    </g>
+
+    <!-- LOWER HEAVY MASS / CARGO BLOCK -->
+    <g class="animated-weight" filter="url(#soft-shadow)">
+      <!-- Cable Attachment Ring -->
+      <path d="M 500,1130 C 500,1090 580,1090 580,1130" fill="none" stroke="#1A1A1A" stroke-width="8" stroke-linecap="round"/>
+      <rect x="520" y="1125" width="40" height="30" fill="#64748B" stroke="#1A1A1A" stroke-width="8" rx="6" />
+
+      <!-- Massive Weight Body (Warm Amber & Steel Theme) -->
+      <rect x="360" y="1155" width="360" height="260" rx="24" fill="url(#amber-grad)" stroke="#1A1A1A" stroke-width="8" />
+      
+      <!-- Industrial Hazard Stripes on Weight -->
+      <g clip-path="url(#weight-clip)">
+        <path d="M 380,1415 L 440,1155 M 460,1415 L 520,1155 M 540,1415 L 600,1155 M 620,1415 L 680,1155" 
+              stroke="#1A1A1A" stroke-width="12" opacity="0.25" stroke-linecap="round"/>
+      </g>
+
+      <!-- Inner Plate Detail -->
+      <rect x="410" y="1205" width="260" height="160" rx="16" fill="#1A1A1A" opacity="0.1" />
+      <rect x="430" y="1225" width="220" height="120" rx="12" fill="none" stroke="#1A1A1A" stroke-width="6" />
+      
+      <!-- Heavy Bolt Heads -->
+      <circle cx="410" cy="1195" r="10" fill="#64748B" stroke="#1A1A1A" stroke-width="6"/>
+      <circle cx="670" cy="1195" r="10" fill="#64748B" stroke="#1A1A1A" stroke-width="6"/>
+      <circle cx="410" cy="1395" r="10" fill="#64748B" stroke="#1A1A1A" stroke-width="6"/>
+      <circle cx="670" cy="1395" r="10" fill="#64748B" stroke="#1A1A1A" stroke-width="6"/>
+    </g>
+
+    <!-- FOREGROUND ACCENT: Dynamic Stress/Force Arrows (Bending/Pinching visual cues) -->
+    <g class="animated-cable" stroke="#1A1A1A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Left Pinch Arrow -->
+      <path d="M 450,730 L 510,750 L 450,770" fill="#EF4444" filter="url(#drop-shadow)"/>
+      <!-- Right Pinch Arrow -->
+      <path d="M 630,750 L 570,730 L 630,770" fill="#EF4444" filter="url(#drop-shadow)"/>
+    </g>
+
+  </svg>
+</div>
+</body>
+</html>

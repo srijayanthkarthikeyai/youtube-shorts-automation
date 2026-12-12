@@ -1,0 +1,45 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: ShortsCap,Arial,74,&H00FFFFFF,&H0000FFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,6,2,2,60,60,340,1
+Style: Callout,Arial,86,&H0000E5FF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,2,0,1,8,3,8,80,80,280,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.08,0:00:00.62,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}Ever wonder how
+Dialogue: 0,0:00:00.62,0:00:01.92,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}your headphones literally
+Dialogue: 0,0:00:01.94,0:00:03.56,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}delete loud outside
+Dialogue: 0,0:00:03.56,0:00:04.95,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}noises Sound doesn't
+Dialogue: 0,0:00:04.95,0:00:05.63,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}just block out
+Dialogue: 0,0:00:05.98,0:00:06.69,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}It gets actively
+Dialogue: 0,0:00:06.70,0:00:08.35,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}destroyed Tiny built-in
+Dialogue: 0,0:00:08.49,0:00:09.65,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}microphones listen to
+Dialogue: 0,0:00:09.66,0:00:10.83,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}the chaos around
+Dialogue: 0,0:00:10.83,0:00:12.57,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}you constantly Instantly
+Dialogue: 0,0:00:12.75,0:00:13.89,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}a tiny computer
+Dialogue: 0,0:00:13.90,0:00:15.13,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}inside analyzes that
+Dialogue: 0,0:00:15.21,0:00:16.34,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}incoming sound wave
+Dialogue: 0,0:00:16.74,0:00:17.41,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}Then it generates
+Dialogue: 0,0:00:17.53,0:00:18.27,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}a brand new
+Dialogue: 0,0:00:18.27,0:00:18.83,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}wave of its
+Dialogue: 0,0:00:18.83,0:00:19.84,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}own This new
+Dialogue: 0,0:00:19.84,0:00:20.55,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}wave is an
+Dialogue: 0,0:00:20.57,0:00:21.99,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}exact mathematical opposite
+Dialogue: 0,0:00:22.32,0:00:23.24,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}a mirror image
+Dialogue: 0,0:00:23.64,0:00:24.25,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}When the crest
+Dialogue: 0,0:00:24.35,0:00:25.18,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}meets a trough
+Dialogue: 0,0:00:25.42,0:00:26.08,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}they cancel each
+Dialogue: 0,0:00:26.08,0:00:27.41,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}other out Physics
+Dialogue: 0,0:00:27.41,0:00:28.73,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}turns loud engine
+Dialogue: 0,0:00:28.73,0:00:29.86,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}roars into total
+Dialogue: 0,0:00:29.87,0:00:30.90,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}peaceful silence
+Dialogue: 1,0:00:00.30,0:00:04.34,Callout,,0,0,0,,{\fscx0\fscy0\t(0,180,\fscx112\fscy112)\t(180,280,\fscx100\fscy100)}DELETE SOUND
+Dialogue: 1,0:00:07.86,0:00:11.83,Callout,,0,0,0,,{\fscx0\fscy0\t(0,180,\fscx112\fscy112)\t(180,280,\fscx100\fscy100)}TINY MIC
+Dialogue: 1,0:00:12.28,0:00:16.51,Callout,,0,0,0,,{\fscx0\fscy0\t(0,180,\fscx112\fscy112)\t(180,280,\fscx100\fscy100)}CHIP
+Dialogue: 1,0:00:19.69,0:00:23.42,Callout,,0,0,0,,{\fscx0\fscy0\t(0,180,\fscx112\fscy112)\t(180,280,\fscx100\fscy100)}MIRROR WAVE
+Dialogue: 1,0:00:23.87,0:00:26.71,Callout,,0,0,0,,{\fscx0\fscy0\t(0,180,\fscx112\fscy112)\t(180,280,\fscx100\fscy100)}FLAT LINE

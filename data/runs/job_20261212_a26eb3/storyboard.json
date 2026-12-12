@@ -1,0 +1,119 @@
+{
+  "job_id": "job_20261212_a26eb3",
+  "topic": "Why bridges are shaped like triangles and never squares",
+  "style_preset": "2d_blueprint",
+  "aspect_ratio": "9:16",
+  "hook": "Why do bridges use triangles instead of squares?",
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Why do bridges use triangles instead of squares?",
+      "visual_prompt": "A simple wooden square structure bending sideways under a heavy weight, Clean 2D cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern YouTube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, vertical 9:16 framing, no text or letters inside the image.",
+      "camera_motion": "slow_push_in",
+      "callout_text": "SQUARE SHAPE",
+      "sfx_cue": "whoosh",
+      "audio_duration_sec": 2.64,
+      "keyframe_path": null,
+      "clip_path": "C:\\Users\\karthikeya\\OneDrive\\Desktop\\projects\\youtube-shorts-automation\\data\\runs\\job_20261212_a26eb3\\clips\\scene_01.mp4"
+    },
+    {
+      "id": 2,
+      "narration": "Squares are weak because their corners can easily fold.",
+      "visual_prompt": "A square geometric frame collapsing diagonally into a rhombus shape, Clean 2D cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern YouTube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, vertical 9:16 framing, no text or letters inside the image.",
+      "camera_motion": "pan_left",
+      "callout_text": "WEAK JOINTS",
+      "sfx_cue": "pop",
+      "audio_duration_sec": 2.736,
+      "keyframe_path": null,
+      "clip_path": "C:\\Users\\karthikeya\\OneDrive\\Desktop\\projects\\youtube-shorts-automation\\data\\runs\\job_20261212_a26eb3\\clips\\scene_02.mp4"
+    },
+    {
+      "id": 3,
+      "narration": "Push on a square and it will completely collapse.",
+      "visual_prompt": "A hand pushing down on a square frame flattening it completely, Clean 2D cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern YouTube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, vertical 9:16 framing, no text or letters inside the image.",
+      "camera_motion": "macro_zoom",
+      "callout_text": null,
+      "sfx_cue": "whoosh",
+      "audio_duration_sec": 2.472,
+      "keyframe_path": null,
+      "clip_path": "C:\\Users\\karthikeya\\OneDrive\\Desktop\\projects\\youtube-shorts-automation\\data\\runs\\job_20261212_a26eb3\\clips\\scene_03.mp4"
+    },
+    {
+      "id": 4,
+      "narration": "Now look at what happens when you build a triangle.",
+      "visual_prompt": "A solid rigid triangle frame standing upright with bright glowing corners, Clean 2D cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern YouTube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, vertical 9:16 framing, no text or letters inside the image.",
+      "camera_motion": "static_cutaway",
+      "callout_text": "THE TRIANGLE",
+      "sfx_cue": "pop",
+      "audio_duration_sec": 2.4,
+      "keyframe_path": null,
+      "clip_path": "C:\\Users\\karthikeya\\OneDrive\\Desktop\\projects\\youtube-shorts-automation\\data\\runs\\job_20261212_a26eb3\\clips\\scene_04.mp4"
+    },
+    {
+      "id": 5,
+      "narration": "Triangles lock their shape in place using three fixed points.",
+      "visual_prompt": "Three colored anchor points connected by sturdy beams forming a triangle, Clean 2D cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern YouTube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, vertical 9:16 framing, no text or letters inside the image.",
+      "camera_motion": "pan_right",
+      "callout_text": null,
+      "sfx_cue": "whoosh",
+      "audio_duration_sec": 3.168,
+      "keyframe_path": null,
+      "clip_path": "C:\\Users\\karthikeya\\OneDrive\\Desktop\\projects\\youtube-shorts-automation\\data\\runs\\job_20261212_a26eb3\\clips\\scene_05.mp4"
+    },
+    {
+      "id": 6,
+      "narration": "Push on the top corner and the force spreads out.",
+      "visual_prompt": "Arrows showing pressure splitting evenly down both sides of a triangle, Clean 2D cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern YouTube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, vertical 9:16 framing, no text or letters inside the image.",
+      "camera_motion": "slow_push_in",
+      "callout_text": "EQUAL FORCE",
+      "sfx_cue": "pop",
+      "audio_duration_sec": 2.4,
+      "keyframe_path": null,
+      "clip_path": "C:\\Users\\karthikeya\\OneDrive\\Desktop\\projects\\youtube-shorts-automation\\data\\runs\\job_20261212_a26eb3\\clips\\scene_06.mp4"
+    },
+    {
+      "id": 7,
+      "narration": "The bottom beam pulls and the side beams push back.",
+      "visual_prompt": "Push and pull vector arrows glowing brightly along the triangle beams, Clean 2D cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern YouTube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, vertical 9:16 framing, no text or letters inside the image.",
+      "camera_motion": "macro_zoom",
+      "callout_text": null,
+      "sfx_cue": "whoosh",
+      "audio_duration_sec": 2.568,
+      "keyframe_path": null,
+      "clip_path": "C:\\Users\\karthikeya\\OneDrive\\Desktop\\projects\\youtube-shorts-automation\\data\\runs\\job_20261212_a26eb3\\clips\\scene_07.mp4"
+    },
+    {
+      "id": 8,
+      "narration": "This makes the triangle impossible to deform without breaking.",
+      "visual_prompt": "A heavy weight pressing down on a rigid triangle that stays completely stable, Clean 2D cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern YouTube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, vertical 9:16 framing, no text or letters inside the image.",
+      "camera_motion": "static_cutaway",
+      "callout_text": "UNBREAKABLE",
+      "sfx_cue": "pop",
+      "audio_duration_sec": 3.288,
+      "keyframe_path": null,
+      "clip_path": "C:\\Users\\karthikeya\\OneDrive\\Desktop\\projects\\youtube-shorts-automation\\data\\runs\\job_20261212_a26eb3\\clips\\scene_08.mp4"
+    },
+    {
+      "id": 9,
+      "narration": "That is why every strong bridge relies on triangles.",
+      "visual_prompt": "A majestic metal truss bridge made entirely of interlocking triangles, Clean 2D cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern YouTube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, vertical 9:16 framing, no text or letters inside the image.",
+      "camera_motion": "pan_left",
+      "callout_text": null,
+      "sfx_cue": "whoosh",
+      "audio_duration_sec": 2.904,
+      "keyframe_path": null,
+      "clip_path": "C:\\Users\\karthikeya\\OneDrive\\Desktop\\projects\\youtube-shorts-automation\\data\\runs\\job_20261212_a26eb3\\clips\\scene_09.mp4"
+    }
+  ],
+  "metadata": {
+    "title": "Why Bridges Are Shaped Like Triangles",
+    "description": "Discover the engineering secret behind why bridges use triangles instead of squares to stay strong and safe.",
+    "tags": [
+      "science",
+      "engineering",
+      "bridges",
+      "physics",
+      "education"
+    ]
+  }
+}

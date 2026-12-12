@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1080px;
+    height: 1920px;
+    background: #F5F0E6;
+    overflow: hidden;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  .stage {
+    width: 1080px;
+    height: 1920px;
+    position: relative;
+  }
+
+  /* Grid background pattern */
+  .grid-bg {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: 
+      linear-gradient(to right, rgba(26,26,26,0.04) 2px, transparent 2px),
+      linear-gradient(to bottom, rgba(26,26,26,0.04) 2px, transparent 2px);
+    background-size: 60px 60px;
+  }
+
+  svg {
+    width: 1080px;
+    height: 1920px;
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+
+  /* Sound wave ripples traveling left to right */
+  @keyframes wave-travel {
+    0% { transform: translateX(-150px); opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: translateX(150px); opacity: 0; }
+  }
+
+  .incoming-wave {
+    animation: wave-travel 1.2s infinite linear;
+  }
+
+  /* Peaceful pulse background rings */
+  @keyframes peaceful-pulse {
+    0% { transform: scale(0.95); opacity: 0.8; }
+    50% { transform: scale(1.05); opacity: 1; }
+    100% { transform: scale(0.95); opacity: 0.8; }
+  }
+
+  .zen-glow {
+    animation: peaceful-pulse 3s infinite ease-in-out;
+    transform-origin: 540px 870px;
+  }
+
+  /* Floating zzz or peaceful particles */
+  @keyframes float-up {
+    0% { transform: translateY(0px) scale(0.8); opacity: 0; }
+    30% { opacity: 1; }
+    100% { transform: translateY(-180px) scale(1.2); opacity: 0; }
+  }
+
+  .float-particle-1 { animation: float-up 2.5s infinite ease-out; }
+  .float-particle-2 { animation: float-up 2.2s infinite ease-out 0.8s; }
+  .float-particle-3 { animation: float-up 2.8s infinite ease-out 1.4s; }
+
+  /* Engine noise wave erratic vibration */
+  @keyframes noise-shake {
+    0% { transform: translate(0, 0); }
+    20% { transform: translate(-4px, 3px); }
+    40% { transform: translate(3px, -4px); }
+    60% { transform: translate(-2px, -3px); }
+    80% { transform: translate(4px, 2px); }
+    100% { transform: translate(0, 0); }
+  }
+
+  .engine-noise-container {
+    animation: noise-shake 0.3s infinite ease-in-out;
+    transform-origin: 200px 870px;
+  }
+
+  /* Anti-phase wave mirroring */
+  @keyframes anti-phase {
+    0% { transform: scaleX(1) translateY(0); opacity: 0.9; }
+    50% { transform: scaleX(1) translateY(-5px); opacity: 1; }
+    100% { transform: scaleX(1) translateY(0); opacity: 0.9; }
+  }
+  .cancelling-wave {
+    animation: anti-phase 0.6s infinite ease-in-out;
+  }
+
+  /* Headphone subtle breathing */
+  @keyframes breathe {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.015); }
+  }
+  .breathing-head {
+    animation: breathe 3s infinite ease-in-out;
+    transform-origin: 540px 870px;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="grid-bg"></div>
+
+  <svg viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+    
+    <!-- DEFINITIONS FOR SHADOWS & GRADIENTS -->
+    <defs>
+      <filter id="drop-shadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="12" stdDeviation="0" flood-color="#1A1A1A" flood-opacity="1"/>
+      </filter>
+      <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="8" stdDeviation="4" flood-color="#1A1A1A" flood-opacity="0.15"/>
+      </filter>
+      <linearGradient id="sky-blue-grad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#38BDF8"/>
+        <stop offset="100%" stop-color="#0284C7"/>
+      </linearGradient>
+      <linearGradient id="amber-grad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#F59E0B"/>
+        <stop offset="100%" stop-color="#D97706"/>
+      </linearGradient>
+      <linearGradient id="coral-grad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#EF4444"/>
+        <stop offset="100%" stop-color="#DC2626"/>
+      </linearGradient>
+      <linearGradient id="mint-grad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#10B981"/>
+        <stop offset="100%" stop-color="#059669"/>
+      </linearGradient>
+    </defs>
+
+    <!-- ZEN GLOW BACKDROP BEHIND CHARACTER -->
+    <g class="zen-glow">
+      <circle cx="540" cy="870" r="320" fill="#38BDF8" opacity="0.15" />
+      <circle cx="540" cy="870" r="240" fill="#38BDF8" opacity="0.2" />
+    </g>
+
+    <!-- ENGINE ROAR VISUALIZATION (LEFT SIDE) -->
+    <g class="engine-noise-container" filter="url(#drop-shadow)">
+      <!-- Giant Speaker / Engine Icon Base -->
+      <path d="M 120 810 L 220 750 L 220 990 L 120 930 Z" fill="#64748B" stroke="#1A1A1A" stroke-width="8" stroke-linejoin="round" />
+      <rect x="80" y="810" width="40" height="120" rx="10" fill="#1A1A1A" />
+      
+      <!-- Chaotic Red Sound Waves Emanating -->
+      <path d="M 270 790 Q 320 830 320 870 Q 320 910 270 950" stroke="#EF4444" stroke-width="8" stroke-linecap="round" fill="none"/>
+      <path d="M 310 750 Q 380 810 380 870 Q 380 930 310 990" stroke="#EF4444" stroke-width="8" stroke-linecap="round" fill="none"/>
+      <path d="M 350 710 Q 440 790 440 870 Q 440 950 350 1030" stroke="#EF4444" stroke-width="8" stroke-linecap="round" fill="none"/>
+
+      <!-- Floating jagged warning shards -->
+      <path d="M 280 670 L 300 700 L 270 710 Z" fill="#EF4444" stroke="#1A1A1A" stroke-width="6" />
+      <path d="M 380 1060 L 410 1080 L 390 1100 Z" fill="#EF4444" stroke="#1A1A1A" stroke-width="6" />
+    </g>
+
+
+    <!-- SERENE PERSON WITH HEADPHONES (CENTERED) -->
+    <g class="breathing-head" filter="url(#drop-shadow)">
+      
+      <!-- Torso & Shoulders -->
+      <path d="M 380 1150 C 380 1030 700 1030 700 1150 L 780 1320 L 300 1320 Z" fill="#64748B" stroke="#1A1A1A" stroke-width="8" stroke-linejoin="round"/>
+      <!-- Collar / Shirt detail -->
+      <path d="M 460 1150 L 540 1220 L 620 1150" fill="none" stroke="#1A1A1A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <!-- Neck -->
+      <rect x="470" y="990" width="140" height="100" fill="#F5D0B1" stroke="#1A1A1A" stroke-width="8" />
+
+      <!-- Head Base -->
+      <circle cx="540" cy="870" r="160" fill="#F5D0B1" stroke="#1A1A1A" stroke-width="8" />
+
+      <!-- Peaceful Closed Eyes (Arcs) -->
+      <path d="M 475 860 Q 495 880 515 860" fill="none" stroke="#1A1A1A" stroke-width="8" stroke-linecap="round"/>
+      <path d="M 565 860 Q 585 880 605 860" fill="none" stroke="#1A1A1A" stroke-width="8" stroke-linecap="round"/>
+
+      <!-- Serene Smile -->
+      <path d="M 520 920 Q 540 940 560 920" fill="none" stroke="#1A1A1A" stroke-width="8" stroke-linecap="round"/>
+
+      <!-- Rosy Cheeks -->
+      <circle cx="475" cy="900" r="20" fill="#EF4444" opacity="0.3"/>
+      <circle cx="605" cy="900" r="20" fill="#EF4444" opacity="0.3"/>
+
+      <!-- OVER-EAR HEADPHONES -->
+      <!-- Headband Arch -->
+      <path d="M 410 840 C 410 680 670 680 670 840" fill="none" stroke="#1A1A1A" stroke-width="24" stroke-linecap="round"/>
+      <path d="M 410 840 C 410 680 670 680 670 840" fill="none" stroke="#38BDF8" stroke-width="12" stroke-linecap="round"/>
+
+      <!-- Left Ear Cup (with active blue glow ring) -->
+      <g filter="url(#soft-shadow)">
+        <rect x="370" y="800" width="70" height="140" rx="35" fill="#38BDF8" stroke="#1A1A1A" stroke-width="8"/>
+        <!-- Inner glowing ring -->
+        <rect x="390" y="825" width="30" height="90" rx="15" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="6"/>
+      </g>
+
+      <!-- Right Ear Cup -->
+      <g filter="url(#soft-shadow)">
+        <rect x="640" y="800" width="70" height="140" rx="35" fill="#38BDF8" stroke="#1A1A1A" stroke-width="8"/>
+        <!-- Inner glowing ring -->
+        <rect x="660" y="825" width="30" height="90" rx="15" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="6"/>
+      </g>
+
+    </g>
+
+
+    <!-- ACTIVE NOISE CANCELLATION (ANC) INTERFERENCE LAYER -->
+    <!-- Sound Waves neutralizing right at the headphones -->
+    <g class="cancelling-wave">
+      <!-- Incoming Red Wave hitting left earmuff -->
+      <path d="M 380 770 Q 340 820 380 870 Q 420 920 380 970" stroke="#EF4444" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.7"/>
+      <!-- Generating Mint/Blue Anti-Phase Wave to cancel it -->
+      <path d="M 380 970 Q 420 920 380 870 Q 340 820 380 770" stroke="#10B981" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.9"/>
+      
+      <!-- Collision Spark / Energy Zap in middle of wave clash -->
+      <circle cx="380" cy="870" r="14" fill="#F59E0B" stroke="#1A1A1A" stroke-width="6" />
+    </g>
+
+
+    <!-- PEACEFUL FLOATING SYMBOLS (Zzz / Mint Sparks) -->
+    <g stroke="#1A1A1A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+      
+      <!-- Z 1 -->
+      <g class="float-particle-1" transform="translate(680, 750)">
+        <rect x="-30" y="-30" width="60" height="60" rx="12" fill="#10B981" />
+        <path d="M -12 -12 L 12 -12 L -12 12 L 12 12" fill="none" stroke="#F5F0E6" stroke-width="6" />
+      </g>
+
+      <!-- Z 2 -->
+      <g class="float-particle-2" transform="translate(750, 620)">
+        <rect x="-25" y="-25" width="50" height="50" rx="10" fill="#38BDF8" />
+        <path d="M -10 -10 L 10 -10 L -10 10 L 10 10" fill="none" stroke="#F5F0E6" stroke-width="6" />
+      </g>
+
+      <!-- Sparkle / Peaceful Plus -->
+      <g class="float-particle-3" transform="translate(320, 640)">
+        <circle cx="0" cy="0" r="22" fill="#F59E0B" />
+        <path d="M 0 -10 L 0 10 M -10 0 L 10 0" stroke="#F5F0E6" stroke-width="6" />
+      </g>
+
+    </g>
+
+
+    <!-- SCIENTIFIC WAVE PHASE OVERLAYS (SUBTLE BLUEPRINT BADGES) -->
+    <g transform="translate(540, 1500)" filter="url(#soft-shadow)">
+      <!-- Badge pill background -->
+      <rect x="-220" y="-50" width="440" height="100" rx="50" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="8" />
+      
+      <!-- Mini wave icon inside badge: Red peak + Green trough cancelling -->
+      <path d="M -160 0 Q -140 -25 -120 0 Q -100 25 -80 0" stroke="#EF4444" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M -160 0 Q -140 25 -120 0 Q -100 -25 -80 0" stroke="#10B981" stroke-width="6" fill="none" stroke-linecap="round"/>
+      
+      <line x1="-50" y1="-25" x2="-50" y2="25" stroke="#1A1A1A" stroke-width="6" stroke-linecap="round"/>
+
+      <!-- Result Equals Flat Line -->
+      <rect x="-10" y="-6" width="30" height="12" rx="6" fill="#10B981" stroke="#1A1A1A" stroke-width="6"/>
+      <rect x="30" y="-6" width="30" height="12" rx="6" fill="#10B981" stroke="#1A1A1A" stroke-width="6"/>
+
+      <!-- Checkmark symbol -->
+      <path d="M 100 -10 L 125 15 L 170 -20" fill="none" stroke="#10B981" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+  </svg>
+</div>
+
+</body>
+</html>

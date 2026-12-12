@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920, initial-scale=1.0">
+<title>Elevator Safety</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #F5F0E6;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  .scene-container {
+    width: 1080px;
+    height: 1920px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Sky / Background elements animation */
+  @keyframes cloudMove {
+    0% { transform: translateX(-200px); }
+    100% { transform: translateX(1200px); }
+  }
+  .cloud-1 { animation: cloudMove 18s linear infinite; }
+  .cloud-2 { animation: cloudMove 25s linear infinite; animation-delay: -5s; }
+
+  /* Skyscraper subtle breathing/pulse or glow */
+  @keyframes buildingPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.003); }
+  }
+  .skyscraper-group {
+    animation: buildingPulse 3.26s ease-in-out infinite;
+    transform-origin: 540px 950px;
+  }
+
+  /* Elevator car smooth vertical motion */
+  @keyframes elevatorRide {
+    0% { transform: translateY(0px); }
+    30% { transform: translateY(-40px); }
+    70% { transform: translateY(40px); }
+    100% { transform: translateY(0px); }
+  }
+  .elevator-car-group {
+    animation: elevatorRide 3.26s ease-in-out infinite;
+  }
+
+  /* Shield / Safety pulse animation */
+  @keyframes shieldGlow {
+    0%, 100% { opacity: 0.25; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(1.05); }
+  }
+  .safety-shield {
+    animation: shieldGlow 1.63s ease-in-out infinite;
+    transform-origin: 540px 880px;
+  }
+
+  /* Checkmark pop animation */
+  @keyframes checkPop {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+  }
+  .check-badge {
+    animation: checkPop 1.63s ease-in-out infinite;
+    transform-origin: 540px 520px;
+  }
+
+  /* Cable vibration simulating tension/strength */
+  @keyframes cableVibe {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-1px); }
+    75% { transform: translateX(1px); }
+  }
+  .tension-cables {
+    animation: cableVibe 0.1s linear infinite;
+  }
+</style>
+</head>
+<body>
+
+<div class="scene-container">
+  <svg width="1080" height="1920" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+    
+    <!-- DEFINITIONS -->
+    <defs>
+      <!-- Sky Gradient -->
+      <linearGradient id="skyGrad" x1="540" y1="0" x2="540" y2="1920" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#38BDF8" />
+        <stop offset="60%" stop-color="#E0F2FE" />
+        <stop offset="100%" stop-color="#F5F0E6" />
+      </linearGradient>
+
+      <!-- Glass Building Gradient -->
+      <linearGradient id="glassGrad" x1="340" y1="400" x2="740" y2="1500" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#93C5FD" />
+        <stop offset="50%" stop-color="#60A5FA" />
+        <stop offset="100%" stop-color="#3B82F6" />
+      </linearGradient>
+
+      <!-- Glass Highlight -->
+      <linearGradient id="glassHighlight" x1="340" y1="400" x2="540" y2="1500" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.5" />
+        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+      </linearGradient>
+
+      <!-- Drop Shadow Filter -->
+      <filter id="dropShadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="12" stdDeviation="0" flood-color="#1A1A1A" flood-opacity="1"/>
+      </filter>
+
+      <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur stdDeviation="15" result="blur" />
+        <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+      </filter>
+    </defs>
+
+    <!-- 1. BACKGROUND SKY & ENVIRONMENT -->
+    <rect width="1080" height="1920" fill="url(#skyGrad)" />
+
+    <!-- Animated Clouds -->
+    <g class="cloud-1" opacity="0.6" transform="translate(0, 200)">
+      <path d="M50 100 C50 70 80 50 110 60 C130 30 170 30 190 60 C220 50 250 70 250 100 C250 130 220 140 190 140 L110 140 C80 140 50 130 50 100 Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round"/>
+    </g>
+    <g class="cloud-2" opacity="0.6" transform="translate(200, 400)">
+      <path d="M50 100 C50 70 80 50 110 60 C130 30 170 30 190 60 C220 50 250 70 250 100 C250 130 220 140 190 140 L110 140 C80 140 50 130 50 100 Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Sun Background Element -->
+    <circle cx="850" cy="350" r="90" fill="#F59E0B" stroke="#1A1A1A" stroke-width="8" filter="url(#dropShadow)" />
+
+    <!-- 2. SKYSCRAPER (CENTERED FOCAL SUBJECT) -->
+    <g class="skyscraper-group">
+      
+      <!-- Building Base / Shadow Structure -->
+      <rect x="330" y="310" width="420" height="1180" rx="30" fill="#1A1A1A" />
+      
+      <!-- Main Glass Body -->
+      <rect x="320" y="300" width="420" height="1180" rx="30" fill="url(#glassGrad)" stroke="#1A1A1A" stroke-width="8" />
+
+      <!-- Architectural Grid Lines (Windows) -->
+      <g stroke="#1A1A1A" stroke-width="6" opacity="0.8" stroke-linecap="round">
+        <!-- Vertical Dividers -->
+        <line x1="460" y1="300" x2="460" y2="1480" />
+        <line x1="600" y1="300" x2="600" y2="1480" />
+        
+        <!-- Horizontal Window Panes -->
+        <line x1="320" y1="420" x2="740" y2="420" />
+        <line x1="320" y1="540" x2="740" y2="540" />
+        <line x1="320" y1="660" x2="740" y2="660" />
+        <line x1="320" y1="780" x2="740" y2="780" />
+        <line x1="320" y1="900" x2="740" y2="900" />
+        <line x1="320" y1="1020" x2="740" y2="1020" />
+        <line x1="320" y1="1140" x2="740" y2="1140" />
+        <line x1="320" y1="1260" x2="740" y2="1260" />
+        <line x1="320" y1="1380" x2="740" y2="1380" />
+      </g>
+
+      <!-- Glass Specular Reflection Highlight -->
+      <path d="M350 330 L500 330 L400 1450 L350 1450 Z" fill="url(#glassHighlight)" />
+
+      <!-- Roof Antenna / Spire -->
+      <rect x="525" y="200" width="30" height="100" fill="#64748B" stroke="#1A1A1A" stroke-width="8" rx="6" />
+      <circle cx="540" cy="180" r="16" fill="#EF4444" stroke="#1A1A1A" stroke-width="8" />
+    </g>
+
+    <!-- 3. CUTAWAY ELEVATOR SHAFT & MECHANICS (CENTER STAGE) -->
+    <!-- Cutaway Window Frame into Building -->
+    <g>
+      <!-- Cutaway Shaft Background (Darker interior) -->
+      <rect x="440" y="550" width="200" height="780" fill="#334155" stroke="#1A1A1A" stroke-width="8" rx="16" filter="url(#dropShadow)" />
+
+      <!-- Elevator Shaft Guide Rails -->
+      <line x1="470" y1="550" x2="470" y2="1330" stroke="#64748B" stroke-width="6" stroke-dasharray="12 12" />
+      <line x1="610" y1="550" x2="610" y2="1330" stroke="#64748B" stroke-width="6" stroke-dasharray="12 12" />
+
+      <!-- Steel Cables (Tension Group) -->
+      <g class="tension-cables">
+        <line x1="510" y1="300" x2="510" y2="850" stroke="#64748B" stroke-width="6" />
+        <line x1="540" y1="300" x2="540" y2="850" stroke="#F59E0B" stroke-width="8" />
+        <line x1="570" y1="300" x2="570" y2="850" stroke="#64748B" stroke-width="6" />
+      </g>
+
+      <!-- Top Pulley / Motor Mechanism -->
+      <circle cx="540" cy="300" r="45" fill="#64748B" stroke="#1A1A1A" stroke-width="8" filter="url(#dropShadow)" />
+      <circle cx="540" cy="300" r="16" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="6" />
+
+      <!-- MOVING ELEVATOR CAR -->
+      <g class="elevator-car-group">
+        <g transform="translate(455, 840)">
+          <!-- Car Shadow / Outer Frame -->
+          <rect x="0" y="0" width="170" height="220" rx="20" fill="#1A1A1A" />
+          <!-- Car Body -->
+          <rect x="5" y="5" width="160" height="210" rx="16" fill="#38BDF8" stroke="#1A1A1A" stroke-width="8" />
+          
+          <!-- Glass Windows on Elevator Car -->
+          <rect x="25" y="25" width="120" height="130" rx="10" fill="#E0F2FE" stroke="#1A1A1A" stroke-width="6" />
+          <!-- Horizontal bars on car window -->
+          <line x1="25" y1="90" x2="145" y2="90" stroke="#1A1A1A" stroke-width="6" />
+
+          <!-- Modern Door Center Line -->
+          <line x1="85" y1="155" x2="85" y2="215" stroke="#1A1A1A" stroke-width="6" />
+
+          <!-- Happy Passenger Silhouettes Inside -->
+          <circle cx="65" cy="65" r="14" fill="#1A1A1A" />
+          <path d="M45 105 C45 85 85 85 85 105 Z" fill="#1A1A1A" />
+
+          <circle cx="105" cy="70" r="12" fill="#1A1A1A" />
+          <path d="M89 105 C89 85 121 85 121 105 Z" fill="#1A1A1A" />
+        </g>
+      </g>
+    </g>
+
+    <!-- 4. SAFETY SHIELD / OVERLAY EFFECT -->
+    <g class="safety-shield" opacity="0.35">
+      <circle cx="540" cy="950" r="280" fill="#10B981" filter="url(#softGlow)" />
+    </g>
+
+    <!-- 5. TOP FLOATING BADGE (SAFE / SECURE CONCEPT) -->
+    <g class="check-badge" transform="translate(540, 150)">
+      <!-- Badge Background Pill -->
+      <rect x="-160" y="-45" width="320" height="90" rx="45" fill="#10B981" stroke="#1A1A1A" stroke-width="8" filter="url(#dropShadow)" />
+      
+      <!-- Checkmark Icon -->
+      <path d="M-40 -5 L-15 20 L40 -25" fill="none" stroke="#F5F0E6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    <!-- Decorative Foreground Frame Elements (Clean Blueprint / Border framing) -->
+    <g stroke="#1A1A1A" stroke-width="8" fill="none">
+      <!-- Top Left Corner Accent -->
+      <path d="M 40 100 L 40 40 L 100 40" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Top Right Corner Accent -->
+      <path d="M 1040 100 L 1040 40 L 980 40" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Bottom Left Corner Accent -->
+      <path d="M 40 1820 L 40 1880 L 100 1880" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Bottom Right Corner Accent -->
+      <path d="M 1040 1820 L 1040 1880 L 980 1880" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+  </svg>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<title>Manhole Cover Animation</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background-color: #F5F0E6;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  .stage {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+  }
+  
+  /* Blueprint Grid Background */
+  .bg-grid {
+    position: absolute;
+    top: 0; left: 0; width: 1080px; height: 1920px;
+    background-image: 
+      linear-gradient(to right, rgba(100, 116, 139, 0.08) 2px, transparent 2px),
+      linear-gradient(to bottom, rgba(100, 116, 139, 0.08) 2px, transparent 2px);
+    background-size: 60px 60px;
+  }
+
+  /* SVG Positioning */
+  svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1080px;
+    height: 1920px;
+    overflow: visible;
+  }
+
+  /* CSS Keyframe Animations */
+  @keyframes floatLid {
+    0% { transform: translate(0px, 0px) rotate(0deg); }
+    50% { transform: translate(0px, -25px) rotate(0deg); }
+    100% { transform: translate(0px, 0px) rotate(0deg); }
+  }
+
+  @keyframes pulseGlow {
+    0% { opacity: 0.4; transform: scale(1); }
+    50% { opacity: 0.9; transform: scale(1.03); }
+    100% { opacity: 0.4; transform: scale(1.03); }
+  }
+
+  @keyframes checkBounce {
+    0% { transform: scale(0) rotate(-20deg); opacity: 0; }
+    60% { transform: scale(1.2) rotate(5deg); opacity: 1; }
+    80% { transform: scale(0.9) rotate(-3deg); opacity: 1; }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+
+  @keyframes arrowBob {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(12px); }
+    100% { transform: translateY(0px); }
+  }
+
+  @keyframes scanline {
+    0% { transform: translateY(-300px); opacity: 0; }
+    50% { opacity: 0.3; }
+    100% { transform: translateY(300px); opacity: 0; }
+  }
+
+  .anim-lid {
+    animation: floatLid 3.77s ease-in-out infinite;
+    transform-origin: 540px 750px;
+  }
+
+  .anim-pulse {
+    animation: pulseGlow 1.88s ease-in-out infinite;
+    transform-origin: 540px 880px;
+  }
+
+  .anim-check {
+    animation: checkBounce 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    animation-delay: 0.4s;
+    transform-origin: 540px 1250px;
+    opacity: 0;
+  }
+
+  .anim-arrow-left {
+    animation: arrowBob 1.5s ease-in-out infinite;
+  }
+  .anim-arrow-right {
+    animation: arrowBob 1.5s ease-in-out infinite 0.75s;
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <!-- Subtle Grid Backdrop -->
+  <div class="bg-grid"></div>
+
+  <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- Drop Shadows -->
+      <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="12" stdDeviation="0" flood-color="#1A1A1A" flood-opacity="1"/>
+      </filter>
+      <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="8" stdDeviation="4" flood-color="#1A1A1A" flood-opacity="0.15"/>
+      </filter>
+      <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+        <feGaussianBlur stdDeviation="15" result="blur" />
+        <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+      </filter>
+
+      <!-- Gradients -->
+      <linearGradient id="shaftGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#334155" />
+        <stop offset="50%" stop-color="#475569" />
+        <stop offset="100%" stop-color="#1E293B" />
+      </linearGradient>
+
+      <linearGradient id="lidGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#94A3B8" />
+        <stop offset="100%" stop-color="#64748B" />
+      </linearGradient>
+
+      <linearGradient id="groundGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#CBD5E1" />
+        <stop offset="100%" stop-color="#94A3B8" />
+      </linearGradient>
+    </defs>
+
+    <!-- SAFE ZONE GUIDE: Top 320 to 1420 Center -->
+    
+    <!-- Underground Shaft Cutaway -->
+    <g transform="translate(0, 200)" filter="url(#shadow)">
+      <!-- Earth/Background Cutaway Box -->
+      <path d="M 240,650 L 240,1100 Q 240,1160 300,1160 L 780,1160 Q 840,1160 840,1100 L 840,650 Z" 
+            fill="#E2E8F0" stroke="#1A1A1A" stroke-width="8" stroke-linejoin="round"/>
+      
+      <!-- Vertical Shaft Walls -->
+      <rect x="340" y="650" width="400" height="450" fill="url(#shaftGrad)" stroke="#1A1A1A" stroke-width="8"/>
+      
+      <!-- Inner Darkness / Depth -->
+      <rect x="380" y="680" width="320" height="390" fill="#0F172A"/>
+
+      <!-- Cross-hatch depth details inside shaft -->
+      <line x1="380" y1="780" x2="700" y2="780" stroke="#1E293B" stroke-width="6"/>
+      <line x1="380" y1="880" x2="700" y2="880" stroke="#1E293B" stroke-width="6"/>
+      <line x1="380" y1="980" x2="700" y2="980" stroke="#1E293B" stroke-width="6"/>
+
+      <!-- Glowing Safety Rim (Highlights why it can't fall) -->
+      <ellipse cx="540" cy="650" rx="200" ry="45" fill="none" stroke="#10B981" stroke-width="10" class="anim-pulse" filter="url(#glow)"/>
+    </g>
+
+    <!-- Ground Level Surface -->
+    <g transform="translate(0, 200)">
+      <!-- Asphalt / Surface block -->
+      <path d="M 120,650 L 240,650 L 840,650 L 960,650 L 960,570 L 120,570 Z" 
+            fill="url(#groundGrad)" stroke="#1A1A1A" stroke-width="8" stroke-linejoin="round"/>
+      
+      <!-- Road Surface Stripe -->
+      <line x1="120" y1="610" x2="960" y2="610" stroke="#F59E0B" stroke-width="6" stroke-dasharray="30 20"/>
+    </g>
+
+    <!-- Safety Margin Indicator Brackets (Visualizing the overlap) -->
+    <g transform="translate(0, 200)" class="anim-arrow-left">
+      <path d="M 310,610 L 280,610 L 280,650 L 310,650" fill="none" stroke="#EF4444" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="280" y1="630" x2="240" y2="630" stroke="#EF4444" stroke-width="6" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(0, 200)" class="anim-arrow-right">
+      <path d="M 770,610 L 800,610 L 800,650 L 770,650" fill="none" stroke="#EF4444" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="800" y1="630" x2="840" y2="630" stroke="#EF4444" stroke-width="6" stroke-linecap="round"/>
+    </g>
+
+    <!-- THE MANHOLE COVER (The Hero Object) -->
+    <g class="anim-lid" transform="translate(0, 200)">
+      <!-- Drop Shadow for Lid -->
+      <ellipse cx="540" cy="670" rx="190" ry="40" fill="#000000" opacity="0.25" filter="url(#soft-shadow)"/>
+
+      <!-- Main Lid Body (3D Cel-Shaded Cylinder look) -->
+      <g filter="url(#shadow)">
+        <!-- Rim Edge (Thickness) -->
+        <path d="M 350,610 C 350,640 730,640 730,610 L 730,635 C 730,665 350,665 350,635 Z" fill="#475569" stroke="#1A1A1A" stroke-width="8"/>
+        
+        <!-- Top Surface -->
+        <ellipse cx="540" cy="610" rx="190" ry="45" fill="url(#lidGrad)" stroke="#1A1A1A" stroke-width="8"/>
+
+        <!-- Geometric Grip Pattern on Cover (Kurzgesagt style tech details) -->
+        <ellipse cx="540" cy="610" rx="130" ry="30" fill="none" stroke="#1A1A1A" stroke-width="6"/>
+        <circle cx="540" cy="610" r="25" fill="#334155" stroke="#1A1A1A" stroke-width="6"/>
+        
+        <!-- Radial Grid Lines -->
+        <line x1="350" y1="610" x2="410" y2="610" stroke="#1A1A1A" stroke-width="6"/>
+        <line x1="670" y1="610" x2="730" y2="610" stroke="#1A1A1A" stroke-width="6"/>
+        <line x1="540" y1="565" x2="540" y2="585" stroke="#1A1A1A" stroke-width="6"/>
+        <line x1="540" y1="635" x2="540" y2="655" stroke="#1A1A1A" stroke-width="6"/>
+      </g>
+    </g>
+
+    <!-- SUCCESS BADGE / CHECKMARK POP (Appears to reinforce "Safe/Correct") -->
+    <g class="anim-check">
+      <!-- Badge Background Circle -->
+      <circle cx="540" cy="1200" r="70" fill="#10B981" stroke="#1A1A1A" stroke-width="8" filter="url(#shadow)"/>
+      <!-- Checkmark Icon -->
+      <path d="M 500,1200 L 525,1225 L 585,1165" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Floating Structural Blueprint Accents (Subtle analytical lines) -->
+    <g opacity="0.4" transform="translate(0, 200)">
+      <!-- Dimension line width -->
+      <line x1="350" y1="520" x2="730" y2="520" stroke="#1A1A1A" stroke-width="4" stroke-dasharray="8 8"/>
+      <line x1="350" y1="505" x2="350" y2="535" stroke="#1A1A1A" stroke-width="4"/>
+      <line x1="730" y1="505" x2="730" y2="535" stroke="#1A1A1A" stroke-width="4"/>
+    </g>
+
+  </svg>
+</div>
+
+</body>
+</html>

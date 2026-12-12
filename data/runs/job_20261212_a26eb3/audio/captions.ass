@@ -1,0 +1,46 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: ShortsCap,Arial,74,&H00FFFFFF,&H0000FFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,6,2,2,60,60,340,1
+Style: Callout,Arial,86,&H0000E5FF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,2,0,1,8,3,8,80,80,280,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.10,0:00:00.70,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}Why do bridges
+Dialogue: 0,0:00:00.71,0:00:01.77,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}use triangles instead
+Dialogue: 0,0:00:01.78,0:00:03.16,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}of squares Squares
+Dialogue: 0,0:00:03.17,0:00:03.75,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}are weak because
+Dialogue: 0,0:00:03.76,0:00:04.41,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}their corners can
+Dialogue: 0,0:00:04.42,0:00:05.70,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}easily fold Push
+Dialogue: 0,0:00:05.71,0:00:06.30,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}on a square
+Dialogue: 0,0:00:06.31,0:00:06.55,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}and it will
+Dialogue: 0,0:00:06.56,0:00:08.16,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}completely collapse Now
+Dialogue: 0,0:00:08.18,0:00:08.51,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}look at what
+Dialogue: 0,0:00:08.52,0:00:09.14,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}happens when you
+Dialogue: 0,0:00:09.15,0:00:09.93,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}build a triangle
+Dialogue: 0,0:00:10.35,0:00:11.23,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}Triangles lock their
+Dialogue: 0,0:00:11.24,0:00:11.90,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}shape in place
+Dialogue: 0,0:00:11.91,0:00:12.71,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}using three fixed
+Dialogue: 0,0:00:12.72,0:00:13.83,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}points Push on
+Dialogue: 0,0:00:13.84,0:00:14.55,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}the top corner
+Dialogue: 0,0:00:14.56,0:00:14.98,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}and the force
+Dialogue: 0,0:00:14.99,0:00:16.06,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}spreads out The
+Dialogue: 0,0:00:16.07,0:00:16.82,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}bottom beam pulls
+Dialogue: 0,0:00:16.83,0:00:17.31,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}and the side
+Dialogue: 0,0:00:17.32,0:00:18.06,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}beams push back
+Dialogue: 0,0:00:18.48,0:00:19.00,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}This makes the
+Dialogue: 0,0:00:19.01,0:00:20.18,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}triangle impossible to
+Dialogue: 0,0:00:20.19,0:00:21.35,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}deform without breaking
+Dialogue: 0,0:00:21.77,0:00:22.20,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}That is why
+Dialogue: 0,0:00:22.21,0:00:23.04,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}every strong bridge
+Dialogue: 0,0:00:23.05,0:00:24.26,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}relies on triangles
+Dialogue: 1,0:00:00.30,0:00:02.49,Callout,,0,0,0,,{\fscx0\fscy0\t(0,180,\fscx112\fscy112)\t(180,280,\fscx100\fscy100)}SQUARE SHAPE
+Dialogue: 1,0:00:02.94,0:00:05.23,Callout,,0,0,0,,{\fscx0\fscy0\t(0,180,\fscx112\fscy112)\t(180,280,\fscx100\fscy100)}WEAK JOINTS
+Dialogue: 1,0:00:08.15,0:00:10.10,Callout,,0,0,0,,{\fscx0\fscy0\t(0,180,\fscx112\fscy112)\t(180,280,\fscx100\fscy100)}THE TRIANGLE
+Dialogue: 1,0:00:13.72,0:00:15.67,Callout,,0,0,0,,{\fscx0\fscy0\t(0,180,\fscx112\fscy112)\t(180,280,\fscx100\fscy100)}EQUAL FORCE
+Dialogue: 1,0:00:18.68,0:00:21.52,Callout,,0,0,0,,{\fscx0\fscy0\t(0,180,\fscx112\fscy112)\t(180,280,\fscx100\fscy100)}UNBREAKABLE

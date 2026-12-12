@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<title>Submarine Dive and Surface</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background-color: #F5F0E6;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  .scene-container {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+  }
+  svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* CSS Keyframe Animations */
+  @keyframes subFloat {
+    0% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-12px) rotate(-0.5deg); }
+    100% { transform: translateY(0px) rotate(0deg); }
+  }
+
+  @keyframes waterRush {
+    0% { transform: translateX(-150px); opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: translateX(120px); opacity: 0; }
+  }
+
+  @keyframes airEscape {
+    0% { transform: translateY(0) scale(0.6); opacity: 0; }
+    20% { opacity: 0.9; }
+    100% { transform: translateY(-140px) scale(1.4); opacity: 0; }
+  }
+
+  @keyframes bubblePulse {
+    0% { r: 8px; opacity: 0.8; }
+    100% { r: 35px; opacity: 0; }
+  }
+
+  @keyframes waveShift {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100px); }
+  }
+
+  @keyframes tankFill {
+    0% { height: 10px; y: 1115px; }
+    100% { height: 115px; y: 1010px; }
+  }
+
+  @keyframes arrowPulse {
+    0% { transform: scale(1); opacity: 0.6; }
+    50% { transform: scale(1.15); opacity: 1; }
+    100% { transform: scale(1); opacity: 0.6; }
+  }
+
+  .animated-sub {
+    animation: subFloat 3.22s ease-in-out infinite;
+    transform-origin: 540px 1050px;
+  }
+
+  .water-stream-1 { animation: waterRush 1.2s linear infinite; }
+  .water-stream-2 { animation: waterRush 1.2s linear infinite 0.4s; }
+  .water-stream-3 { animation: waterRush 1.2s linear infinite 0.8s; }
+
+  .air-bubble-1 { animation: airEscape 1.1s ease-out infinite; }
+  .air-bubble-2 { animation: airEscape 1.1s ease-out infinite 0.35s; }
+  .air-bubble-3 { animation: airEscape 1.1s ease-out infinite 0.7s; }
+
+  .ballast-water {
+    animation: tankFill 3.22s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+  }
+
+  .indicator-arrow {
+    animation: arrowPulse 1s ease-in-out infinite;
+    transform-origin: center;
+  }
+</style>
+</head>
+<body>
+
+<div class="scene-container">
+  <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <!-- DEFINITIONS -->
+    <defs>
+      <!-- Drop Shadow Filter -->
+      <filter id="flat-shadow" x="-10%" y="-10%" width="120%" height="120%">
+        <feDropShadow dx="0" dy="12" stdDeviation="0" flood-color="#1A1A1A" flood-opacity="1" />
+      </filter>
+      <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#1A1A1A" flood-opacity="0.25" />
+      </filter>
+
+      <!-- Water Clip Path for Cutaway -->
+      <clipPath id="tank-clip-left">
+        <rect x="335" y="1010" width="125" height="120" rx="15" />
+      </clipPath>
+      <clipPath id="tank-clip-right">
+        <rect x="620" y="1010" width="125" height="120" rx="15" />
+      </clipPath>
+
+      <!-- Grid Pattern for Blueprint/Explainer Style -->
+      <pattern id="bg-grid" width="60" height="60" patternUnits="userSpaceOnUse">
+        <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#E6DFD1" stroke-width="2"/>
+      </pattern>
+    </defs>
+
+    <!-- BACKGROUND -->
+    <rect width="1080" height="1920" fill="#F5F0E6" />
+    <rect width="1080" height="1920" fill="url(#bg-grid)" />
+
+    <!-- ATMOSPHERE / UPPER OCEAN DIVIDER -->
+    <g transform="translate(0, 680)">
+      <!-- Ocean Background Area -->
+      <rect x="0" y="0" width="1080" height="1240" fill="#E0F2FE" opacity="0.6"/>
+      <!-- Waves Surface Line -->
+      <path d="M0,0 C180,-30 360,30 540,0 C720,-30 900,30 1080,0 L1080,1240 L0,1240 Z" fill="#BAE6FD" opacity="0.5"/>
+      <path d="M-20,-10 C250,-40 500,20 750,-10 C950,-30 1020,10 1100,-10" fill="none" stroke="#1A1A1A" stroke-width="6" stroke-linecap="round"/>
+    </g>
+
+    <!-- BACKDROP SCIENTIFIC ACCENTS -->
+    <g opacity="0.3" transform="translate(540, 1070)">
+      <circle cx="0" cy="0" r="450" fill="none" stroke="#64748B" stroke-width="4" stroke-dasharray="12 12"/>
+      <circle cx="0" cy="0" r="380" fill="none" stroke="#64748B" stroke-width="2"/>
+      <line x1="-480" y1="0" x2="480" y2="0" stroke="#64748B" stroke-width="3" stroke-dasharray="8 8"/>
+      <line x1="0" y1="-480" x2="0" y2="480" stroke="#64748B" stroke-width="3" stroke-dasharray="8 8"/>
+    </g>
+
+    <!-- MAIN ANIMATED SCENE (Safe Zone: 320px to 1420px) -->
+    <g class="animated-sub">
+
+      <!-- SUBMARINE HULL & EXTERIOR -->
+      <g filter="url(#flat-shadow)">
+        
+        <!-- Propeller (Back) -->
+        <g transform="translate(200, 1070)">
+          <rect x="-10" y="-50" width="20" height="100" rx="6" fill="#64748B" stroke="#1A1A1A" stroke-width="6"/>
+          <circle cx="0" cy="0" r="18" fill="#F59E0B" stroke="#1A1A1A" stroke-width="6"/>
+        </g>
+
+        <!-- Main Hull Body (Pill Shape) -->
+        <rect x="230" y="970" width="620" height="200" rx="100" fill="#64748B" stroke="#1A1A1A" stroke-width="8"/>
+
+        <!-- Sail / Conning Tower -->
+        <path d="M 470,970 L 510,850 C 515,835 530,825 550,825 L 610,825 C 630,825 645,835 650,850 L 690,970 Z" fill="#64748B" stroke="#1A1A1A" stroke-width="8" stroke-linejoin="round"/>
+
+        <!-- Periscope & Radar Masts -->
+        <g stroke="#1A1A1A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <path d="M 550,825 L 550,750 L 575,750" />
+          <path d="M 610,825 L 610,770 L 595,770" />
+        </g>
+
+        <!-- Hull Banding / Seams (Blueprint detail) -->
+        <line x1="380" y1="970" x2="380" y2="1170" stroke="#1A1A1A" stroke-width="4" opacity="0.3"/>
+        <line x1="540" y1="970" x2="540" y2="1170" stroke="#1A1A1A" stroke-width="4" opacity="0.3"/>
+        <line x1="700" y1="970" x2="700" y2="1170" stroke="#1A1A1A" stroke-width="4" opacity="0.3"/>
+
+        <!-- Rivets -->
+        <circle cx="360" cy="995" r="4" fill="#1A1A1A" opacity="0.4"/>
+        <circle cx="360" cy="1145" r="4" fill="#1A1A1A" opacity="0.4"/>
+        <circle cx="580" cy="995" r="4" fill="#1A1A1A" opacity="0.4"/>
+        <circle cx="580" cy="1145" r="4" fill="#1A1A1A" opacity="0.4"/>
+        <circle cx="720" cy="995" r="4" fill="#1A1A1A" opacity="0.4"/>
+        <circle cx="720" cy="1145" r="4" fill="#1A1A1A" opacity="0.4"/>
+
+      </g>
+
+      <!-- CUTAWAY INTERIOR REVEAL -->
+      <!-- Inner hull chamber background -->
+      <rect x="290" y="990" width="500" height="160" rx="80" fill="#E2E8F0" stroke="#1A1A1A" stroke-width="6"/>
+
+      <!-- BALLAST TANKS (FRONT & REAR) -->
+      <!-- Left Tank -->
+      <g>
+        <rect x="335" y="1010" width="125" height="120" rx="15" fill="#E2E8F0" stroke="#1A1A1A" stroke-width="6"/>
+        <!-- Filling Water -->
+        <g clip-path="url(#tank-clip-left)">
+          <rect class="ballast-water" x="335" y="1010" width="125" height="120" fill="#38BDF8" />
+          <!-- Wave effect inside tank -->
+          <path d="M320,1020 Q360,1010 400,1020 T480,1020 L480,1140 L320,1140 Z" fill="#0284C7" opacity="0.4"/>
+        </g>
+        <!-- Tank Hatch Detail -->
+        <line x1="397" y1="1010" x2="397" y2="1130" stroke="#1A1A1A" stroke-width="4" stroke-dasharray="6 6"/>
+      </g>
+
+      <!-- Right Tank -->
+      <g>
+        <rect x="620" y="1010" width="125" height="120" rx="15" fill="#E2E8F0" stroke="#1A1A1A" stroke-width="6"/>
+        <!-- Filling Water -->
+        <g clip-path="url(#tank-clip-right)">
+          <rect class="ballast-water" x="620" y="1010" width="125" height="120" fill="#38BDF8" />
+          <!-- Wave effect inside tank -->
+          <path d="M600,1020 Q640,1010 680,1020 T760,1020 L760,1140 L600,1140 Z" fill="#0284C7" opacity="0.4"/>
+        </g>
+        <!-- Tank Hatch Detail -->
+        <line x1="682" y1="1010" x2="682" y2="1130" stroke="#1A1A1A" stroke-width="4" stroke-dasharray="6 6"/>
+      </g>
+
+      <!-- CENTRAL CONTROL ROOM (HMI) -->
+      <g transform="translate(480, 1020)">
+        <rect x="0" y="0" width="120" height="100" rx="10" fill="#CBD5E1" stroke="#1A1A1A" stroke-width="6"/>
+        <!-- Control panels / gauges -->
+        <circle cx="60" cy="50" r="25" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="6"/>
+        <line x1="60" y1="50" x2="75" y2="35" stroke="#EF4444" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="60" cy="50" r="6" fill="#1A1A1A"/>
+      </g>
+
+
+      <!-- DYNAMIC ACTION: WATER RUSHING INTO VENTS (BOTTOM VALVES) -->
+      <g stroke="#EF4444" stroke-width="8" stroke-linecap="round" fill="none">
+        <!-- Left Intake Flow Arrows -->
+        <g class="water-stream-1" transform="translate(300, 1160)">
+          <path d="M-60,0 L0,0 M-20,-15 L0,0 L-20,15" />
+        </g>
+        <g class="water-stream-2" transform="translate(360, 1160)">
+          <path d="M-60,0 L0,0 M-20,-15 L0,0 L-20,15" />
+        </g>
+
+        <!-- Right Intake Flow Arrows -->
+        <g class="water-stream-1" transform="translate(680, 1160)">
+          <path d="M-60,0 L0,0 M-20,-15 L0,0 L-20,15" />
+        </g>
+        <g class="water-stream-2" transform="translate(740, 1160)">
+          <path d="M-60,0 L0,0 M-20,-15 L0,0 L-20,15" />
+        </g>
+      </g>
+
+
+      <!-- DYNAMIC ACTION: AIR ESCAPING OUT OF VENTS (TOP PIPES) -->
+      <!-- Air Vent Pipes on top of ballast tanks -->
+      <g stroke="#1A1A1A" stroke-width="6" fill="none" stroke-linecap="round">
+        <path d="M 397,1010 L 397,940 L 430,940" />
+        <path d="M 682,1010 L 682,940 L 650,940" />
+      </g>
+
+      <!-- Escaping Air Bubbles (Left Vent) -->
+      <g fill="#38BDF8" stroke="#1A1A1A" stroke-width="5">
+        <circle class="air-bubble-1" cx="430" cy="930" r="16" />
+        <circle class="air-bubble-2" cx="430" cy="930" r="10" />
+        <circle class="air-bubble-3" cx="430" cy="930" r="12" />
+      </g>
+
+      <!-- Escaping Air Bubbles (Right Vent) -->
+      <g fill="#38BDF8" stroke="#1A1A1A" stroke-width="5">
+        <circle class="air-bubble-1" cx="650" cy="930" r="14" />
+        <circle class="air-bubble-2" cx="650" cy="930" r="12" />
+        <circle class="air-bubble-3" cx="650" cy="930" r="9" />
+      </g>
+
+
+      <!-- GRAVITY / WEIGHT DOWN ARROWS (Highlighting Heavy Water) -->
+      <g class="indicator-arrow" fill="#EF4444" stroke="#1A1A1A" stroke-width="6">
+        <!-- Left Tank Weight Vector -->
+        <path d="M 397,1170 L 382,1140 L 392,1140 L 392,1110 L 402,1110 L 402,1140 L 412,1140 Z" />
+        <!-- Right Tank Weight Vector -->
+        <path d="M 682,1170 L 667,1140 L 677,1140 L 677,1110 L 687,1110 L 687,1140 L 697,1140 Z" />
+      </g>
+
+    </g>
+
+
+    <!-- FOREGROUND FLOATING PARTICLES (DEPTH EFFECT) -->
+    <g fill="#38BDF8" opacity="0.6">
+      <circle cx="200" cy="1300" r="12" stroke="#1A1A1A" stroke-width="4" />
+      <circle cx="880" cy="850" r="18" stroke="#1A1A1A" stroke-width="4" />
+      <circle cx="920" cy="1400" r="8" stroke="#1A1A1A" stroke-width="3" />
+      <circle cx="150" cy="900" r="10" stroke="#1A1A1A" stroke-width="3" />
+    </g>
+
+  </svg>
+</div>
+
+</body>
+</html>

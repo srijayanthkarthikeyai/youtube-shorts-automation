@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<title>Noise Cancelling Chip Animation</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background-color: #F5F0E6;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  .stage {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+  }
+  
+  /* Background grid pattern */
+  .bg-grid {
+    position: absolute;
+    top: 0; left: 0; width: 1080px; height: 1920px;
+    background-image: 
+      linear-gradient(to right, rgba(26,26,26,0.04) 2px, transparent 2px),
+      linear-gradient(to bottom, rgba(26,26,26,0.04) 2px, transparent 2px);
+    background-size: 60px 60px;
+  }
+
+  svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1080px;
+    height: 1920px;
+  }
+
+  /* CSS Animations for Kurzegsat/Blueprintoon style motion */
+  @keyframes floatPulse {
+    0%, 100% { transform: translateY(0px) scale(1); }
+    50% { transform: translateY(-15px) scale(1.02); }
+  }
+
+  @keyframes waveSlide {
+    0% { transform: translateX(-200px); opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: translateX(200px); opacity: 0; }
+  }
+
+  @keyframes dataPulse {
+    0% { transform: scale(0.95); opacity: 0.7; }
+    50% { transform: scale(1.08); opacity: 1; filter: drop-shadow(0 0 25px rgba(56, 189, 248, 0.8)); }
+    100% { transform: scale(0.95); opacity: 0.7; }
+  }
+
+  @keyframes scanline {
+    0% { transform: translateY(-150px); opacity: 0; }
+    50% { opacity: 0.8; }
+    100% { transform: translateY(150px); opacity: 0; }
+  }
+
+  @keyframes rotateGears {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes pulseRings {
+    0% { r: 40px; opacity: 1; stroke-width: 8px; }
+    100% { r: 240px; opacity: 0; stroke-width: 2px; }
+  }
+
+  @keyframes particleFloat {
+    0% { transform: translate(0, 0) scale(0.8); opacity: 0; }
+    30% { opacity: 1; }
+    70% { opacity: 1; }
+    100% { transform: translate(var(--tx), var(--ty)) scale(1.2); opacity: 0; }
+  }
+
+  .floating-chip {
+    animation: floatPulse 4s ease-in-out infinite;
+    transform-origin: 540px 870px;
+  }
+
+  .chip-core {
+    animation: dataPulse 1.5s ease-in-out infinite;
+    transform-origin: 540px 870px;
+  }
+
+  .radar-ring-1 { animation: pulseRings 2s cubic-bezier(0.1, 0.8, 0.3, 1) infinite; }
+  .radar-ring-2 { animation: pulseRings 2s cubic-bezier(0.1, 0.8, 0.3, 1) infinite; animation-delay: 1s; }
+
+  .p1 { --tx: -180px; --ty: -220px; animation: particleFloat 1.8s ease-out infinite; }
+  .p2 { --tx: 190px; --ty: -200px; animation: particleFloat 2.2s ease-out infinite; animation-delay: 0.4s; }
+  .p3 { --tx: -210px; --ty: 180px; animation: particleFloat 1.9s ease-out infinite; animation-delay: 0.8s; }
+  .p4 { --tx: 200px; --ty: 210px; animation: particleFloat 2.1s ease-out infinite; animation-delay: 0.2s; }
+  .p5 { --tx: 0px; --ty: -260px; animation: particleFloat 1.5s ease-out infinite; animation-delay: 1.1s; }
+  .p6 { --tx: 0px; --ty: 260px; animation: particleFloat 1.7s ease-out infinite; animation-delay: 0.6s; }
+
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="bg-grid"></div>
+
+  <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- Drop shadows for Cel-shaded / Blueprintoon 3D depth -->
+      <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="16" stdDeviation="0" flood-color="#1A1A1A" flood-opacity="1"/>
+      </filter>
+      <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="10" stdDeviation="4" flood-color="#1A1A1A" flood-opacity="0.25"/>
+      </filter>
+      <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur stdDeviation="12" result="coloredBlur"/>
+        <feMerge>
+          <feMergeNode in="coloredBlur"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+    </defs>
+
+    <!-- CENTER FOCUS AREA: Y: 500 to 1250 -->
+
+    <!-- Ambient Radar Pulses Emitting from Chip Center -->
+    <g fill="none" stroke="#38BDF8" stroke-linecap="round" opacity="0.8">
+      <circle cx="540" cy="870" class="radar-ring-1" />
+      <circle cx="540" cy="870" class="radar-ring-2" />
+    </g>
+
+    <!-- Outer Circuit Board Housing / Microchip Substrate -->
+    <g class="floating-chip" filter="url(#shadow)">
+      <!-- Board Base -->
+      <rect x="290" y="620" width="500" height="500" rx="60" fill="#64748B" stroke="#1A1A1A" stroke-width="8"/>
+      
+      <!-- Inner Board Recess -->
+      <rect x="340" y="670" width="400" height="400" rx="35" fill="#1E293B" stroke="#1A1A1A" stroke-width="8"/>
+
+      <!-- Circuit Traces & Golden/Amber Node Lines -->
+      <path d="M 340 770 H 420 L 470 820 H 610 L 660 770 H 740" fill="none" stroke="#F59E0B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 340 970 H 450 L 500 920 H 580 L 630 970 H 740" fill="none" stroke="#F59E0B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 440 670 V 730 L 490 780 V 840" fill="none" stroke="#38BDF8" stroke-width="6" stroke-linecap="round"/>
+      <path d="M 640 670 V 730 L 590 780 V 840" fill="none" stroke="#38BDF8" stroke-width="6" stroke-linecap="round"/>
+
+      <!-- Chip Pins / Connectors (Top, Bottom, Left, Right) -->
+      <!-- Top Pins -->
+      <rect x="390" y="590" width="30" height="40" rx="6" fill="#F59E0B" stroke="#1A1A1A" stroke-width="6"/>
+      <rect x="470" y="590" width="30" height="40" rx="6" fill="#F59E0B" stroke="#1A1A1A" stroke-width="6"/>
+      <rect x="550" y="590" width="30" height="40" rx="6" fill="#F59E0B" stroke="#1A1A1A" stroke-width="6"/>
+      <rect x="630" y="590" width="30" height="40" rx="6" fill="#F59E0B" stroke="#1A1A1A" stroke-width="6"/>
+      
+      <!-- Bottom Pins -->
+      <rect x="390" y="1110" width="30" height="40" rx="6" fill="#F59E0B" stroke="#1A1A1A" stroke-width="6"/>
+      <rect x="470" y="1110" width="30" height="40" rx="6" fill="#F59E0B" stroke="#1A1A1A" stroke-width="6"/>
+      <rect x="550" y="1110" width="30" height="40" rx="6" fill="#F59E0B" stroke="#1A1A1A" stroke-width="6"/>
+      <rect x="630" y="1110" width="30" height="40" rx="6" fill="#F59E0B" stroke="#1A1A1A" stroke-width="6"/>
+
+      <!-- Left Pins -->
+      <rect x="260" y="720" width="40" height="30" rx="6" fill="#F59E0B" stroke="#1A1A1A" stroke-width="6"/>
+      <rect x="260" y="800" width="40" height="30" rx="6" fill="#F59E0B" stroke="#1A1A1A" stroke-width="6"/>
+      <rect x="260" y="880" width="40" height="30" rx="6" fill="#F59E0B" stroke="#1A1A1A" stroke-width="6"/>
+      <rect x="260" y="960" width="40" height="30" rx="6" fill="#F59E0B" stroke="#1A1A1A" stroke-width="6"/>
+
+      <!-- Right Pins -->
+      <rect x="780" y="720" width="40" height="30" rx="6" fill="#F59E0B" stroke="#1A1A1A" stroke-width="6"/>
+      <rect x="780" y="800" width="40" height="30" rx="6" fill="#F59E0B" stroke="#1A1A1A" stroke-width="6"/>
+      <rect x="780" y="880" width="40" height="30" rx="6" fill="#F59E0B" stroke="#1A1A1A" stroke-width="6"/>
+      <rect x="780" y="960" width="40" height="30" rx="6" fill="#F59E0B" stroke="#1A1A1A" stroke-width="6"/>
+
+      <!-- CENTER PROCESSOR DIE (Glowing Core) -->
+      <g class="chip-core">
+        <rect x="420" y="750" width="240" height="240" rx="25" fill="#38BDF8" stroke="#1A1A1A" stroke-width="8"/>
+        <!-- Inner Processor Details -->
+        <rect x="460" y="790" width="160" height="160" rx="15" fill="#0284C7" stroke="#1A1A1A" stroke-width="6"/>
+        
+        <!-- CPU Silicon Grid Lines -->
+        <line x1="540" y1="790" x2="540" y2="950" stroke="#1A1A1A" stroke-width="6"/>
+        <line x1="460" y1="870" x2="620" y2="870" stroke="#1A1A1A" stroke-width="6"/>
+        <circle cx="540" cy="870" r="25" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="6"/>
+      </g>
+
+      <!-- Flashing Processing Indicator Nodes -->
+      <circle cx="450" cy="710" r="10" fill="#EF4444" stroke="#1A1A1A" stroke-width="4"/>
+      <circle cx="630" cy="710" r="10" fill="#10B981" stroke="#1A1A1A" stroke-width="4"/>
+      <circle cx="450" cy="1030" r="10" fill="#10B981" stroke="#1A1A1A" stroke-width="4"/>
+      <circle cx="630" cy="1030" r="10" fill="#EF4444" stroke="#1A1A1A" stroke-width="4"/>
+    </g>
+
+    <!-- Floating Data/Audio Wave Particles Being Analyzed (Cyan & Amber Orbs) -->
+    <g>
+      <!-- Particle 1 -->
+      <g class="p1" transform="translate(540, 870)">
+        <circle cx="0" cy="0" r="22" fill="#38BDF8" stroke="#1A1A1A" stroke-width="6" filter="url(#soft-shadow)"/>
+        <path d="M-8 -4 L0 -12 L8 -4" fill="none" stroke="#1A1A1A" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <!-- Particle 2 -->
+      <g class="p2" transform="translate(540, 870)">
+        <circle cx="0" cy="0" r="26" fill="#F59E0B" stroke="#1A1A1A" stroke-width="6" filter="url(#soft-shadow)"/>
+        <path d="M-10 4 L0 14 L10 4" fill="none" stroke="#1A1A1A" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <!-- Particle 3 -->
+      <g class="p3" transform="translate(540, 870)">
+        <circle cx="0" cy="0" r="18" fill="#10B981" stroke="#1A1A1A" stroke-width="6" filter="url(#soft-shadow)"/>
+      </g>
+      <!-- Particle 4 -->
+      <g class="p4" transform="translate(540, 870)">
+        <circle cx="0" cy="0" r="24" fill="#EF4444" stroke="#1A1A1A" stroke-width="6" filter="url(#soft-shadow)"/>
+      </g>
+      <!-- Particle 5 -->
+      <g class="p5" transform="translate(540, 870)">
+        <circle cx="0" cy="0" r="16" fill="#38BDF8" stroke="#1A1A1A" stroke-width="6"/>
+      </g>
+      <!-- Particle 6 -->
+      <g class="p6" transform="translate(540, 870)">
+        <circle cx="0" cy="0" r="20" fill="#F59E0B" stroke="#1A1A1A" stroke-width="6"/>
+      </g>
+    </g>
+
+    <!-- Incoming Sound Wave Graphic Approaching from Left/Top-Left -->
+    <g transform="translate(140, 420) rotate(-25)" filter="url(#shadow)">
+      <path d="M 0 50 Q 75 -50 150 50 T 300 50 T 450 50" fill="none" stroke="#EF4444" stroke-width="10" stroke-linecap="round"/>
+      <!-- Arrow Head pointing to chip -->
+      <polygon points="450,30 480,50 450,70" fill="#EF4444" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Analyzed / Processed Wave Output Heading Toward Right -->
+    <g transform="translate(680, 1340) rotate(25)" filter="url(#shadow)">
+      <!-- Inverted Phase Wave (Cancelling Wave in Mint Green) -->
+      <path d="M 0 50 Q 75 150 150 50 T 300 50 T 450 50" fill="none" stroke="#10B981" stroke-width="10" stroke-linecap="round"/>
+      <!-- Arrow Head pointing out -->
+      <polygon points="450,30 480,50 450,70" fill="#10B981" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Decorative Blueprint Math/Data Badges (Kurzgesagt/Blueprintoon Style) -->
+    <g transform="translate(180, 1400)" filter="url(#soft-shadow)">
+      <rect x="0" y="0" width="220" height="90" rx="16" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="6"/>
+      <circle cx="45" cy="45" r="20" fill="#38BDF8" stroke="#1A1A1A" stroke-width="5"/>
+      <!-- Binary/Data stream graphic bars -->
+      <line x1="85" y1="35" x2="180" y2="35" stroke="#1A1A1A" stroke-width="6" stroke-linecap="round"/>
+      <line x1="85" y1="55" x2="140" y2="55" stroke="#F59E0B" stroke-width="6" stroke-linecap="round"/>
+    </g>
+
+    <g transform="translate(680, 400)" filter="url(#soft-shadow)">
+      <rect x="0" y="0" width="220" height="90" rx="16" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="6"/>
+      <circle cx="45" cy="45" r="20" fill="#EF4444" stroke="#1A1A1A" stroke-width="5"/>
+      <line x1="85" y1="35" x2="170" y2="35" stroke="#1A1A1A" stroke-width="6" stroke-linecap="round"/>
+      <line x1="85" y1="55" x2="130" y2="55" stroke="#10B981" stroke-width="6" stroke-linecap="round"/>
+    </g>
+
+  </svg>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,46 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: ShortsCap,Arial,74,&H00FFFFFF,&H0000FFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,6,2,2,60,60,340,1
+Style: Callout,Arial,86,&H0000E5FF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,2,0,1,8,3,8,80,80,280,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.08,0:00:00.66,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}Ever wonder how
+Dialogue: 0,0:00:00.67,0:00:02.24,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}massive submarines dive
+Dialogue: 0,0:00:02.36,0:00:03.35,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}deep and float
+Dialogue: 0,0:00:03.36,0:00:04.27,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}back up The
+Dialogue: 0,0:00:04.27,0:00:05.72,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}secret lies inside
+Dialogue: 0,0:00:05.96,0:00:07.10,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}giant metal compartments
+Dialogue: 0,0:00:07.12,0:00:08.23,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}called ballast tanks
+Dialogue: 0,0:00:08.63,0:00:09.33,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}To dive down
+Dialogue: 0,0:00:09.54,0:00:10.33,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}crew members open
+Dialogue: 0,0:00:10.34,0:00:11.21,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}top and bottom
+Dialogue: 0,0:00:11.21,0:00:12.63,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}vents Heavy ocean
+Dialogue: 0,0:00:12.64,0:00:13.60,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}water rushes in
+Dialogue: 0,0:00:13.73,0:00:14.31,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}and pushes all
+Dialogue: 0,0:00:14.31,0:00:14.89,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}the air out
+Dialogue: 0,0:00:15.30,0:00:16.22,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}This extra water
+Dialogue: 0,0:00:16.22,0:00:16.87,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}weight makes the
+Dialogue: 0,0:00:16.88,0:00:18.61,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}entire submarine sink
+Dialogue: 0,0:00:19.00,0:00:19.70,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}To surface again
+Dialogue: 0,0:00:20.00,0:00:21.15,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}pumps force compressed
+Dialogue: 0,0:00:21.24,0:00:22.10,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}air inside the
+Dialogue: 0,0:00:22.10,0:00:23.50,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}tanks The incoming
+Dialogue: 0,0:00:23.50,0:00:24.17,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}air pushes the
+Dialogue: 0,0:00:24.18,0:00:25.22,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}heavy water right
+Dialogue: 0,0:00:25.22,0:00:26.32,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}back out With
+Dialogue: 0,0:00:26.32,0:00:27.20,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}tanks empty of
+Dialogue: 0,0:00:27.20,0:00:28.46,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}water the submarine
+Dialogue: 0,0:00:28.47,0:00:29.69,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}floats safely up
+Dialogue: 1,0:00:00.30,0:00:03.95,Callout,,0,0,0,,{\fscx0\fscy0\t(0,180,\fscx112\fscy112)\t(180,280,\fscx100\fscy100)}DEEP DIVE
+Dialogue: 1,0:00:04.40,0:00:08.39,Callout,,0,0,0,,{\fscx0\fscy0\t(0,180,\fscx112\fscy112)\t(180,280,\fscx100\fscy100)}BALLAST TANKS
+Dialogue: 1,0:00:08.84,0:00:11.85,Callout,,0,0,0,,{\fscx0\fscy0\t(0,180,\fscx112\fscy112)\t(180,280,\fscx100\fscy100)}OPEN VENTS
+Dialogue: 1,0:00:15.52,0:00:18.76,Callout,,0,0,0,,{\fscx0\fscy0\t(0,180,\fscx112\fscy112)\t(180,280,\fscx100\fscy100)}SINK
+Dialogue: 1,0:00:19.21,0:00:22.77,Callout,,0,0,0,,{\fscx0\fscy0\t(0,180,\fscx112\fscy112)\t(180,280,\fscx100\fscy100)}COMPRESSED AIR
+Dialogue: 1,0:00:26.39,0:00:29.85,Callout,,0,0,0,,{\fscx0\fscy0\t(0,180,\fscx112\fscy112)\t(180,280,\fscx100\fscy100)}FLOAT UP

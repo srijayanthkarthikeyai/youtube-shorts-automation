@@ -1,0 +1,108 @@
+{
+  "job_id": "test_how_noise_cancelling_hea",
+  "topic": "How noise cancelling headphones erase sound",
+  "style_preset": "2d_blueprint",
+  "aspect_ratio": "9:16",
+  "hook": "Ever wonder how your headphones literally delete loud outside noises?",
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Ever wonder how your headphones literally delete loud outside noises?",
+      "visual_prompt": "Clean 2D cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern YouTube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, no text or letters inside the image, showing large cartoon over-ear headphones with sound waves bouncing off.",
+      "camera_motion": "slow_push_in",
+      "callout_text": "DELETE SOUND",
+      "sfx_cue": "whoosh",
+      "audio_duration_sec": 4.488,
+      "keyframe_path": null,
+      "clip_path": "data\\runs\\test_how_noise_cancelling_hea\\clips\\scene_01.mp4"
+    },
+    {
+      "id": 2,
+      "narration": "Sound doesn't just block out. It gets actively destroyed.",
+      "visual_prompt": "Clean 2D cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern YouTube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, no text or letters inside the image, showing a microphone capturing an incoming sound wave.",
+      "camera_motion": "pan_left",
+      "callout_text": null,
+      "sfx_cue": "pop",
+      "audio_duration_sec": 3.072,
+      "keyframe_path": null,
+      "clip_path": "data\\runs\\test_how_noise_cancelling_hea\\clips\\scene_02.mp4"
+    },
+    {
+      "id": 3,
+      "narration": "Tiny built-in microphones listen to the chaos around you constantly.",
+      "visual_prompt": "Clean 2D cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern YouTube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, no text or letters inside the image, highlighting a small audio sensor embedded in the ear cup.",
+      "camera_motion": "macro_zoom",
+      "callout_text": "TINY MIC",
+      "sfx_cue": "rewind",
+      "audio_duration_sec": 4.416,
+      "keyframe_path": null,
+      "clip_path": "data\\runs\\test_how_noise_cancelling_hea\\clips\\scene_03.mp4"
+    },
+    {
+      "id": 4,
+      "narration": "Instantly, a tiny computer inside analyzes that incoming sound wave.",
+      "visual_prompt": "Clean 2D cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern YouTube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, no text or letters inside the image, depicting a glowing processing chip crunching audio data.",
+      "camera_motion": "pan_right",
+      "callout_text": "CHIP",
+      "sfx_cue": "whoosh",
+      "audio_duration_sec": 4.68,
+      "keyframe_path": null,
+      "clip_path": "data\\runs\\test_how_noise_cancelling_hea\\clips\\scene_04.mp4"
+    },
+    {
+      "id": 5,
+      "narration": "Then it generates a brand new wave of its own.",
+      "visual_prompt": "Clean 2D cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern YouTube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, no text or letters inside the image, showing a speaker emitting a secondary mirrored wave.",
+      "camera_motion": "static_cutaway",
+      "callout_text": null,
+      "sfx_cue": "pop",
+      "audio_duration_sec": 2.736,
+      "keyframe_path": null,
+      "clip_path": "data\\runs\\test_how_noise_cancelling_hea\\clips\\scene_05.mp4"
+    },
+    {
+      "id": 6,
+      "narration": "This new wave is an exact mathematical opposite, a mirror image.",
+      "visual_prompt": "Clean 2D cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern YouTube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, no text or letters inside the image, displaying two opposing wave patterns glowing in different colors.",
+      "camera_motion": "slow_push_in",
+      "callout_text": "MIRROR WAVE",
+      "sfx_cue": "whoosh",
+      "audio_duration_sec": 4.176,
+      "keyframe_path": null,
+      "clip_path": "data\\runs\\test_how_noise_cancelling_hea\\clips\\scene_06.mp4"
+    },
+    {
+      "id": 7,
+      "narration": "When the crest meets a trough, they cancel each other out.",
+      "visual_prompt": "Clean 2D cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern YouTube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, no text or letters inside the image, illustrating two waves colliding and flattening into a straight line.",
+      "camera_motion": "pan_left",
+      "callout_text": "FLAT LINE",
+      "sfx_cue": "pop",
+      "audio_duration_sec": 3.288,
+      "keyframe_path": null,
+      "clip_path": "data\\runs\\test_how_noise_cancelling_hea\\clips\\scene_07.mp4"
+    },
+    {
+      "id": 8,
+      "narration": "Physics turns loud engine roars into total peaceful silence.",
+      "visual_prompt": "Clean 2D cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern YouTube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, no text or letters inside the image, featuring a serene person relaxing peacefully with headphones on.",
+      "camera_motion": "static_cutaway",
+      "callout_text": null,
+      "sfx_cue": "whoosh",
+      "audio_duration_sec": 4.344,
+      "keyframe_path": null,
+      "clip_path": "data\\runs\\test_how_noise_cancelling_hea\\clips\\scene_08.mp4"
+    }
+  ],
+  "metadata": {
+    "title": "How Noise Cancelling Headphones Erase Sound",
+    "description": "Discover the fascinating physics behind active noise cancellation and how sound waves cancel each other out.",
+    "tags": [
+      "science",
+      "physics",
+      "technology",
+      "headphones",
+      "explainer"
+    ]
+  }
+}

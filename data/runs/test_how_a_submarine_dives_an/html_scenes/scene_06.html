@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920, initial-scale=1.0">
+<title>Submarine Surfacing Animation</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1080px;
+    height: 1920px;
+    background: #F5F0E6;
+    overflow: hidden;
+    font-family: sans-serif;
+  }
+  .stage {
+    width: 1080px;
+    height: 1920px;
+    position: relative;
+    overflow: hidden;
+  }
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* CSS Animations for Continuous Dynamic Motion */
+  @keyframes subFloat {
+    0% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-25px) rotate(-0.5deg); }
+    100% { transform: translateY(0px) rotate(0deg); }
+  }
+
+  @keyframes waterBob {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(10px); }
+    100% { transform: translateY(0px); }
+  }
+
+  @keyframes airPulse {
+    0% { transform: scale(0.95); opacity: 0.8; }
+    50% { transform: scale(1.05); opacity: 1; }
+    100% { transform: scale(0.95); opacity: 0.8; }
+  }
+
+  @keyframes bubbleRise {
+    0% { transform: translateY(0px) scale(0.6); opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: translateY(-380px) scale(1.2); opacity: 0; }
+  }
+
+  @keyframes waterFlush {
+    0% { transform: translateY(0px); opacity: 0.9; }
+    70% { transform: translateY(120px); opacity: 0.3; }
+    100% { transform: translateY(120px); opacity: 0; }
+  }
+
+  @keyframes arrowFlow {
+    0% { stroke-dashoffset: 40; }
+    100% { stroke-dashoffset: 0; }
+  }
+
+  @keyframes pingRing {
+    0% { r: 10px; opacity: 1; stroke-width: 8px; }
+    100% { r: 70px; opacity: 0; stroke-width: 2px; }
+  }
+
+  .animated-sub {
+    animation: subFloat 4.01s ease-in-out infinite;
+    transform-origin: 540px 870px;
+  }
+
+  .air-tank {
+    animation: airPulse 1.2s ease-in-out infinite;
+    transform-origin: 540px 880px;
+  }
+
+  .b1 { animation: bubbleRise 1.8s linear infinite; }
+  .b2 { animation: bubbleRise 2.2s linear infinite 0.4s; }
+  .b3 { animation: bubbleRise 1.5s linear infinite 0.8s; }
+  .b4 { animation: bubbleRise 2.0s linear infinite 1.1s; }
+
+  .w1 { animation: waterFlush 3.5s ease-in infinite; }
+  .w2 { animation: waterFlush 3.5s ease-in infinite 0.2s; }
+
+  .flow-arrow {
+    stroke-dasharray: 12, 8;
+    animation: arrowFlow 0.6s linear infinite;
+  }
+
+  .ping {
+    animation: pingRing 2s cubic-bezier(0, 0.2, 0.8, 1) infinite;
+  }
+  .ping2 {
+    animation: pingRing 2s cubic-bezier(0, 0.2, 0.8, 1) infinite 1s;
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- Drop shadows -->
+      <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+        <feDropShadow dx="0" dy="12" stdDeviation="0" flood-color="#1A1A1A" flood-opacity="1"/>
+      </filter>
+      <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="15"/>
+        <feOffset dx="0" dy="15"/>
+        <feComponentTransfer><feFuncA type="linear" slope="0.15"/></feComponentTransfer>
+        <feMerge>
+          <feMergeNode/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+
+      <!-- Water Gradient -->
+      <linearGradient id="waterGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.35"/>
+        <stop offset="100%" stop-color="#0284C7" stop-opacity="0.85"/>
+      </linearGradient>
+
+      <!-- Steel Gradients -->
+      <linearGradient id="hullGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#94A3B8"/>
+        <stop offset="100%" stop-color="#475569"/>
+      </linearGradient>
+
+      <linearGradient id="tankGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#F59E0B"/>
+        <stop offset="100%" stop-color="#D97706"/>
+      </linearGradient>
+
+      <linearGradient id="pipeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#EF4444"/>
+        <stop offset="100%" stop-color="#B91C1C"/>
+      </linearGradient>
+    </defs>
+
+    <!-- BACKGROUND & ENVIRONMENT (Safe Zones Respected: y: 320 to 1420) -->
+    
+    <!-- Blueprint Grid Lines (Subtle) -->
+    <g stroke="#1A1A1A" stroke-opacity="0.05" stroke-width="2">
+      <path d="M 0 320 L 1080 320 M 0 620 L 1080 620 M 0 920 L 1080 920 M 0 1220 L 1080 1220 M 0 1520 L 1080 1520" />
+      <path d="M 270 0 L 270 1920 M 540 0 L 540 1920 M 810 0 L 810 1920" />
+    </g>
+
+    <!-- Ambient Water Background Body -->
+    <rect x="90" y="380" width="900" height="1040" rx="40" fill="url(#waterGrad)" stroke="#1A1A1A" stroke-width="8" filter="url(#shadow)" />
+
+    <!-- Water Surface Line & Waves -->
+    <path d="M 90 480 Q 215 450, 340 480 T 590 480 T 840 480 T 990 480" fill="none" stroke="#1A1A1A" stroke-width="8" stroke-linecap="round"/>
+    
+    <!-- SUBMARINE ASSEMBLY (Centered at X: 540, Y: 870) -->
+    <g class="animated-sub">
+      
+      <!-- Outer Hull Shadow / Base -->
+      <rect x="230" y="740" width="620" height="260" rx="130" fill="#1A1A1A" />
+      
+      <!-- Main Steel Hull -->
+      <rect x="240" y="730" width="600" height="260" rx="130" fill="url(#hullGrad)" stroke="#1A1A1A" stroke-width="8" />
+
+      <!-- Sail / Conning Tower -->
+      <path d="M 460 730 L 480 610 L 600 610 L 620 730 Z" fill="url(#hullGrad)" stroke="#1A1A1A" stroke-width="8" stroke-linejoin="round"/>
+      
+      <!-- Periscope & Radar Masts -->
+      <rect x="515" y="530" width="16" height="90" fill="#64748B" stroke="#1A1A1A" stroke-width="6"/>
+      <path d="M 523 530 L 555 505" fill="none" stroke="#1A1A1A" stroke-width="6" stroke-linecap="round"/>
+      <rect x="560" y="560" width="12" height="60" fill="#64748B" stroke="#1A1A1A" stroke-width="6"/>
+
+      <!-- Propeller (Stern) -->
+      <g transform="translate(210, 860)">
+        <rect x="0" y="-40" width="30" height="80" rx="8" fill="#F59E0B" stroke="#1A1A1A" stroke-width="6" />
+        <path d="M 15 -40 L 15 -80 M 15 40 L 15 80" stroke="#1A1A1A" stroke-width="6" stroke-linecap="round"/>
+      </g>
+
+      <!-- CUTAWAY INTERIOR REVEAL -->
+      <g id="interior">
+        <!-- Inner Compartment Wall -->
+        <rect x="280" y="770" width="520" height="180" rx="90" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="6" />
+
+        <!-- Ballast Tanks (Front & Back Chambers inside hull) -->
+        <!-- Left Ballast Tank -->
+        <path d="M 300 860 A 70 70 0 0 1 420 860 Z" fill="#38BDF8" stroke="#1A1A1A" stroke-width="6"/>
+        <!-- Right Ballast Tank -->
+        <path d="M 660 860 A 70 70 0 0 1 780 860 Z" fill="#38BDF8" stroke="#1A1A1A" stroke-width="6"/>
+
+        <!-- Water Inside Tanks (Animating out) -->
+        <g class="w1">
+          <path d="M 310 880 C 340 910, 380 910, 410 880 A 60 60 0 0 1 310 880 Z" fill="#0284C7" />
+        </g>
+        <g class="w2">
+          <path d="M 670 880 C 700 910, 740 910, 770 880 A 60 60 0 0 1 670 880 Z" fill="#0284C7" />
+        </g>
+
+        <!-- Compressed Air Tanks (Amber/Yellow Core) -->
+        <g class="air-tank">
+          <rect x="470" y="810" width="140" height="100" rx="50" fill="url(#tankGrad)" stroke="#1A1A1A" stroke-width="6" />
+          <text x="540" y="872" font-size="22" font-weight="900" fill="#1A1A1A" text-anchor="middle">AIR</text>
+          
+          <!-- Pressure Meter / Ring Waves -->
+          <circle cx="540" cy="860" r="30" fill="none" stroke="#EF4444" stroke-width="4" class="ping" />
+          <circle cx="540" cy="860" r="30" fill="none" stroke="#EF4444" stroke-width="4" class="ping2" />
+        </g>
+
+        <!-- Complex Piping System (Red) -->
+        <!-- Center to Left Pipe -->
+        <path d="M 470 830 L 380 830 L 380 810" fill="none" stroke="url(#pipeGrad)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 470 830 L 380 830 L 380 810" fill="none" stroke="#1A1A1A" stroke-width="4" stroke-dasharray="8 8" class="flow-arrow"/>
+
+        <!-- Center to Right Pipe -->
+        <path d="M 610 830 L 700 830 L 700 810" fill="none" stroke="url(#pipeGrad)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 610 830 L 700 830 L 700 810" fill="none" stroke="#1A1A1A" stroke-width="4" stroke-dasharray="8 8" class="flow-arrow"/>
+
+        <!-- Valves -->
+        <circle cx="430" cy="830" r="12" fill="#1A1A1A" />
+        <circle cx="650" cy="830" r="12" fill="#1A1A1A" />
+
+      </g> <!-- End Interior -->
+
+      <!-- Hull Rivets & Details -->
+      <circle cx="350" cy="745" r="4" fill="#1A1A1A"/>
+      <circle cx="500" cy="745" r="4" fill="#1A1A1A"/>
+      <circle cx="650" cy="745" r="4" fill="#1A1A1A"/>
+      <circle cx="800" cy="745" r="4" fill="#1A1A1A"/>
+
+      <circle cx="350" cy="975" r="4" fill="#1A1A1A"/>
+      <circle cx="500" cy="975" r="4" fill="#1A1A1A"/>
+      <circle cx="650" cy="975" r="4" fill="#1A1A1A"/>
+      <circle cx="800" cy="975" r="4" fill="#1A1A1A"/>
+
+    </g> <!-- End Animated Sub -->
+
+    <!-- AIR BUBBLES RISING OUT (Ejecting from bottom ballasts) -->
+    <g fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4" opacity="0.9">
+      <!-- Left Tank Bubbles -->
+      <circle class="b1" cx="370" cy="940" r="18" />
+      <circle class="b2" cx="350" cy="980" r="12" />
+      <circle class="b3" cx="390" cy="960" r="22" />
+      <circle class="b4" cx="360" cy="930" r="15" />
+
+      <!-- Right Tank Bubbles -->
+      <circle class="b1" cx="710" cy="940" r="15" />
+      <circle class="b2" cx="730" cy="980" r="20" />
+      <circle class="b3" cx="690" cy="960" r="12" />
+      <circle class="b4" cx="720" cy="930" r="18" />
+    </g>
+
+    <!-- Additional Ambient Tiny Bubbles -->
+    <g fill="#38BDF8" opacity="0.6">
+      <circle class="b2" cx="450" cy="1000" r="8" />
+      <circle class="b1" cx="630" cy="1020" r="10" />
+      <circle class="b4" cx="540" cy="1050" r="6" />
+    </g>
+
+    <!-- FOREGROUND / UI ACCENTS -->
+    <!-- Focus Reticle / Tech Brackets framing the center action (Keeping strictly inside safe zones y: 320 - 1420) -->
+    <g stroke="#1A1A1A" stroke-width="6" fill="none" stroke-linecap="round">
+      <!-- Top Left Bracket -->
+      <path d="M 140 380 L 140 340 L 180 340" />
+      <!-- Top Right Bracket -->
+      <path d="M 940 380 L 940 340 L 900 340" />
+      <!-- Bottom Left Bracket -->
+      <path d="M 140 1360 L 140 1400 L 180 1400" />
+      <!-- Bottom Right Bracket -->
+      <path d="M 940 1360 L 940 1400 L 900 1400" />
+    </g>
+
+    <!-- Directional Upward Force Vectors (Green Accent) -->
+    <g stroke="#10B981" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M 400 700 L 400 620 M 380 640 L 400 620 L 420 640" />
+      <path d="M 680 700 L 680 620 M 660 640 L 680 620 L 700 640" />
+    </g>
+
+  </svg>
+</div>
+
+</body>
+</html>

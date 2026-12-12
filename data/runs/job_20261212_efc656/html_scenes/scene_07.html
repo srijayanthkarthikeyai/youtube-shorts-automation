@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920, initial-scale=1.0">
+<title>Airplane Window Outer Pane Stress</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body, html {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background-color: #F5F0E6;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  .stage {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+  }
+  svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* CSS Keyframes for smooth Kurzegesagt-style physical motion */
+  @keyframes floatPane {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-12px) rotate(0.5deg); }
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% { opacity: 0.85; filter: drop-shadow(0 0 25px rgba(239, 68, 64, 0.7)); }
+    50% { opacity: 1; filter: drop-shadow(0 0 50px rgba(245, 158, 11, 0.9)); }
+  }
+
+  @keyframes pressureWave {
+    0% { transform: translateX(-150px); opacity: 0; }
+    30% { opacity: 0.9; }
+    70% { opacity: 0.9; }
+    100% { transform: translateX(150px); opacity: 0; }
+  }
+
+  @keyframes particleDrift {
+    0% { transform: translate(0, 0); opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: translate(-300px, 150px); opacity: 0; }
+  }
+
+  @keyframes badgePulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+  }
+
+  .floating-pane {
+    animation: floatPane 3s ease-in-out infinite;
+    transform-origin: 540px 870px;
+  }
+
+  .outer-stress-shield {
+    animation: pulseGlow 1.5s ease-in-out infinite;
+    transform-origin: 540px 870px;
+  }
+
+  .wave-1 { animation: pressureWave 1.4s linear infinite; }
+  .wave-2 { animation: pressureWave 1.4s linear infinite 0.7s; }
+
+  .p1 { animation: particleDrift 1.2s linear infinite; }
+  .p2 { animation: particleDrift 1.5s linear infinite 0.4s; }
+  .p3 { animation: particleDrift 1.1s linear infinite 0.8s; }
+
+  .label-badge {
+    animation: badgePulse 2s ease-in-out infinite;
+    transform-origin: 540px 1450px;
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- Background Grid Pattern -->
+      <pattern id="blueprint-grid" width="60" height="60" patternUnits="userSpaceOnUse">
+        <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#E5D9C5" stroke-width="2"/>
+      </pattern>
+
+      <!-- Gradients -->
+      <linearGradient id="spaceGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#0F172A" />
+        <stop offset="100%" stop-color="#1E293B" />
+      </linearGradient>
+
+      <linearGradient id="paneGlassGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.3" />
+        <stop offset="50%" stop-color="#64748B" stop-opacity="0.5" />
+        <stop offset="100%" stop-color="#0F172A" stop-opacity="0.8" />
+      </linearGradient>
+
+      <linearGradient id="metalFrameGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#475569" />
+        <stop offset="50%" stop-color="#94A3B8" />
+        <stop offset="100%" stop-color="#334155" />
+      </linearGradient>
+
+      <linearGradient id="stressHeatGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#EF4444" stop-opacity="0.9" />
+        <stop offset="50%" stop-color="#F59E0B" stop-opacity="0.7" />
+        <stop offset="100%" stop-color="#EF4444" stop-opacity="0.2" />
+      </linearGradient>
+
+      <!-- Drop Shadows -->
+      <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="16" stdDeviation="12" flood-color="#1A1A1A" flood-opacity="0.25"/>
+      </filter>
+      
+      <filter id="heavyShadow" x="-30%" y="-30%" width="160%" height="160%">
+        <feDropShadow dx="0" dy="24" stdDeviation="20" flood-color="#000000" flood-opacity="0.4"/>
+      </filter>
+    </defs>
+
+    <!-- 1. Background (Warm Cream + Blueprint Grid) -->
+    <rect width="1080" height="1920" fill="#F5F0E6" />
+    <rect width="1080" height="1920" fill="url(#blueprint-grid)" />
+
+    <!-- 2. Atmospheric Upper Scene (Stratosphere context) -->
+    <g transform="translate(0, 100)">
+      <rect x="140" y="220" width="800" height="280" rx="40" fill="url(#spaceGrad)" stroke="#1A1A1A" stroke-width="8" filter="url(#shadow)" />
+      <!-- Tiny stars / vacuum representation -->
+      <circle cx="220" cy="280" r="4" fill="#F5F0E6" opacity="0.6" />
+      <circle cx="820" cy="310" r="3" fill="#F5F0E6" opacity="0.8" />
+      <circle cx="500" cy="260" r="5" fill="#38BDF8" opacity="0.9" />
+      <circle cx="740" cy="420" r="4" fill="#F5F0E6" opacity="0.5" />
+      <circle cx="300" cy="400" r="3" fill="#F5F0E6" opacity="0.7" />
+      
+      <!-- Stratosphere Label / Icon context -->
+      <text x="540" y="375" fill="#38BDF8" font-size="28" font-weight="900" letter-spacing="4" text-anchor="middle">EXTERIOR STRATOSPHERE (-50°C)</text>
+    </g>
+
+    <!-- 3. Dynamic Pressure Waves (Pushing from Outside) -->
+    <g stroke="#EF4444" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.8">
+      <path class="wave-1" d="M 250 820 C 320 800, 380 840, 450 820" />
+      <path class="wave-2" d="M 180 880 C 250 860, 310 900, 380 880" />
+      <path class="wave-1" d="M 220 940 C 290 920, 350 960, 420 940" />
+    </g>
+
+    <!-- High-velocity airflow particles -->
+    <g fill="#EF4444">
+      <circle class="p1" cx="350" cy="780" r="8" />
+      <circle class="p2" cx="280" cy="870" r="12" />
+      <circle class="p3" cx="400" cy="950" r="9" />
+      <circle class="p1" cx="300" cy="990" r="7" />
+    </g>
+
+    <!-- 4. MAIN HERO OBJECT: The Heavy-Duty Outer Pane (Centered in safe vertical zone 320-1420) -->
+    <g class="floating-pane" filter="url(#heavyShadow)">
+      
+      <!-- Outer Metal Structural Frame / Chassis -->
+      <rect x="260" y="570" width="560" height="600" rx="280" fill="url(#metalFrameGrad)" stroke="#1A1A1A" stroke-width="8" />
+      
+      <!-- Rubber Seal Gasket -->
+      <rect x="300" y="610" width="480" height="520" rx="240" fill="#1A1A1A" />
+
+      <!-- The Thick Glass Outer Pane Itself -->
+      <rect x="330" y="640" width="420" height="460" rx="210" fill="url(#paneGlassGrad)" stroke="#1A1A1A" stroke-width="8" />
+
+      <!-- Glass Internal Specular Highlights (Cel-Shaded look) -->
+      <path d="M 370 700 C 370 670, 410 650, 460 650" fill="none" stroke="#F5F0E6" stroke-width="12" stroke-linecap="round" opacity="0.7" />
+      <path d="M 350 750 C 350 720, 380 700, 420 700" fill="none" stroke="#F5F0E6" stroke-width="6" stroke-linecap="round" opacity="0.4" />
+
+      <!-- THE CORE NARRATIVE ELEMENT: Outer Stress Shield Glow & Force Vectors -->
+      <g class="outer-stress-shield">
+        <rect x="330" y="640" width="420" height="460" rx="210" fill="url(#stressHeatGrad)" style="mix-blend-mode: screen;" />
+      </g>
+
+      <!-- Structural Force Distribution Grid Lines Across the Glass -->
+      <g stroke="#1A1A1A" stroke-width="4" stroke-dasharray="12 12" opacity="0.4" fill="none">
+        <line x1="540" y1="640" x2="540" y2="1100" />
+        <line x1="330" y1="870" x2="750" y2="870" />
+        <circle cx="540" cy="870" r="120" stroke-width="4" />
+        <circle cx="540" cy="870" r="180" stroke-width="4" />
+      </g>
+
+      <!-- High-Load Stress Concentration Nodes (Amber/Red glowing rivets/anchors) -->
+      <g stroke="#1A1A1A" stroke-width="6">
+        <circle cx="540" cy="670" r="16" fill="#EF4444" />
+        <circle cx="540" cy="1070" r="16" fill="#EF4444" />
+        <circle cx="360" cy="870" r="16" fill="#EF4444" />
+        <circle cx="720" cy="870" r="16" fill="#EF4444" />
+        
+        <!-- Corner structural bolts -->
+        <circle cx="380" cy="710" r="12" fill="#F59E0B" />
+        <circle cx="700" cy="710" r="12" fill="#F59E0B" />
+        <circle cx="380" cy="1030" r="12" fill="#F59E0B" />
+        <circle cx="700" cy="1030" r="12" fill="#F59E0B" />
+      </g>
+    </g>
+
+    <!-- 5. Dynamic Force Arrow Indicators (Pushing inward onto the pane) -->
+    <g transform="translate(0, 870)">
+      <!-- Left Push Arrow -->
+      <g transform="translate(140, 0)" filter="url(#shadow)">
+        <path d="M 0 -15 L 90 -15 L 90 -35 L 130 0 L 90 35 L 90 15 L 0 15 Z" fill="#EF4444" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round" />
+      </g>
+      <!-- Right Push Arrow -->
+      <g transform="translate(940, 0) scale(-1, 1)" filter="url(#shadow)">
+        <path d="M 0 -15 L 90 -15 L 90 -35 L 130 0 L 90 35 L 90 15 L 0 15 Z" fill="#EF4444" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round" />
+      </g>
+    </g>
+
+    <!-- 6. Bottom Safe Zone: Minimalist Technical Diagram Badge (Kurzgesagt Blueprint style) -->
+    <g class="label-badge" transform="translate(0, 1420)">
+      <!-- Badge Background Card -->
+      <rect x="240" y="0" width="600" height="120" rx="30" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="8" filter="url(#shadow)" />
+      
+      <!-- Icon Indicator (Shield) -->
+      <g transform="translate(300, 35)">
+        <path d="M 25 0 L 50 10 C 50 35, 35 50, 25 60 C 15 50, 0 35, 0 10 Z" fill="#10B981" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round" />
+        <path d="M 15 28 L 22 35 L 35 18" fill="none" stroke="#F5F0E6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+
+      <!-- Minimal 1-Word Diagram Labels -->
+      <text x="390" y="55" fill="#1A1A1A" font-size="28" font-weight="800" letter-spacing="2">STRUCTURAL LOAD</text>
+      <text x="390" y="90" fill="#64748B" font-size="22" font-weight="700" letter-spacing="1">MAXIMUM PSI RESISTANCE</text>
+
+      <!-- Status Indicator Pill -->
+      <rect x="705" y="40" width="90" height="40" rx="20" fill="#EF4444" stroke="#1A1A1A" stroke-width="4" />
+      <text x="750" y="67" fill="#FFFFFF" font-size="18" font-weight="900" text-anchor="middle">HEAVY</text>
+    </g>
+
+    <!-- Top & Bottom Framing Accent Bars (Clean Blueprint aesthetic) -->
+    <rect x="0" y="0" width="1080" height="24" fill="#1A1A1A" />
+    <rect x="0" y="1896" width="1080" height="24" fill="#1A1A1A" />
+
+  </svg>
+</div>
+
+</body>
+</html>

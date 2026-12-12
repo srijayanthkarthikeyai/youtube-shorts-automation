@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #F5F0E6;
+    font-family: system-ui, sans-serif;
+  }
+  .scene-container {
+    width: 1080px;
+    height: 1920px;
+    position: relative;
+    overflow: hidden;
+  }
+  svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* SVG Animations using CSS Keyframes for exact timing & physics */
+  @keyframes load-swing {
+    0% { transform: rotate(0deg); }
+    30% { transform: rotate(1.5deg); }
+    60% { transform: rotate(-1deg); }
+    100% { transform: rotate(0deg); }
+  }
+
+  @keyframes snap-recoil {
+    0% { transform: translateY(0); }
+    40% { transform: translateY(0); }
+    45% { transform: translateY(-30px); }
+    50% { transform: translateY(15px); }
+    60% { transform: translateY(-5px); }
+    100% { transform: translateY(0); }
+  }
+
+  @keyframes fall-strand {
+    0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+    40% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+    44% { opacity: 1; }
+    100% { transform: translate(-60px, 750px) rotate(-45deg); opacity: 0; }
+  }
+
+  @keyframes pulse-stress {
+    0% { transform: scale(1); opacity: 0.2; }
+    50% { transform: scale(1.08); opacity: 0.7; }
+    100% { transform: scale(1); opacity: 0.2; }
+  }
+
+  @keyframes shift-load {
+    0% { transform: translate(0, 0); }
+    42% { transform: translate(0, 0); }
+    50% { transform: translate(12px, -8px); }
+    100% { transform: translate(12px, -8px); }
+  }
+
+  .load-group {
+    transform-origin: 540px 300px;
+    animation: load-swing 3.55s ease-in-out infinite;
+  }
+
+  .elevator-car {
+    transform-origin: 540px 1050px;
+    animation: shift-load 3.55s ease-out infinite;
+  }
+
+  .snapped-strand {
+    transform-origin: 460px 450px;
+    animation: fall-strand 3.55s cubic-bezier(0.5, 0, 0.8, 1) infinite;
+  }
+
+  .clamp-recoil {
+    transform-origin: 460px 300px;
+    animation: snap-recoil 3.55s ease-out infinite;
+  }
+
+  .stress-glow {
+    transform-origin: 540px 650px;
+    animation: pulse-stress 1.2s ease-in-out infinite;
+  }
+</style>
+</head>
+<body>
+
+<div class="scene-container">
+  <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <!-- Definitions for drop shadows and gradients -->
+    <defs>
+      <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+        <feDropShadow dx="0" dy="12" stdDeviation="0" flood-color="#1A1A1A" flood-opacity="1"/>
+      </filter>
+      <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#1A1A1A" flood-opacity="0.15"/>
+      </filter>
+      
+      <!-- Cable Gradients -->
+      <linearGradient id="steel-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#475569"/>
+        <stop offset="50%" stop-color="#94A3B8"/>
+        <stop offset="100%" stop-color="#334155"/>
+      </linearGradient>
+
+      <linearGradient id="amber-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#FBBF24"/>
+        <stop offset="100%" stop-color="#D97706"/>
+      </linearGradient>
+
+      <linearGradient id="sky-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#E0F2FE"/>
+        <stop offset="100%" stop-color="#BAE6FD"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Blueprint / Wall Grid Background Elements -->
+    <g stroke="#E5D9C5" stroke-width="3" opacity="0.8">
+      <line x1="180" y1="0" x2="180" y2="1920" />
+      <line x1="900" y1="0" x2="900" y2="1920" />
+      <line x1="0" y1="320" x2="1080" y2="320" stroke-dasharray="12 12"/>
+      <line x1="0" y1="1420" x2="1080" y2="1420" stroke-dasharray="12 12"/>
+    </g>
+
+    <!-- Structural Shaft Frame (Background) -->
+    <rect x="220" y="200" width="640" height="1520" fill="none" stroke="#1A1A1A" stroke-width="8" rx="16" filter="url(#shadow)" />
+    
+    <!-- Shaft Interior Shading -->
+    <rect x="228" y="208" width="624" height="1504" fill="#EFEADF" rx="10" />
+
+    <!-- Guide Rails -->
+    <path d="M 280 208 L 280 1712 M 800 208 L 800 1712" stroke="#1A1A1A" stroke-width="6" stroke-dasharray="24 24" />
+
+    <!-- TOP ANCHOR / PULLEY MECHANISM -->
+    <g class="load-group">
+      <!-- Pulley Beam -->
+      <rect x="180" y="240" width="720" height="60" fill="#64748B" stroke="#1A1A1A" stroke-width="8" rx="8" filter="url(#shadow)" />
+      
+      <!-- Pulleys (Sheaves) -->
+      <circle cx="380" cy="270" r="40" fill="#334155" stroke="#1A1A1A" stroke-width="6" />
+      <circle cx="380" cy="270" r="16" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="6" />
+
+      <circle cx="460" cy="270" r="40" fill="#334155" stroke="#1A1A1A" stroke-width="6" />
+      <circle cx="460" cy="270" r="16" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="6" />
+
+      <circle cx="540" cy="270" r="40" fill="#334155" stroke="#1A1A1A" stroke-width="6" />
+      <circle cx="540" cy="270" r="16" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="6" />
+
+      <circle cx="620" cy="270" r="40" fill="#334155" stroke="#1A1A1A" stroke-width="6" />
+      <circle cx="620" cy="270" r="16" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="6" />
+
+      <!-- CABLES (4 Parallel Steel Ropes) -->
+      <!-- Cable 1 (Left-most, breaks) -->
+      <g class="clamp-recoil">
+        <rect x="374" y="300" width="12" height="450" fill="url(#steel-grad)" stroke="#1A1A1A" stroke-width="6" />
+      </g>
+      <!-- Cable 2 -->
+      <rect x="454" y="300" width="12" height="750" fill="url(#steel-grad)" stroke="#1A1A1A" stroke-width="6" />
+      <!-- Cable 3 -->
+      <rect x="534" y="300" width="12" height="750" fill="url(#steel-grad)" stroke="#1A1A1A" stroke-width="6" />
+      <!-- Cable 4 -->
+      <rect x="614" y="300" width="12" height="750" fill="url(#steel-grad)" stroke="#1A1A1A" stroke-width="6" />
+    </g>
+
+    <!-- THE SNAPPED STRAND (Animated falling piece) -->
+    <g class="snapped-strand">
+      <rect x="374" y="720" width="12" height="150" fill="url(#steel-grad)" stroke="#1A1A1A" stroke-width="6" />
+      <!-- Jagged broken end top -->
+      <path d="M 374 720 L 380 700 L 386 720 Z" fill="#1A1A1A" />
+      <!-- Frayed sparks/bits -->
+      <circle cx="360" cy="710" r="6" fill="#EF4444" stroke="#1A1A1A" stroke-width="4"/>
+      <circle cx="400" cy="730" r="8" fill="#F59E0B" stroke="#1A1A1A" stroke-width="4"/>
+    </g>
+
+    <!-- STRESS / SNAP EVENT HIGHLIGHT (Pulsing Red Zone) -->
+    <circle cx="380" cy="710" r="80" fill="#EF4444" class="stress-glow" />
+    <!-- Snap Shockwave Ring -->
+    <circle cx="380" cy="710" r="45" fill="none" stroke="#EF4444" stroke-width="8" class="stress-glow" style="animation-delay: 0.1s;" />
+
+    <!-- ELEVATOR CAR ASSEMBLY -->
+    <g class="elevator-car" transform="translate(0,0)">
+      
+      <!-- Cable Hitch Plate -->
+      <rect x="340" y="1030" width="320" height="20" fill="#1A1A1A" rx="4" />
+
+      <!-- Elevator Roof -->
+      <path d="M 320 1050 L 360 1010 L 720 1010 L 760 1050 Z" fill="#64748B" stroke="#1A1A1A" stroke-width="8" stroke-linejoin="round" />
+
+      <!-- Main Cabin Body -->
+      <rect x="320" y="1050" width="440" height="360" fill="#38BDF8" stroke="#1A1A1A" stroke-width="8" rx="12" filter="url(#shadow)" />
+
+      <!-- Cabin Interior / Glass Window Effect -->
+      <rect x="360" y="1090" width="360" height="240" fill="url(#sky-grad)" stroke="#1A1A1A" stroke-width="8" rx="8" />
+
+      <!-- Interior Details (Minimalist Passengers / Bars) -->
+      <!-- Handrail -->
+      <line x1="400" y1="1250" x2="680" y2="1250" stroke="#1A1A1A" stroke-width="8" stroke-linecap="round" />
+      <!-- Passenger Silhouettes (Friendly flat geometric shapes) -->
+      <!-- Passenger 1 -->
+      <circle cx="460" cy="1200" r="30" fill="#F59E0B" stroke="#1A1A1A" stroke-width="6" />
+      <path d="M 420 1280 Q 460 1230 500 1280 Z" fill="#F59E0B" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round" />
+      
+      <!-- Passenger 2 -->
+      <circle cx="600" cy="1190" r="30" fill="#10B981" stroke="#1A1A1A" stroke-width="6" />
+      <path d="M 560 1280 Q 600 1220 640 1280 Z" fill="#10B981" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round" />
+
+      <!-- Elevator Doors (Modern split center-opening style, closed) -->
+      <!-- Lower Accent Panel -->
+      <rect x="320" y="1330" width="440" height="80" fill="#475569" stroke="#1A1A1A" stroke-width="8" />
+      
+      <!-- Hazard / Safety Accent Stripes on Roof -->
+      <g stroke="#1A1A1A" stroke-width="6">
+        <line x1="420" y1="1010" x2="400" y2="1050" />
+        <line x1="500" y1="1010" x2="480" y2="1050" />
+        <line x1="580" y1="1010" x2="560" y2="1050" />
+        <line x1="660" y1="1010" x2="640" y2="1050" />
+      </g>
+
+    </g>
+
+    <!-- FOREGROUND / DYNAMIC ACCENTS (Action lines & Safety indicators) -->
+    <!-- Floating warning cross fading out -->
+    <g transform="translate(380, 710)" class="snapped-strand">
+      <circle cx="0" cy="0" r="30" fill="#EF4444" stroke="#1A1A1A" stroke-width="6" filter="url(#soft-shadow)"/>
+      <path d="M -12 -12 L 12 12 M 12 -12 L -12 12" stroke="#FFF" stroke-width="6" stroke-linecap="round"/>
+    </g>
+
+    <!-- Safety Status Green Check Badges on Surviving Cables (Confirming load sharing) -->
+    <g transform="translate(540, 550)">
+      <circle cx="0" cy="0" r="24" fill="#10B981" stroke="#1A1A1A" stroke-width="6" filter="url(#soft-shadow)" />
+      <path d="M -8 -2 L -2 6 L 10 -6" fill="none" stroke="#FFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    <g transform="translate(460, 550)">
+      <circle cx="0" cy="0" r="24" fill="#10B981" stroke="#1A1A1A" stroke-width="6" filter="url(#soft-shadow)" />
+      <path d="M -8 -2 L -2 6 L 10 -6" fill="none" stroke="#FFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    <g transform="translate(620, 550)">
+      <circle cx="0" cy="0" r="24" fill="#10B981" stroke="#1A1A1A" stroke-width="6" filter="url(#soft-shadow)" />
+      <path d="M -8 -2 L -2 6 L 10 -6" fill="none" stroke="#FFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+  </svg>
+</div>
+
+</body>
+</html>

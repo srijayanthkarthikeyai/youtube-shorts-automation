@@ -1,0 +1,108 @@
+{
+  "job_id": "test_2d_manhole",
+  "topic": "Why manhole covers are always round",
+  "style_preset": "2d_blueprint",
+  "aspect_ratio": "9:16",
+  "hook": "Have you ever wondered why manhole covers are always round?",
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Have you ever wondered why manhole covers are always round?",
+      "visual_prompt": "Clean 2D cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern YouTube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, no text or letters inside the image, showing a circular manhole cover on a city street.",
+      "camera_motion": "slow_push_in",
+      "callout_text": "ALWAYS ROUND",
+      "sfx_cue": "pop",
+      "audio_duration_sec": 3.34,
+      "keyframe_path": "data\\runs\\test_2d_manhole\\keyframes\\scene_01.png",
+      "clip_path": null
+    },
+    {
+      "id": 2,
+      "narration": "A square lid has a fatal flaw waiting to happen.",
+      "visual_prompt": "Clean 2D cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern YouTube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, no text or letters inside the image, showing a square manhole cover tilted diagonally.",
+      "camera_motion": "pan_left",
+      "callout_text": "FATAL FLAW",
+      "sfx_cue": "whoosh",
+      "audio_duration_sec": 3.09,
+      "keyframe_path": "data\\runs\\test_2d_manhole\\keyframes\\scene_02.png",
+      "clip_path": null
+    },
+    {
+      "id": 3,
+      "narration": "If you turn a square lid diagonally, it falls through.",
+      "visual_prompt": "Clean 2D cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern YouTube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, no text or letters inside the image, showing a square hatch falling down a square opening.",
+      "camera_motion": "macro_zoom",
+      "callout_text": null,
+      "sfx_cue": "drop",
+      "audio_duration_sec": 3.42,
+      "keyframe_path": "data\\runs\\test_2d_manhole\\keyframes\\scene_03.png",
+      "clip_path": null
+    },
+    {
+      "id": 4,
+      "narration": "That means danger for cars and unsuspecting pedestrians below.",
+      "visual_prompt": "Clean 2D cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern YouTube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, no text or letters inside the image, showing an open hole in the pavement.",
+      "camera_motion": "pan_right",
+      "callout_text": "DANGER",
+      "sfx_cue": "warning",
+      "audio_duration_sec": 4.04,
+      "keyframe_path": "data\\runs\\test_2d_manhole\\keyframes\\scene_04.png",
+      "clip_path": null
+    },
+    {
+      "id": 5,
+      "narration": "But a circle has a constant width from any angle.",
+      "visual_prompt": "Clean 2D cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern YouTube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, no text or letters inside the image, showing geometric diameter lines intersecting a perfect circle.",
+      "camera_motion": "static_cutaway",
+      "callout_text": "EQUAL WIDTH",
+      "sfx_cue": "ding",
+      "audio_duration_sec": 3.0,
+      "keyframe_path": "data\\runs\\test_2d_manhole\\keyframes\\scene_05.png",
+      "clip_path": null
+    },
+    {
+      "id": 6,
+      "narration": "No matter how you rotate it, it can never slip through.",
+      "visual_prompt": "Clean 2D cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern YouTube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, no text or letters inside the image, showing a circular lid resting safely over its hole.",
+      "camera_motion": "slow_push_in",
+      "callout_text": null,
+      "sfx_cue": "whoosh",
+      "audio_duration_sec": 3.44,
+      "keyframe_path": "data\\runs\\test_2d_manhole\\keyframes\\scene_06.png",
+      "clip_path": null
+    },
+    {
+      "id": 7,
+      "narration": "Plus, heavy round covers are super easy to roll around.",
+      "visual_prompt": "Clean 2D cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern YouTube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, no text or letters inside the image, showing a worker rolling a heavy metal disk like a wheel.",
+      "camera_motion": "pan_left",
+      "callout_text": "EASY TO ROLL",
+      "sfx_cue": "roll",
+      "audio_duration_sec": 3.81,
+      "keyframe_path": "data\\runs\\test_2d_manhole\\keyframes\\scene_07.png",
+      "clip_path": null
+    },
+    {
+      "id": 8,
+      "narration": "Physics and safety make the circle the ultimate engineering choice.",
+      "visual_prompt": "Clean 2D cel-shaded cartoon illustration with bold crisp black outlines, vibrant flat colors, modern YouTube explainer diagram aesthetic, clear focal subject centered in frame, uncluttered background, no text or letters inside the image, showing a glowing glowing circular emblem of engineering perfection.",
+      "camera_motion": "macro_zoom",
+      "callout_text": "PURE GENIUS",
+      "sfx_cue": "taadaa",
+      "audio_duration_sec": 3.85,
+      "keyframe_path": "data\\runs\\test_2d_manhole\\keyframes\\scene_08.png",
+      "clip_path": null
+    }
+  ],
+  "metadata": {
+    "title": "Why Manhole Covers Are Always Round",
+    "description": "Discover the brilliant physics and geometry behind why you will never see a square manhole cover on the streets.",
+    "tags": [
+      "physics",
+      "engineering",
+      "design",
+      "shorts",
+      "science"
+    ]
+  }
+}

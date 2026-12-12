@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<title>Airplane Wings Generate Lift</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1080px;
+    height: 1920px;
+    background: #F5F0E6;
+    overflow: hidden;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  .stage {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+  }
+  svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* CSS Keyframe Animations matching 3.31s loop/duration */
+  @keyframes skyFloat {
+    0% { transform: translate(0, 0); }
+    50% { transform: translate(-40px, 15px); }
+    100% { transform: translate(0, 0); }
+  }
+
+  @keyframes planeFlight {
+    0% { transform: translate(0px, 20px) rotate(-1deg); }
+    50% { transform: translate(0px, -20px) rotate(2deg); }
+    100% { transform: translate(0px, 20px) rotate(-1deg); }
+  }
+
+  @keyframes engineVibration {
+    0% { transform: translate(0px, 0px); }
+    25% { transform: translate(1px, -1px); }
+    50% { transform: translate(-1px, 1px); }
+    75% { transform: translate(1px, 1px); }
+    100% { transform: translate(0px, 0px); }
+  }
+
+  @keyframes windStream {
+    0% { stroke-dashoffset: 100; opacity: 0.3; }
+    50% { opacity: 0.9; }
+    100% { stroke-dashoffset: 0; opacity: 0.3; }
+  }
+
+  @keyframes pulseGlow {
+    0% { opacity: 0.4; transform: scale(0.98); }
+    50% { opacity: 0.8; transform: scale(1.02); }
+    100% { opacity: 0.4; transform: scale(0.98); }
+  }
+
+  .cloud-group {
+    animation: skyFloat 6s ease-in-out infinite;
+  }
+
+  .plane-group {
+    animation: planeFlight 3.31s ease-in-out infinite;
+    transform-origin: 540px 870px;
+  }
+
+  .engine-blur {
+    animation: engineVibration 0.1s linear infinite;
+  }
+
+  .wind-line {
+    stroke-dasharray: 20 20;
+    animation: windStream 1.5s linear infinite;
+  }
+
+  .hud-ring {
+    animation: pulseGlow 2s ease-in-out infinite;
+    transform-origin: 540px 870px;
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <!-- Definitions for drop shadows and gradients -->
+    <defs>
+      <filter id="flat-shadow" x="-10%" y="-10%" width="120%" height="120%">
+        <feDropShadow dx="8" dy="12" stdDeviation="0" flood-color="#1A1A1A" flood-opacity="1"/>
+      </filter>
+      <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="20" stdDeviation="15" flood-color="#1A1A1A" flood-opacity="0.15"/>
+      </filter>
+      <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.25"/>
+        <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.05"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Background Blueprint / Atmospheric Grid Elements -->
+    <g stroke="#1A1A1A" stroke-width="2" opacity="0.08">
+      <line x1="0" y1="320" x2="1080" y2="320" stroke-dasharray="10 10"/>
+      <line x1="0" y1="1420" x2="1080" y2="1420" stroke-dasharray="10 10"/>
+      <line x1="200" y1="0" x2="200" y2="1920" stroke-dasharray="10 10"/>
+      <line x1="880" y1="0" x2="880" y2="1920" stroke-dasharray="10 10"/>
+    </g>
+
+    <!-- Ambient Sky Backdrop Circle -->
+    <circle cx="540" cy="870" r="420" fill="url(#skyGrad)" stroke="#1A1A1A" stroke-width="6" class="hud-ring"/>
+
+    <!-- Floating Clouds Background -->
+    <g class="cloud-group" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="6" filter="url(#flat-shadow)">
+      <path d="M 220 600 q 35 -40 70 0 q 45 -10 60 30 q 40 10 35 55 q -5 45 -55 45 h -120 q -45 0 -45 -40 q 0 -40 40 -45 z" />
+      <path d="M 800 1150 q 30 -30 60 0 q 35 -10 50 25 q 35 10 30 45 q -5 35 -45 35 h -100 q -35 0 -35 -35 q 0 -35 35 -40 z" />
+    </g>
+
+    <!-- AIRPLANE ASSEMBLY (Centered precisely in 320px to 1420px safe zone) -->
+    <g class="plane-group" filter="url(#soft-shadow)">
+
+      <!-- Tail Wing (Back) -->
+      <path d="M 320 850 L 260 700 L 370 730 Z" fill="#64748B" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round" />
+
+      <!-- Horizontal Stabilizer (Back) -->
+      <path d="M 280 880 L 220 830 L 340 820 Z" fill="#64748B" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round" />
+
+      <!-- Main Fuselage -->
+      <g filter="url(#flat-shadow)">
+        <path d="M 220 850 C 220 850 500 780 780 820 C 920 840 980 870 980 900 C 980 930 920 960 780 980 C 500 1020 220 950 220 950 Z" 
+              fill="#F8FAFC" stroke="#1A1A1A" stroke-width="8" stroke-linejoin="round" />
+      </g>
+
+      <!-- Cockpit Windows -->
+      <path d="M 880 875 C 900 878 920 885 930 895 C 920 900 890 902 880 900 Z" fill="#1A1A1A" stroke="#1A1A1A" stroke-width="4"/>
+
+      <!-- Cabin Windows Row -->
+      <circle cx="820" cy="890" r="8" fill="#1A1A1A"/>
+      <circle cx="790" cy="892" r="8" fill="#1A1A1A"/>
+      <circle cx="760" cy="894" r="8" fill="#1A1A1A"/>
+      <circle cx="730" cy="895" r="8" fill="#1A1A1A"/>
+      <circle cx="700" cy="896" r="8" fill="#1A1A1A"/>
+      <circle cx="670" cy="897" r="8" fill="#1A1A1A"/>
+      <circle cx="640" cy="897" r="8" fill="#1A1A1A"/>
+      <circle cx="610" cy="897" r="8" fill="#1A1A1A"/>
+      <circle cx="580" cy="897" r="8" fill="#1A1A1A"/>
+      <circle cx="550" cy="896" r="8" fill="#1A1A1A"/>
+      <circle cx="520" cy="895" r="8" fill="#1A1A1A"/>
+      <circle cx="490" cy="894" r="8" fill="#1A1A1A"/>
+      <circle cx="460" cy="892" r="8" fill="#1A1A1A"/>
+      <circle cx="430" cy="890" r="8" fill="#1A1A1A"/>
+
+      <!-- Jet Engines with Vibration Animation -->
+      <g class="engine-blur">
+        <!-- Engine 1 (Left/Lower) -->
+        <g filter="url(#flat-shadow)">
+          <path d="M 500 960 L 620 965 L 630 1010 L 510 1005 Z" fill="#64748B" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round"/>
+          <ellipse cx="510" cy="982" rx="8" ry="22" fill="#38BDF8" stroke="#1A1A1A" stroke-width="6"/>
+        </g>
+        <!-- Engine 2 (Right/Upper) -->
+        <g filter="url(#flat-shadow)">
+          <path d="M 500 810 L 620 805 L 630 760 L 510 765 Z" fill="#64748B" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round"/>
+          <ellipse cx="510" cy="787" rx="8" ry="22" fill="#38BDF8" stroke="#1A1A1A" stroke-width="6"/>
+        </g>
+      </g>
+
+      <!-- Main Swept Wing -->
+      <g filter="url(#flat-shadow)">
+        <path d="M 440 890 L 680 730 L 730 730 L 530 920 Z" fill="#F8FAFC" stroke="#1A1A1A" stroke-width="8" stroke-linejoin="round"/>
+        <!-- Wing Shadow Overlay / Cel Shading -->
+        <path d="M 520 850 L 680 730 L 730 730 L 570 870 Z" fill="#E2E8F0" stroke="#1A1A1A" stroke-width="6"/>
+      </g>
+
+      <!-- Wingtip Aileron Detail & Accent Stripe (Warm Amber) -->
+      <path d="M 680 730 L 730 730 L 710 750 L 670 750 Z" fill="#F59E0B" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round"/>
+
+      <!-- Tail Fin (Front) -->
+      <g filter="url(#flat-shadow)">
+        <path d="M 310 840 L 230 630 L 360 670 L 380 820 Z" fill="#EF4444" stroke="#1A1A1A" stroke-width="8" stroke-linejoin="round"/>
+      </g>
+
+      <!-- Horizontal Stabilizer (Front) -->
+      <g filter="url(#flat-shadow)">
+        <path d="M 280 860 L 190 790 L 330 780 Z" fill="#64748B" stroke="#1A1A1A" stroke-width="8" stroke-linejoin="round"/>
+      </g>
+
+      <!-- Fuselage Accent Stripe (Coral Red & Mint Green accents) -->
+      <path d="M 250 910 C 400 930 700 930 900 895" fill="none" stroke="#EF4444" stroke-width="10" stroke-linecap="round"/>
+      <path d="M 260 922 C 400 942 700 942 890 907" fill="none" stroke="#10B981" stroke-width="6" stroke-linecap="round"/>
+
+      <!-- Nose Cone Sharp Outline -->
+      <path d="M 980 900 C 980 870 920 840 780 820" fill="none" stroke="#1A1A1A" stroke-width="8" stroke-linecap="round"/>
+
+    </g>
+
+    <!-- Dynamic Aerodynamic Flow Lines (Emphasizing lift and forward motion) -->
+    <g fill="none" stroke-linecap="round" stroke-width="8">
+      <!-- Top Wing Airflow (Fast stream curving over) -->
+      <path d="M 120 620 Q 420 520 780 680" class="wind-line" stroke="#38BDF8"/>
+      <path d="M 80 680 Q 380 580 740 740" class="wind-line" stroke="#38BDF8" style="animation-delay: -0.5s;"/>
+
+      <!-- Bottom Wing Airflow (Higher pressure, smoother stream underneath) -->
+      <path d="M 120 1080 Q 450 1160 850 1020" class="wind-line" stroke="#F59E0B" style="animation-delay: -0.8s;"/>
+      <path d="M 80 1140 Q 410 1220 810 1080" class="wind-line" stroke="#F59E0B" style="animation-delay: -1.2s;"/>
+    </g>
+
+    <!-- Vector UI / Tech Accent Reticles (Minimalist Engineering Style) -->
+    <g stroke="#1A1A1A" stroke-width="4" fill="none" opacity="0.4">
+      <!-- Top Left Reticle -->
+      <path d="M 100 380 L 140 380 M 120 360 L 120 400"/>
+      <circle cx="120" cy="380" r="30"/>
+
+      <!-- Bottom Right Reticle -->
+      <path d="M 960 1540 L 1000 1540 M 980 1520 L 980 1560"/>
+      <circle cx="980" cy="1540" r="30"/>
+
+      <!-- Vector Force Arrow (Upward Lift Vector) -->
+      <g transform="translate(600, 520)" filter="url(#flat-shadow)">
+        <line x1="0" y1="120" x2="0" y2="0" stroke="#1A1A1A" stroke-width="8" stroke-linecap="round"/>
+        <polygon points="-15,20 0,-5 15,20" fill="#10B981" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round"/>
+      </g>
+    </g>
+
+  </svg>
+</div>
+</body>
+</html>

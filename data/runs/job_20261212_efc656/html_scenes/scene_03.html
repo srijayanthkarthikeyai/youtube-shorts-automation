@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Airplane Window Cross-Section</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #F5F0E6;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  .stage {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+  }
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Keyframe Animations for Kurzgesagt / Blueprintoon Style Motion */
+  @keyframes floatScene {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-12px) rotate(0.5deg); }
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.03); }
+  }
+
+  @keyframes slideInPane1 {
+    0% { transform: translate(-300px, -150px); opacity: 0; }
+    100% { transform: translate(0, 0); opacity: 1; }
+  }
+
+  @keyframes slideInPane2 {
+    0% { transform: translate(0, -300px); opacity: 0; }
+    100% { transform: translate(0, 0); opacity: 1; }
+  }
+
+  @keyframes slideInPane3 {
+    0% { transform: translate(300px, -150px); opacity: 0; }
+    100% { transform: translate(0, 0); opacity: 1; }
+  }
+
+  @keyframes expandBracket {
+    0% { stroke-dashoffset: 400; opacity: 0; }
+    100% { stroke-dashoffset: 0; opacity: 1; }
+  }
+
+  @keyframes floatArrow1 {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(-15px); }
+  }
+
+  @keyframes floatArrow3 {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(15px); }
+  }
+
+  @keyframes pulseAir {
+    0%, 100% { opacity: 0.4; transform: scale(0.98); }
+    50% { opacity: 0.8; transform: scale(1.02); }
+  }
+
+  /* Applying animations to SVG groups */
+  .floating-container {
+    animation: floatScene 6s ease-in-out infinite;
+    transform-origin: 540px 870px;
+  }
+
+  .pane-outer {
+    animation: slideInPane1 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.27) 0.2s forwards;
+    opacity: 0;
+    transform-origin: 300px 870px;
+  }
+
+  .pane-middle {
+    animation: slideInPane2 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.27) 0.4s forwards;
+    opacity: 0;
+    transform-origin: 540px 870px;
+  }
+
+  .pane-inner {
+    animation: slideInPane3 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.27) 0.6s forwards;
+    opacity: 0;
+    transform-origin: 780px 870px;
+  }
+
+  .callout-left {
+    animation: floatArrow1 2s ease-in-out infinite;
+  }
+
+  .callout-right {
+    animation: floatArrow3 2s ease-in-out infinite;
+  }
+
+  .air-gap {
+    animation: pulseAir 3s ease-in-out infinite;
+    transform-origin: center;
+  }
+
+  .background-grid {
+    animation: pulseGlow 4s ease-in-out infinite;
+    transform-origin: 540px 870px;
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    
+    <!-- Definitions for gradients and shadows -->
+    <defs>
+      <!-- Drop Shadows -->
+      <filter id="drop-shadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="16" stdDeviation="0" flood-color="#1A1A1A" flood-opacity="1"/>
+      </filter>
+      <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1A1A1A" flood-opacity="0.15"/>
+      </filter>
+
+      <!-- Glass Gradients -->
+      <linearGradient id="glass-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.4"/>
+        <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.15"/>
+        <stop offset="100%" stop-color="#64748B" stop-opacity="0.3"/>
+      </linearGradient>
+
+      <linearGradient id="metal-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#64748B"/>
+        <stop offset="50%" stop-color="#94A3B8"/>
+        <stop offset="100%" stop-color="#475569"/>
+      </linearGradient>
+
+      <linearGradient id="amber-glow" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.6"/>
+        <stop offset="100%" stop-color="#EF4444" stop-opacity="0.2"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Background Blueprint Grid Pattern -->
+    <g class="background-grid">
+      <path d="M 0,320 L 1080,320 M 0,520 L 1080,520 M 0,720 L 1080,720 M 0,920 L 1080,920 M 0,1120 L 1080,1120 M 0,1320 L 1080,1320" 
+            stroke="#E2D9C8" stroke-width="3" stroke-dasharray="10 15"/>
+      <path d="M 200,0 L 200,1920 M 400,0 L 400,1920 M 600,0 L 600,1920 M 800,0 L 800,1920" 
+            stroke="#E2D9C8" stroke-width="3" stroke-dasharray="10 15"/>
+    </g>
+
+    <!-- MAIN FLOATING ANIMATED SCENE (Safe Zone: Y 320 to 1420) -->
+    <g class="floating-container">
+
+      <!-- Aircraft Fuselage Hull Cutaway (Background context) -->
+      <path d="M 140,520 C 140,450 200,420 300,420 L 780,420 C 880,420 940,450 940,520 L 940,1220 C 940,1290 880,1320 780,1320 L 300,1320 C 200,1320 140,1290 140,1220 Z" 
+            fill="#CBD5E1" stroke="#1A1A1A" stroke-width="8" filter="url(#drop-shadow)"/>
+      
+      <!-- Fuselage Inner Cavity -->
+      <path d="M 200,560 L 880,560 L 880,1180 L 200,1180 Z" fill="#E2E8F0" stroke="#1A1A1A" stroke-width="6"/>
+
+      <!-- ==================== PANE 1: OUTER PANE (CORAL/RED accent for structural stress) ==================== -->
+      <g class="pane-outer">
+        <g filter="url(#soft-shadow)">
+          <!-- Outer Pane Glass Body -->
+          <rect x="230" y="600" width="120" height="540" rx="40" 
+                fill="url(#glass-grad)" stroke="#1A1A1A" stroke-width="7"/>
+          <!-- Glass Specular Highlight -->
+          <path d="M 250,630 C 250,615 265,610 280,610 L 290,610 C 270,610 260,625 260,650 L 260,1110 C 260,1130 270,1140 285,1140 L 270,1140 C 255,1140 250,1125 250,1110 Z" 
+                fill="#FFFFFF" opacity="0.6"/>
+          <!-- Structural Warning Border Indicator -->
+          <rect x="245" y="615" width="90" height="510" rx="30" fill="none" stroke="#EF4444" stroke-width="4" stroke-dasharray="12 12" opacity="0.7"/>
+        </g>
+      </g>
+
+      <!-- ==================== AIR GAP 1 ==================== -->
+      <rect class="air-gap" x="375" y="630" width="85" height="480" rx="15" fill="#38BDF8" opacity="0.15" stroke="#38BDF8" stroke-width="3" stroke-dasharray="8 8"/>
+
+      <!-- ==================== PANE 2: MIDDLE PANE (SKY BLUE with Breath Hole) ==================== -->
+      <g class="pane-middle">
+        <g filter="url(#soft-shadow)">
+          <!-- Middle Pane Glass Body -->
+          <rect x="480" y="600" width="120" height="540" rx="40" 
+                fill="url(#glass-grad)" stroke="#1A1A1A" stroke-width="7"/>
+          <!-- Glass Specular Highlight -->
+          <path d="M 500,630 C 500,615 515,610 530,610 L 540,610 C 520,610 510,625 510,650 L 510,1110 C 510,1130 520,1140 535,1140 L 520,1140 C 505,1140 500,1125 500,1110 Z" 
+                fill="#FFFFFF" opacity="0.6"/>
+          
+          <!-- THE TINY BLEED HOLE (The hero element!) -->
+          <circle cx="540" cy="870" r="14" fill="#1A1A1A" stroke="#F59E0B" stroke-width="4" filter="url(#drop-shadow)"/>
+          <circle cx="536" cy="866" r="4" fill="#FFFFFF" opacity="0.8"/>
+        </g>
+      </g>
+
+      <!-- ==================== AIR GAP 2 ==================== -->
+      <rect class="air-gap" x="625" y="630" width="85" height="480" rx="15" fill="#38BDF8" opacity="0.15" stroke="#38BDF8" stroke-width="3" stroke-dasharray="8 8" style="animation-delay: 1.5s;"/>
+
+      <!-- ==================== PANE 3: INNER PANE / SCRATCH PANE (MINT GREEN) ==================== -->
+      <g class="pane-inner">
+        <g filter="url(#soft-shadow)">
+          <!-- Inner Pane Glass Body -->
+          <rect x="730" y="600" width="120" height="540" rx="40" 
+                fill="url(#glass-grad)" stroke="#1A1A1A" stroke-width="7"/>
+          <!-- Glass Specular Highlight -->
+          <path d="M 750,630 C 750,615 765,610 780,610 L 790,610 C 770,610 760,625 760,650 L 760,1110 C 760,1130 770,1140 785,1140 L 770,1140 C 755,1140 750,1125 750,1110 Z" 
+                fill="#FFFFFF" opacity="0.6"/>
+          <!-- Touch/Scratch Resistant Indicator Glow -->
+          <rect x="745" y="615" width="90" height="510" rx="30" fill="none" stroke="#10B981" stroke-width="4" stroke-dasharray="12 12" opacity="0.7"/>
+        </g>
+      </g>
+
+      <!-- ==================== ANNOTATION BRACKETS & LAYER COUNTERS ==================== -->
+      <!-- Top Blueprint Dimension Bracket -->
+      <g stroke="#1A1A1A" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M 230,520 L 230,480 L 850,480 L 850,520"/>
+        <!-- Arrow heads -->
+        <path d="M 250,470 L 230,480 L 250,490" fill="#1A1A1A"/>
+        <path d="M 830,470 L 850,480 L 830,490" fill="#1A1A1A"/>
+      </g>
+
+      <!-- Layer 1 Indicator Pill (Left) -->
+      <g class="callout-left" transform="translate(0, 700)">
+        <rect x="30" y="0" width="160" height="60" rx="30" fill="#EF4444" stroke="#1A1A1A" stroke-width="6" filter="url(#drop-shadow)"/>
+        <text x="110" y="40" fill="#FFFFFF" font-size="28" font-weight="900" text-anchor="middle">01</text>
+        <path d="M 190,30 L 225,30" stroke="#1A1A1A" stroke-width="6" stroke-linecap="round"/>
+      </g>
+
+      <!-- Layer 2 Indicator Pill (Center/Hole) -->
+      <g transform="translate(460, 410)">
+        <rect x="0" y="0" width="160" height="60" rx="30" fill="#F59E0B" stroke="#1A1A1A" stroke-width="6" filter="url(#drop-shadow)"/>
+        <text x="80" y="40" fill="#1A1A1A" font-size="28" font-weight="900" text-anchor="middle">02</text>
+        <path d="M 80,60 L 80,95" stroke="#1A1A1A" stroke-width="6" stroke-linecap="round"/>
+      </g>
+
+      <!-- Layer 3 Indicator Pill (Right) -->
+      <g class="callout-right" transform="translate(890, 700)">
+        <rect x="-10" y="0" width="160" height="60" rx="30" fill="#10B981" stroke="#1A1A1A" stroke-width="6" filter="url(#drop-shadow)"/>
+        <text x="70" y="40" fill="#FFFFFF" font-size="28" font-weight="900" text-anchor="middle">03</text>
+        <path d="M -10,30 L -45,30" stroke="#1A1A1A" stroke-width="6" stroke-linecap="round"/>
+      </g>
+
+      <!-- Bottom Status Readout Badge -->
+      <g transform="translate(340, 1230)" filter="url(#drop-shadow)">
+        <rect x="0" y="0" width="400" height="70" rx="35" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="6"/>
+        <!-- Status Icon Dot -->
+        <circle cx="45" cy="35" r="12" fill="#10B981" stroke="#1A1A1A" stroke-width="4"/>
+        <!-- Text representation / stylized blueprint bars -->
+        <rect x="75" y="27" width="140" height="16" rx="8" fill="#1A1A1A"/>
+        <rect x="230" y="27" width="120" height="16" rx="8" fill="#38BDF8"/>
+      </g>
+
+    </g>
+
+    <!-- Foreground Blueprint Accents (Corner Markers) -->
+    <g stroke="#1A1A1A" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.3">
+      <!-- Top Left -->
+      <path d="M 60,100 L 60,60 L 100,60"/>
+      <!-- Top Right -->
+      <path d="M 1020,100 L 1020,60 L 980,60"/>
+      <!-- Bottom Left -->
+      <path d="M 60,1820 L 60,1860 L 100,1860"/>
+      <!-- Bottom Right -->
+      <path d="M 1020,1820 L 1020,1860 L 980,1860"/>
+    </g>
+
+  </svg>
+</div>
+
+</body>
+</html>

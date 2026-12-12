@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Noise Cancelling Headphones - Mirror Wave</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #F5F0E6;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  .stage {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+  }
+  /* Blueprint Grid background */
+  .bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image: 
+      linear-gradient(to right, rgba(26,26,26,0.04) 2px, transparent 2px),
+      linear-gradient(to bottom, rgba(26,26,26,0.04) 2px, transparent 2px);
+    background-size: 60px 60px;
+  }
+  svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1080px;
+    height: 1920px;
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% { filter: drop-shadow(0 0 15px rgba(56, 189, 248, 0.4)); }
+    50% { filter: drop-shadow(0 0 30px rgba(56, 189, 248, 0.8)); }
+  }
+
+  @keyframes pulseGlowRed {
+    0%, 100% { filter: drop-shadow(0 0 15px rgba(239, 68, 68, 0.4)); }
+    50% { filter: drop-shadow(0 0 30px rgba(239, 68, 68, 0.8)); }
+  }
+
+  .blue-wave {
+    animation: pulseGlow 4.18s infinite ease-in-out;
+  }
+  .red-wave {
+    animation: pulseGlowRed 4.18s infinite ease-in-out;
+  }
+
+  /* Continuous scanning line */
+  @keyframes scanline {
+    0% { transform: translateY(0); opacity: 0; }
+    20% { opacity: 0.7; }
+    80% { opacity: 0.7; }
+    100% { transform: translateY(1920px); opacity: 0; }
+  }
+  .scanner {
+    position: absolute;
+    top: 0; left: 0; width: 1080px; height: 10px;
+    background: linear-gradient(90deg, transparent, #38BDF8, transparent);
+    animation: scanline 4.18s infinite linear;
+  }
+
+  /* Floating particles */
+  @keyframes floatParticle {
+    0% { transform: translateY(0px) scale(1); opacity: 0.8; }
+    50% { transform: translateY(-40px) scale(1.2); opacity: 0.4; }
+    100% { transform: translateY(0px) scale(1); opacity: 0.8; }
+  }
+  .p1 { animation: floatParticle 3s infinite ease-in-out; }
+  .p2 { animation: floatParticle 4s infinite ease-in-out 1s; }
+  .p3 { animation: floatParticle 3.5s infinite ease-in-out 0.5s; }
+
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="bg-grid"></div>
+  <div class="scanner"></div>
+
+  <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- Drop Shadow Filter for cel-shaded layered look -->
+      <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+        <feDropShadow dx="0" dy="12" stdDeviation="0" flood-color="#1A1A1A" flood-opacity="1"/>
+      </filter>
+      <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#1A1A1A" flood-opacity="0.15"/>
+      </filter>
+
+      <!-- Gradients -->
+      <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#38BDF8"/>
+        <stop offset="100%" stop-color="#0284C7"/>
+      </linearGradient>
+      <linearGradient id="redGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#EF4444"/>
+        <stop offset="100%" stop-color="#DC2626"/>
+      </linearGradient>
+      <linearGradient id="metalGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#94A3B8"/>
+        <stop offset="100%" stop-color="#64748B"/>
+      </linearGradient>
+    </defs>
+
+    <!-- CENTRAL FOCAL CONTAINER (Safe Zone: Y 320 to 1420) -->
+    <g transform="translate(0, 200)">
+
+      <!-- Ambient Decorative Rings / Radar pulses -->
+      <g transform="translate(540, 870)">
+        <circle cx="0" cy="0" r="420" fill="none" stroke="#1A1A1A" stroke-width="4" stroke-dasharray="12 12" opacity="0.2">
+          <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="30s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="0" cy="0" r="350" fill="none" stroke="#1A1A1A" stroke-width="4" opacity="0.15"/>
+      </g>
+
+      <!-- HEADPHONE CHASSIS CUTAWAY (Background structure) -->
+      <g filter="url(#shadow)">
+        <!-- Outer Shell Arc -->
+        <path d="M 240 670 C 240 450, 420 320, 540 320 C 660 320, 840 450, 840 670" 
+              fill="none" stroke="#1A1A1A" stroke-width="8" stroke-linecap="round"/>
+        <!-- Inner Cushion Core -->
+        <path d="M 280 670 C 280 480, 430 360, 540 360 C 650 360, 800 480, 800 670" 
+              fill="#E2E8F0" stroke="#1A1A1A" stroke-width="8"/>
+      </g>
+
+      <!-- MICROPHONE EMITTER (Top source indicator) -->
+      <g transform="translate(540, 420)" filter="url(#shadow)">
+        <rect x="-40" y="-30" width="80" height="60" rx="12" fill="#F59E0B" stroke="#1A1A1A" stroke-width="8"/>
+        <circle cx="0" cy="0" r="12" fill="#1A1A1A"/>
+        <!-- Sound wave emitting rings -->
+        <path d="M -30 -45 Q 0 -60 30 -45" fill="none" stroke="#1A1A1A" stroke-width="6" stroke-linecap="round">
+          <animate attributeName="opacity" values="0.2;1;0.2" dur="1.5s" repeatCount="indefinite"/>
+        </path>
+        <path d="M -50 -60 Q 0 -80 50 -60" fill="none" stroke="#1A1A1A" stroke-width="6" stroke-linecap="round">
+          <animate attributeName="opacity" values="1;0.2;1" dur="1.5s" repeatCount="indefinite"/>
+        </path>
+      </g>
+
+      <!-- SOUND WAVES SECTION -->
+      
+      <!-- 1. AMBIENT / ORIGINAL SOUND WAVE (Sky Blue) -->
+      <g class="blue-wave" filter="url(#shadow)">
+        <!-- Glow / Fill beneath wave -->
+        <path d="M 140 750 Q 240 600, 340 750 T 540 750 T 740 750 T 940 750 L 940 900 L 140 900 Z" 
+              fill="#38BDF8" opacity="0.15"/>
+        
+        <!-- Main Wave Path (Animating phase shift via transform) -->
+        <path id="waveOriginal" 
+              d="M 140 750 Q 240 600, 340 750 T 540 750 T 740 750 T 940 750" 
+              fill="none" stroke="#38BDF8" stroke-width="12" stroke-linecap="round">
+          <animateTransform attributeName="transform" type="translate" 
+                            values="0,0; -100,0; 0,0" dur="4.18s" repeatCount="indefinite" />
+        </path>
+        <!-- Crisp black outline stroke synchronized -->
+        <path d="M 140 750 Q 240 600, 340 750 T 540 750 T 740 750 T 940 750" 
+              fill="none" stroke="#1A1A1A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+          <animateTransform attributeName="transform" type="translate" 
+                            values="0,0; -100,0; 0,0" dur="4.18s" repeatCount="indefinite" />
+        </path>
+      </g>
+
+      <!-- WAVE LABELS / PICTOGRAPH ICONS -->
+      <!-- Incoming Sound Badge -->
+      <g transform="translate(180, 640)" filter="url(#soft-shadow)">
+        <rect x="0" y="0" width="160" height="54" rx="27" fill="#38BDF8" stroke="#1A1A1A" stroke-width="6"/>
+        <circle cx="27" cy="27" r="10" fill="#1A1A1A"/>
+      </g>
+
+      <!-- 2. ANTI-NOISE / MIRROR WAVE (Coral Red) -->
+      <g class="red-wave" filter="url(#shadow)">
+        <!-- Glow / Fill beneath wave -->
+        <path d="M 140 1050 Q 240 1200, 340 1050 T 540 1050 T 740 1050 T 940 1050 L 940 900 L 140 900 Z" 
+              fill="#EF4444" opacity="0.15"/>
+
+        <!-- Inverted Mirror Wave Path (Opposite amplitude phase) -->
+        <path id="waveMirror" 
+              d="M 140 1050 Q 240 1200, 340 1050 T 540 1050 T 740 1050 T 940 1050" 
+              fill="none" stroke="#EF4444" stroke-width="12" stroke-linecap="round">
+          <animateTransform attributeName="transform" type="translate" 
+                            values="0,0; -100,0; 0,0" dur="4.18s" repeatCount="indefinite" />
+        </path>
+        <!-- Crisp black outline stroke synchronized -->
+        <path d="M 140 1050 Q 240 1200, 340 1050 T 540 1050 T 740 1050 T 940 1050" 
+              fill="none" stroke="#1A1A1A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+          <animateTransform attributeName="transform" type="translate" 
+                            values="0,0; -100,0; 0,0" dur="4.18s" repeatCount="indefinite" />
+        </path>
+      </g>
+
+      <!-- Anti-Noise Badge -->
+      <g transform="translate(740, 1150)" filter="url(#soft-shadow)">
+        <rect x="0" y="0" width="160" height="54" rx="27" fill="#EF4444" stroke="#1A1A1A" stroke-width="6"/>
+        <circle cx="133" cy="27" r="10" fill="#1A1A1A"/>
+      </g>
+
+      <!-- INTERFERENCE / CANCELLATION ZONE (The Equalizer / Merger Point) -->
+      <g transform="translate(540, 900)" filter="url(#shadow)">
+        <!-- Glowing Core Circle representing destructive interference (Silence / Zero) -->
+        <circle cx="0" cy="0" r="70" fill="#10B981" stroke="#1A1A1A" stroke-width="8">
+          <animate attributeName="r" values="65;75;65" dur="2s" repeatCount="indefinite"/>
+        </circle>
+        
+        <!-- Mathematical Equivalence / Cancellation Symbol (Flat Line with Crosshairs) -->
+        <line x1="-35" y1="0" x2="35" y2="0" stroke="#1A1A1A" stroke-width="8" stroke-linecap="round"/>
+        <circle cx="0" cy="0" r="16" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="6"/>
+      </g>
+
+      <!-- DYNAMIC ANNOTATION ARROWS (Showing Mirror Reflection Concept) -->
+      <g stroke="#1A1A1A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <!-- Vertical reflection axis indicator -->
+        <line x1="540" y1="700" x2="540" y2="1100" stroke-dasharray="8 8" stroke-width="4" opacity="0.5"/>
+        
+        <!-- Up/Down Mirror force brackets -->
+        <path d="M 460 780 L 440 780 L 440 900 L 460 900" />
+        <polygon points="450,770 470,780 450,790" fill="#1A1A1A"/>
+
+        <path d="M 460 1020 L 440 1020 L 440 900 L 460 1000" />
+        <polygon points="450,1030 470,1020 450,1010" fill="#1A1A1A"/>
+      </g>
+
+      <!-- FLOATING SCIENTIFIC / MATH PARTICLES (Kurzgesagt aesthetic detail) -->
+      <g class="p1" transform="translate(260, 520)">
+        <circle cx="0" cy="0" r="14" fill="#38BDF8" stroke="#1A1A1A" stroke-width="5"/>
+      </g>
+      <g class="p2" transform="translate(820, 580)">
+        <rect x="-12" y="-12" width="24" height="24" rx="4" fill="#EF4444" stroke="#1A1A1A" stroke-width="5" transform="rotate(45)" />
+      </g>
+      <g class="p3" transform="translate(320, 1260)">
+        <circle cx="0" cy="0" r="10" fill="#F59E0B" stroke="#1A1A1A" stroke-width="5"/>
+      </g>
+      <g class="p1" transform="translate(760, 1200)">
+        <circle cx="0" cy="0" r="8" fill="#10B981" stroke="#1A1A1A" stroke-width="5"/>
+      </g>
+
+    </g>
+  </svg>
+</div>
+
+</body>
+</html>

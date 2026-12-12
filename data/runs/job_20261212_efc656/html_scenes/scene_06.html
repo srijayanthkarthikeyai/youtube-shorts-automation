@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Airplane Window Pressure</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1080px;
+    height: 1920px;
+    background: #F5F0E6;
+    overflow: hidden;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  .stage {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+  }
+  svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* CSS Keyframe Animations matching Kurzgesagt/Blueprintoon precision style */
+  @keyframes windowFlex {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scaleX(0.97) scaleY(1.04); }
+  }
+
+  @keyframes outerGlassFlex {
+    0%, 100% { d: path("M 390 660 Q 540 640 690 660 L 690 1260 Q 540 1280 390 1260 Z"); }
+    50% { d: path("M 380 660 Q 530 610 680 660 L 680 1260 Q 530 1310 380 1260 Z"); }
+  }
+
+  @keyframes midGlassFlex {
+    0%, 100% { d: path("M 430 690 Q 540 675 650 690 L 650 1230 Q 540 1245 430 1230 Z"); }
+    50% { d: path("M 425 690 Q 530 655 635 690 L 635 1230 Q 530 1265 425 1230 Z"); }
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% { opacity: 0.4; stroke-width: 6; }
+    50% { opacity: 0.9; stroke-width: 10; }
+  }
+
+  @keyframes arrowPush {
+    0%, 100% { transform: translateY(0) scaleX(1); }
+    50% { transform: translateY(0) scaleX(1.15); }
+  }
+
+  @keyframes pWave1 {
+    0% { transform: translateX(-80px); opacity: 0; }
+    50% { opacity: 0.8; }
+    100% { transform: translateX(30px); opacity: 0; }
+  }
+
+  @keyframes pWave2 {
+    0% { transform: translateX(-40px); opacity: 0; }
+    50% { opacity: 0.8; }
+    100% { transform: translateX(70px); opacity: 0; }
+  }
+
+  @keyframes pWave3 {
+    0% { transform: translateX(0px); opacity: 0; }
+    50% { opacity: 0.8; }
+    100% { transform: translateX(110px); opacity: 0; }
+  }
+
+  @keyframes stressPulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.85; }
+  }
+
+  .flex-outer {
+    animation: outerGlassFlex 2.95s ease-in-out infinite;
+    transform-origin: 540px 960px;
+  }
+
+  .flex-mid {
+    animation: midGlassFlex 2.95s ease-in-out infinite;
+    transform-origin: 540px 960px;
+  }
+
+  .pulsing-glow {
+    animation: pulseGlow 2.95s ease-in-out infinite;
+  }
+
+  .arrow-left {
+    animation: arrowPush 2.95s ease-in-out infinite;
+    transform-origin: 320px 960px;
+  }
+
+  .arrow-right {
+    animation: arrowPush 2.95s ease-in-out infinite;
+    transform-origin: 760px 960px;
+  }
+
+  .wave-1 { animation: pWave1 1.8s linear infinite; }
+  .wave-2 { animation: pWave2 1.8s linear infinite 0.6s; }
+  .wave-3 { animation: pWave3 1.8s linear infinite 1.2s; }
+
+  .stress-line {
+    animation: stressPulse 2.95s ease-in-out infinite;
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- Drop shadows for clean flat cel-shaded look -->
+      <filter id="shadow" x="-10%" y="-10%" width="130% " height="130%">
+        <feDropShadow dx="0" dy="16" stdDeviation="0" flood-color="#1A1A1A" flood-opacity="0.15"/>
+      </filter>
+      <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur stdDeviation="12" result="blur" />
+        <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+      </filter>
+      
+      <!-- Gradients for glass refraction and internal pressure -->
+      <linearGradient id="cabinGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.4"/>
+        <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.7"/>
+      </linearGradient>
+
+      <linearGradient id="glassGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.6"/>
+        <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.2"/>
+        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.8"/>
+      </linearGradient>
+
+      <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#0F172A"/>
+        <stop offset="100%" stop-color="#334155"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Background Blueprint / Subtle grid pattern -->
+    <g stroke="#E2D9C8" stroke-width="2">
+      <path d="M 0 320 L 1080 320 M 0 520 L 1080 520 M 0 720 L 1080 720 M 0 920 L 1080 920 M 0 1120 L 1080 1120 M 0 1320 L 1080 1320 M 0 1520 L 1080 1520" />
+      <path d="M 180 0 L 180 1920 M 380 0 L 380 1920 M 580 0 L 580 1920 M 780 0 L 780 1920 M 980 0 L 980 1920" />
+    </g>
+
+    <!-- MAIN SCENE CONTAINER (Centered vertically: 320px to 1420px) -->
+    <g transform="translate(0, 50)">
+
+      <!-- External Atmosphere (Right side) -->
+      <rect x="700" y="450" width="280" height="1020" rx="20" fill="url(#skyGrad)" stroke="#1A1A1A" stroke-width="6" filter="url(#shadow)"/>
+      <circle cx="840" cy="960" r="40" fill="#EF4444" opacity="0.2" class="stress-line"/>
+
+      <!-- Internal Cabin (Left side) -->
+      <rect x="100" y="450" width="260" height="1020" rx="20" fill="url(#cabinGrad)" stroke="#1A1A1A" stroke-width="6" filter="url(#shadow)"/>
+      
+      <!-- Pressure Waves inside Cabin moving towards window -->
+      <g stroke="#38BDF8" stroke-width="8" stroke-linecap="round" fill="none">
+        <path class="wave-1" d="M 180 860 Q 230 960 180 1060" />
+        <path class="wave-2" d="M 220 860 Q 270 960 220 1060" />
+        <path class="wave-3" d="M 260 860 Q 310 960 260 1060" />
+      </g>
+
+      <!-- AIRPLANE FUSELAGE / WALL STRUCTURE -->
+      <path d="M 360 410 L 720 410 L 720 1510 L 360 1510 L 360 1300 Q 340 1200 340 960 Q 340 720 360 620 Z" 
+            fill="#64748B" stroke="#1A1A1A" stroke-width="8" stroke-linejoin="round" filter="url(#shadow)"/>
+
+      <!-- Internal framing bevel -->
+      <path d="M 380 440 L 700 440 L 700 1480 L 380 1480 Z" fill="#475569" stroke="#1A1A1A" stroke-width="6"/>
+
+      <!-- WINDOW ASSEMBLY CUTAWAY -->
+
+      <!-- Outer Pane (The thick glass bowing outward) -->
+      <path class="flex-outer" d="M 390 660 Q 540 640 690 660 L 690 1260 Q 540 1280 390 1260 Z" 
+            fill="url(#glassGrad)" stroke="#1A1A1A" stroke-width="8" stroke-linejoin="round" filter="url(#shadow)"/>
+
+      <!-- Inner Pane -->
+      <path class="flex-mid" d="M 430 690 Q 540 675 650 690 L 650 1230 Q 540 1245 430 1230 Z" 
+            fill="#E0F2FE" fill-opacity="0.5" stroke="#1A1A1A" stroke-width="6"/>
+
+      <!-- Glowing Stress Lines on Outer Pane (Indicating extreme tension/force) -->
+      <g class="stress-line" stroke="#EF4444" stroke-linecap="round" fill="none">
+        <!-- Top curve stress -->
+        <path d="M 440 680 Q 540 635 640 680" class="pulsing-glow" />
+        <!-- Bottom curve stress -->
+        <path d="M 440 1240 Q 540 1285 640 1240" class="pulsing-glow" />
+        <!-- Center vertical hot-spot -->
+        <path d="M 540 660 L 540 1260" stroke-width="4" stroke="#F59E0B" opacity="0.6"/>
+      </g>
+
+      <!-- Corner stress concentration focal points (Glowing Amber/Red) -->
+      <circle cx="390" cy="660" r="16" fill="#EF4444" stroke="#1A1A1A" stroke-width="6" class="stress-line"/>
+      <circle cx="690" cy="660" r="16" fill="#EF4444" stroke="#1A1A1A" stroke-width="6" class="stress-line"/>
+      <circle cx="390" cy="1260" r="16" fill="#EF4444" stroke="#1A1A1A" stroke-width="6" class="stress-line"/>
+      <circle cx="690" cy="1260" r="16" fill="#EF4444" stroke="#1A1A1A" stroke-width="6" class="stress-line"/>
+
+      <!-- MASSIVE OUTWARD FORCE ARROWS (Amber/Coral) -->
+      <!-- Left side pushing right -->
+      <g class="arrow-left">
+        <path d="M 220 960 L 370 960" stroke="#F59E0B" stroke-width="24" stroke-linecap="round" fill="none" filter="url(#shadow)"/>
+        <path d="M 340 910 L 400 960 L 340 1010" fill="none" stroke="#F59E0B" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+
+      <!-- Right side pushing outward -->
+      <g class="arrow-right">
+        <path d="M 860 960 L 710 960" stroke="#EF4444" stroke-width="24" stroke-linecap="round" fill="none" filter="url(#shadow)"/>
+        <path d="M 740 910 L 680 960 L 740 1010" fill="none" stroke="#EF4444" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+
+      <!-- Dynamic shock / pressure indicator rings expanding outward from glass center -->
+      <ellipse cx="540" cy="960" rx="120" ry="240" fill="none" stroke="#F59E0B" stroke-width="6" opacity="0.3" class="pulsing-glow"/>
+
+    </g>
+
+  </svg>
+</div>
+
+</body>
+</html>

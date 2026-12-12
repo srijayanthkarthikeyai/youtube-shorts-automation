@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<title>Elevator Cable Animation</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background-color: #F5F0E6;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  .stage {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+  }
+
+  /* Keyframe Animations */
+  @keyframes subtleFloat {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+    100% { transform: translateY(0px); }
+  }
+
+  @keyframes cableStretch {
+    0% { transform: scaleY(1); }
+    50% { transform: scaleY(1.015); }
+    100% { transform: scaleY(1); }
+  }
+
+  @keyframes pulseGlow {
+    0% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.05); }
+    100% { opacity: 0.3; transform: scale(1); }
+  }
+
+  @keyframes busSway {
+    0% { transform: rotate(0deg) translateY(0); }
+    33% { transform: rotate(-1deg) translateY(8px); }
+    66% { transform: rotate(1deg) translateY(-5px); }
+    100% { transform: rotate(0deg) translateY(0); }
+  }
+
+  @keyframes wheelSpin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  @keyframes speedLines {
+    0% { transform: translateY(-100px); opacity: 0; }
+    50% { opacity: 0.4; }
+    100% { transform: translateY(100px); opacity: 0; }
+  }
+
+  .floating-elevator {
+    animation: subtleFloat 3.53s ease-in-out infinite;
+    transform-origin: 540px 300px;
+  }
+
+  .stretching-cable {
+    animation: cableStretch 3.53s ease-in-out infinite;
+    transform-origin: 540px 350px;
+  }
+
+  .bus-container {
+    animation: busSwheel 3.53s ease-in-out infinite;
+    transform-origin: 540px 1050px;
+  }
+
+  .bus-body {
+    animation: busSway 3.53s ease-in-out infinite;
+    transform-origin: 540px 1050px;
+  }
+
+  .bus-wheel {
+    animation: wheelSpin 2s linear infinite;
+    transform-origin: center;
+  }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <svg width="1080" height="1920" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      
+      <!-- BACKGROUND / SHAFT STRUCTURE -->
+      <!-- Blueprint / Depth Grid lines -->
+      <g stroke="#E5DCC9" stroke-width="3" stroke-dasharray="10 10">
+        <line x1="240" y1="320" x2="240" y2="1420" />
+        <line x1="840" y1="320" x2="840" y2="1420" />
+      </g>
+
+      <!-- Shaft Walls (Left & Right) -->
+      <rect x="200" y="320" width="40" height="1100" fill="#64748B" stroke="#1A1A1A" stroke-width="8"/>
+      <rect x="840" y="320" width="40" height="1100" fill="#64748B" stroke="#1A1A1A" stroke-width="8"/>
+      
+      <!-- Shaft Wall Hatching / Details -->
+      <g stroke="#1A1A1A" stroke-width="4">
+        <line x1="200" y1="450" x2="240" y2="450" />
+        <line x1="200" y1="650" x2="240" y2="650" />
+        <line x1="200" y1="850" x2="240" y2="850" />
+        <line x1="200" y1="1050" x2="240" y2="1050" />
+        <line x1="200" y1="1250" x2="240" y2="1250" />
+
+        <line x1="840" y1="450" x2="880" y2="450" />
+        <line x1="840" y1="650" x2="880" y2="650" />
+        <line x1="840" y1="850" x2="880" y2="850" />
+        <line x1="840" y1="1050" x2="880" y2="1050" />
+        <line x1="840" y1="1250" x2="880" y2="1250" />
+      </g>
+
+      <!-- PULLEY SYSTEM AT TOP -->
+      <g class="floating-elevator">
+        <!-- Support Beam -->
+        <rect x="160" y="300" width="760" height="50" fill="#64748B" stroke="#1A1A1A" stroke-width="8" rx="8"/>
+        
+        <!-- Main Sheave / Pulley Wheel -->
+        <circle cx="540" cy="350" r="75" fill="#38BDF8" stroke="#1A1A1A" stroke-width="8"/>
+        <!-- Pulley Inner Detail -->
+        <circle cx="540" cy="350" r="35" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="8"/>
+        <line x1="540" y1="275" x2="540" y2="425" stroke="#1A1A1A" stroke-width="8"/>
+        <line x1="465" y1="350" x2="615" y2="350" stroke="#1A1A1A" stroke-width="8"/>
+
+        <!-- CABLES (Multiple steel ropes bundled) -->
+        <g class="stretching-cable">
+          <line x1="532" y1="425" x2="532" y2="850" stroke="#64748B" stroke-width="8" stroke-linecap="round"/>
+          <line x1="540" y1="425" x2="540" y2="850" stroke="#1A1A1A" stroke-width="8" stroke-linecap="round"/>
+          <line x1="548" y1="425" x2="548" y2="850" stroke="#64748B" stroke-width="8" stroke-linecap="round"/>
+        </g>
+      </g>
+
+      <!-- ELEVATOR CAR (Translucent / Cutaway showing School Bus inside) -->
+      <g class="floating-elevator">
+        
+        <!-- Elevator Roof -->
+        <path d="M 320 850 L 540 800 L 760 850 Z" fill="#64748B" stroke="#1A1A1A" stroke-width="8" stroke-linejoin="round"/>
+        <rect x="525" y="775" width="30" height="25" fill="#1A1A1A"/>
+
+        <!-- Elevator Glass Frame / Walls -->
+        <rect x="320" y="850" width="440" height="550" rx="20" fill="#38BDF8" fill-opacity="0.15" stroke="#1A1A1A" stroke-width="8"/>
+        
+        <!-- Elevator Steel Frame Highlights -->
+        <rect x="320" y="850" width="25" height="550" fill="#64748B" stroke="#1A1A1A" stroke-width="8"/>
+        <rect x="735" y="850" width="25" height="550" fill="#64748B" stroke="#1A1A1A" stroke-width="8"/>
+        <rect x="320" y="1375" width="440" height="25" fill="#64748B" stroke="#1A1A1A" stroke-width="8"/>
+
+        <!-- THE SCHOOL BUS (Packed safely inside the elevator) -->
+        <g class="bus-body">
+          <!-- Bus Shadow -->
+          <ellipse cx="540" cy="1350" rx="170" ry="15" fill="#1A1A1A" fill-opacity="0.2"/>
+
+          <!-- Bus Main Body (Warm Amber) -->
+          <rect x="370" y="980" width="340" height="340" rx="40" fill="#F59E0B" stroke="#1A1A1A" stroke-width="8"/>
+          
+          <!-- Bus Roof Ridge -->
+          <path d="M 410 980 L 670 980" stroke="#1A1A1A" stroke-width="8" stroke-linecap="round"/>
+
+          <!-- Bus Windows Row -->
+          <rect x="400" y="1020" width="70" height="90" rx="15" fill="#38BDF8" stroke="#1A1A1A" stroke-width="6"/>
+          <rect x="485" y="1020" width="70" height="90" rx="15" fill="#38BDF8" stroke="#1A1A1A" stroke-width="6"/>
+          <rect x="570" y="1020" width="70" height="90" rx="15" fill="#38BDF8" stroke="#1A1A1A" stroke-width="6"/>
+
+          <!-- Bus Stripe -->
+          <rect x="370" y="1140" width="340" height="30" fill="#1A1A1A"/>
+
+          <!-- Headlights & Grille -->
+          <rect x="370" y="1220" width="340" height="60" rx="10" fill="#64748B" stroke="#1A1A1A" stroke-width="6"/>
+          <circle cx="400" cy="1250" r="15" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="6"/>
+          <circle cx="680" cy="1250" r="15" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="6"/>
+          
+          <!-- Bus Bumpers -->
+          <rect x="355" y="1300" width="370" height="25" rx="10" fill="#64748B" stroke="#1A1A1A" stroke-width="6"/>
+
+          <!-- Wheels -->
+          <g transform="translate(450, 1315)">
+            <circle cx="0" cy="0" r="45" fill="#1A1A1A" stroke="#1A1A1A" stroke-width="6"/>
+            <circle cx="0" cy="0" r="20" fill="#64748B" stroke="#1A1A1A" stroke-width="6"/>
+            <!-- Wheel spokes rotation accent -->
+            <g class="bus-wheel">
+              <line x1="0" y1="-20" x2="0" y2="20" stroke="#F5F0E6" stroke-width="4"/>
+              <line x1="-20" y1="0" x2="20" y2="0" stroke="#F5F0E6" stroke-width="4"/>
+            </g>
+          </g>
+
+          <g transform="translate(630, 1315)">
+            <circle cx="0" cy="0" r="45" fill="#1A1A1A" stroke="#1A1A1A" stroke-width="6"/>
+            <circle cx="0" cy="0" r="20" fill="#64748B" stroke="#1A1A1A" stroke-width="6"/>
+            <g class="bus-wheel">
+              <line x1="0" y1="-20" x2="0" y2="20" stroke="#F5F0E6" stroke-width="4"/>
+              <line x1="-20" y1="0" x2="20" y2="0" stroke="#F5F0E6" stroke-width="4"/>
+            </g>
+          </g>
+        </g>
+
+        <!-- Dynamic Tension Indicator Arrow (Subtle pulsing highlight) -->
+        <g transform="translate(540, 835)">
+          <path d="M 0 -15 L 0 15 M -10 5 L 0 15 L 10 5" stroke="#EF4444" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 0 -35 L 0 -25" stroke="#EF4444" stroke-width="6" stroke-linecap="round"/>
+        </g>
+      </g>
+
+      <!-- FOREGROUND / ACCENT FRAMING ELEMENTS -->
+      <!-- Clean vignette borders top & bottom to frame the 9:16 cinematic educational frame -->
+      <rect x="0" y="0" width="1080" height="40" fill="#1A1A1A" opacity="0.05"/>
+      <rect x="0" y="1880" width="1080" height="40" fill="#1A1A1A" opacity="0.05"/>
+
+    </svg>
+  </div>
+</body>
+</html>

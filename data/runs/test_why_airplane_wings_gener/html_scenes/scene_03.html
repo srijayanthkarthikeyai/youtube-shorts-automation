@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0">
+    <title>Airplane Wing Lift - Scene 3</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            width: 1080px;
+            height: 1920px;
+            overflow: hidden;
+            background-color: #F5F0E6;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        .container {
+            position: relative;
+            width: 1080px;
+            height: 1920px;
+        }
+        svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* CSS Keyframes for Continuous 2D Motion-Graphics Animation */
+        
+        /* Airflow Streams sweeping left to right */
+        @keyframes flowWind {
+            0% {
+                transform: translateX(-400px);
+                opacity: 0;
+            }
+            15% {
+                opacity: 1;
+            }
+            85% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(450px);
+                opacity: 0;
+            }
+        }
+
+        /* Subtle float/vibration for the aircraft wing to make it feel dynamic */
+        @keyframes wingHover {
+            0%, 100% {
+                transform: translate(0px, 0px) rotate(0deg);
+            }
+            50% {
+                transform: translate(-10px, 15px) rotate(-1.5deg);
+            }
+        }
+
+        /* Pulsing background grid elements for blueprint/infographic depth */
+        @keyframes gridPulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+
+        /* Dynamic application of animations */
+        .wind-line-1 { animation: flowWind 1.6s linear infinite; }
+        .wind-line-2 { animation: flowWind 1.6s linear infinite 0.2s; }
+        .wind-line-3 { animation: flowWind 1.6s linear infinite 0.4s; }
+        .wind-line-4 { animation: flowWind 1.6s linear infinite 0.6s; }
+        .wind-line-5 { animation: flowWind 1.6s linear infinite 0.8s; }
+        .wind-line-6 { animation: flowWind 1.6s linear infinite 1.0s; }
+        .wind-line-7 { animation: flowWind 1.6s linear infinite 1.2s; }
+
+        .active-wing {
+            animation: wingHover 3.24s ease-in-out infinite;
+            transform-origin: 540px 870px;
+        }
+
+        .bg-grid {
+            animation: gridPulse 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+            <!-- Definitions for Shadows and Filters -->
+            <defs>
+                <filter id="drop-shadow" x="-20%" y="-20%" width="140%" height="140%">
+                    <feDropShadow dx="0" dy="16" stdDeviation="0" flood-color="#1A1A1A" flood-opacity="1"/>
+                </filter>
+                <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
+                    <feDropShadow dx="0" dy="8" stdDeviation="4" flood-color="#1A1A1A" flood-opacity="0.15"/>
+                </filter>
+            </defs>
+
+            <!-- 1. Background Setup: Warm Cream Canvas with Blueprint Grid -->
+            <rect width="1080" height="1920" fill="#F5F0E6"/>
+            
+            <g class="bg-grid" stroke="#E5DCC9" stroke-width="3">
+                <line x1="0" y1="320" x2="1080" y2="320" />
+                <line x1="0" y1="620" x2="1080" y2="620" />
+                <line x1="0" y1="920" x2="1080" y2="920" />
+                <line x1="0" y1="1220" x2="1080" y2="1220" />
+                <line x1="0" y1="1520" x2="1080" y2="1520" />
+                
+                <line x1="270" y1="320" x2="270" y2="1520" />
+                <line x1="540" y1="320" x2="540" y2="1520" />
+                <line x1="810" y1="320" x2="810" y2="1520" />
+            </g>
+
+            <!-- Decorative Technical Framing Elements in Safe Zones -->
+            <g stroke="#1A1A1A" stroke-width="6" fill="none" opacity="0.8">
+                <!-- Top Left Reticle -->
+                <path d="M 120 360 L 120 320 L 160 320" />
+                <!-- Top Right Reticle -->
+                <path d="M 960 360 L 960 320 L 920 320" />
+                <!-- Bottom Left Reticle -->
+                <path d="M 120 1380 L 120 1420 L 160 1420" />
+                <!-- Bottom Right Reticle -->
+                <path d="M 960 1380 L 960 1420 L 920 1420" />
+            </g>
+
+            <!-- 2. Animated Incoming Wind Streams (Sky Blue #38BDF8) -->
+            <!-- Moving from Left to Right toward the Wing -->
+            <g stroke-linecap="round" stroke-linejoin="round">
+                <!-- Stream 1 (Top / Over-wing path) -->
+                <g class="wind-line-1">
+                    <path d="M 100 700 C 250 700, 350 670, 480 670" fill="none" stroke="#38BDF8" stroke-width="12" filter="url(#soft-shadow)"/>
+                    <path d="M 450 655 L 485 670 L 450 685" fill="none" stroke="#1A1A1A" stroke-width="8"/>
+                </g>
+
+                <!-- Stream 2 -->
+                <g class="wind-line-2">
+                    <path d="M 80 770 C 230 770, 340 730, 480 725" fill="none" stroke="#38BDF8" stroke-width="12" filter="url(#soft-shadow)"/>
+                    <path d="M 450 710 L 485 725 L 450 740" fill="none" stroke="#1A1A1A" stroke-width="8"/>
+                </g>
+
+                <!-- Stream 3 (Directly hitting leading edge) -->
+                <g class="wind-line-3">
+                    <path d="M 60 840 C 220 840, 330 780, 460 780" fill="none" stroke="#38BDF8" stroke-width="12" filter="url(#soft-shadow)"/>
+                    <path d="M 430 765 L 465 780 L 430 795" fill="none" stroke="#1A1A1A" stroke-width="8"/>
+                </g>
+
+                <!-- Stream 4 (Center stagnation point) -->
+                <g class="wind-line-4">
+                    <path d="M 60 910 C 220 910, 330 850, 450 840" fill="none" stroke="#38BDF8" stroke-width="12" filter="url(#soft-shadow)"/>
+                    <path d="M 420 825 L 455 840 L 420 855" fill="none" stroke="#1A1A1A" stroke-width="8"/>
+                </g>
+
+                <!-- Stream 5 -->
+                <g class="wind-line-5">
+                    <path d="M 60 980 C 220 980, 330 920, 450 900" fill="none" stroke="#38BDF8" stroke-width="12" filter="url(#soft-shadow)"/>
+                    <path d="M 420 885 L 455 900 L 420 915" fill="none" stroke="#1A1A1A" stroke-width="8"/>
+                </g>
+
+                <!-- Stream 6 -->
+                <g class="wind-line-6">
+                    <path d="M 80 1050 C 230 1050, 340 980, 480 960" fill="none" stroke="#38BDF8" stroke-width="12" filter="url(#soft-shadow)"/>
+                    <path d="M 450 945 L 485 960 L 450 975" fill="none" stroke="#1A1A1A" stroke-width="8"/>
+                </g>
+
+                <!-- Stream 7 (Bottom / Under-wing path) -->
+                <g class="wind-line-7">
+                    <path d="M 100 1120 C 250 1120, 350 1040, 480 1020" fill="none" stroke="#38BDF8" stroke-width="12" filter="url(#soft-shadow)"/>
+                    <path d="M 450 1005 L 485 1020 L 450 1035" fill="none" stroke="#1A1A1A" stroke-width="8"/>
+                </g>
+            </g>
+
+
+            <!-- 3. Main Focal Subject: Airplane Wing Cross-Section (Airfoil) -->
+            <!-- Positioned precisely in the vertical and horizontal center safe zone -->
+            <g class="active-wing">
+                <!-- Drop Shadow Layer for Wing -->
+                <path d="M 320 840 
+                         C 320 840, 380 760, 480 760 
+                         C 620 760, 780 790, 880 880 
+                         C 920 920, 940 950, 940 950 
+                         C 940 950, 900 970, 850 960 
+                         C 700 930, 520 880, 320 840 Z" 
+                      fill="#1A1A1A" transform="translate(0, 25)" opacity="0.2"/>
+
+                <!-- Main Wing Body (Steel Gray #64748B, Cel-shaded vector style) -->
+                <path d="M 320 840 
+                         C 320 840, 380 760, 480 760 
+                         C 620 760, 780 790, 880 880 
+                         C 920 920, 940 950, 940 950 
+                         C 940 950, 900 970, 850 960 
+                         C 700 930, 520 880, 320 840 Z" 
+                      fill="#64748B" stroke="#1A1A1A" stroke-width="8" stroke-linejoin="round"/>
+
+                <!-- Wing Internal Structure / Rib Accent (Warm Amber #F59E0B) -->
+                <path d="M 520 812 C 580 816, 640 830, 680 862" 
+                      fill="none" stroke="#F59E0B" stroke-width="8" stroke-linecap="round"/>
+                
+                <!-- Leading Edge Highlight (Cel-shading curved specular overlay) -->
+                <path d="M 320 840 C 350 805, 410 770, 480 760 C 440 780, 380 810, 350 845 Z" 
+                      fill="#FFFFFF" opacity="0.4"/>
+
+                <!-- Trailing Edge Shadow / Depth -->
+                <path d="M 880 880 C 910 905, 940 950, 940 950 C 920 955, 880 960, 850 960 C 870 940, 880 910, 880 880 Z" 
+                      fill="#475569" stroke="#1A1A1A" stroke-width="6"/>
+
+                <!-- Rivet Details on Wing -->
+                <circle cx="400" cy="820" r="5" fill="#1A1A1A"/>
+                <circle cx="480" cy="810" r="5" fill="#1A1A1A"/>
+                <circle cx="560" cy="830" r="5" fill="#1A1A1A"/>
+                <circle cx="640" cy="850" r="5" fill="#1A1A1A"/>
+                <circle cx="720" cy="875" r="5" fill="#1A1A1A"/>
+                <circle cx="800" cy="905" r="5" fill="#1A1A1A"/>
+            </g>
+
+            <!-- 4. Directional Motion Indicators (Subtle mechanical arrows framing the flow) -->
+            <g stroke="#1A1A1A" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.6">
+                <path d="M 200 640 L 300 640" />
+                <path d="M 260 620 L 300 640 L 260 660" />
+
+                <path d="M 200 1280 L 300 1280" />
+                <path d="M 260 1260 L 300 1280 L 260 1300" />
+            </g>
+
+        </svg>
+    </div>
+</body>
+</html>

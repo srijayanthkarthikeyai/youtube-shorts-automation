@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920, initial-scale=1.0">
+<title>Why airplane windows have a tiny hole</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background-color: #F5F0E6;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  .stage {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+  }
+  
+  /* Blueprint Grid Background */
+  .grid-bg {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: 
+      linear-gradient(to right, rgba(100, 116, 139, 0.08) 2px, transparent 2px),
+      linear-gradient(to bottom, rgba(100, 116, 139, 0.08) 2px, transparent 2px);
+    background-size: 60px 60px;
+  }
+
+  /* SVG Container */
+  svg {
+    position: absolute;
+    top: 0; left: 0;
+    width: 1080px;
+    height: 1920px;
+  }
+
+  /* Animations */
+  @keyframes floatScene {
+    0% { transform: translateY(0px) scale(1); }
+    50% { transform: translateY(-15px) scale(1.01); }
+    100% { transform: translateY(0px) scale(1); }
+  }
+
+  @keyframes pulseHole {
+    0% { r: 8px; fill: #EF4444; filter: drop-shadow(0 0 0px rgba(239, 68, 68, 0)); }
+    50% { r: 14px; fill: #38BDF8; filter: drop-shadow(0 0 16px rgba(56, 189, 248, 0.8)); }
+    100% { r: 8px; fill: #EF4444; filter: drop-shadow(0 0 0px rgba(239, 68, 68, 0)); }
+  }
+
+  @keyframes scanline {
+    0% { transform: translateX(-300px) skewX(-20deg); opacity: 0; }
+    50% { opacity: 0.6; }
+    100% { transform: translateX(1100px) skewX(-20deg); opacity: 0; }
+  }
+
+  @keyframes zoomFocus {
+    0% { transform: scale(0.95); }
+    50% { transform: scale(1.03); }
+    100% { transform: scale(0.95); }
+  }
+
+  @keyframes arrowBounce {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(-20px, 0); }
+  }
+
+  .animated-group {
+    transform-origin: 540px 960px;
+    animation: zoomFocus 2.62s infinite ease-in-out;
+  }
+
+  .breathing-window {
+    transform-origin: 540px 960px;
+    animation: floatScene 2.62s infinite ease-in-out;
+  }
+
+  .breathing-hole {
+    animation: pulseHole 2.62s infinite ease-in-out;
+  }
+
+  .scanner {
+    animation: scanline 2.62s infinite linear;
+  }
+
+  .pointer-arrow {
+    animation: arrowBounce 1.31s infinite ease-in-out;
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <!-- Subtle Blueprint Grid Backdrop -->
+  <div class="grid-bg"></div>
+
+  <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- Drop Shadows -->
+      <filter id="flat-shadow" x="-10%" y="-10%" width="120%" height="120%">
+        <feDropShadow dx="10" dy="14" stdDeviation="0" flood-color="#1A1A1A" flood-opacity="1"/>
+      </filter>
+      <filter id="soft-glow" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur stdDeviation="15" result="blur" />
+        <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+      </filter>
+
+      <!-- Cabin Glass Gradient -->
+      <linearGradient id="glassGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.4"/>
+        <stop offset="50%" stop-color="#64748B" stop-opacity="0.1"/>
+        <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.6"/>
+      </linearGradient>
+
+      <!-- Fuselage Metallic Gradient -->
+      <linearGradient id="metalGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#64748B"/>
+        <stop offset="30%" stop-color="#94A3B8"/>
+        <stop offset="70%" stop-color="#CBD5E1"/>
+        <stop offset="100%" stop-color="#64748B"/>
+      </linearGradient>
+
+      <linearGradient id="rimGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#F5F0E6"/>
+        <stop offset="100%" stop-color="#CBD5E1"/>
+      </linearGradient>
+    </defs>
+
+    <!-- MAIN ANIMATED ASSEMBLY -->
+    <g class="animated-group">
+
+      <!-- Background Cabin Ambient Glow -->
+      <circle cx="540" cy="960" r="450" fill="#38BDF8" opacity="0.15" filter="url(#soft-glow)" />
+
+      <!-- Outer Fuselage Cutaway Wall (Thick Section) -->
+      <g class="breathing-window" filter="url(#flat-shadow)">
+        <!-- Outer hull rect -->
+        <rect x="220" y="510" width="640" height="900" rx="100" fill="url(#metalGrad)" stroke="#1A1A1A" stroke-width="8"/>
+        
+        <!-- Interior wall recess shadow/depth -->
+        <rect x="260" y="550" width="560" height="820" rx="80" fill="#E2E8F0" stroke="#1A1A1A" stroke-width="6"/>
+
+        <!-- Insulation Layer Cutaway (Warm Amber detailing representing aircraft interior) -->
+        <path d="M 290 590 L 790 590 L 790 1330 L 290 1330 Z" fill="#F5F0Eb" stroke="#1A1A1A" stroke-width="6" stroke-dasharray="15 15" opacity="0.5"/>
+      </g>
+
+      <!-- Airplane Window Plastic Bezel / Trim -->
+      <g class="breathing-window" filter="url(#flat-shadow)">
+        <rect x="300" y="600" width="480" height="720" rx="220" fill="url(#rimGrad)" stroke="#1A1A1A" stroke-width="8"/>
+        <!-- Inner Bezel Highlight -->
+        <rect x="340" y="640" width="400" height="640" rx="180" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="8"/>
+      </g>
+
+      <!-- Multi-Pane Glass Windows Stack -->
+      <g class="breathing-window">
+        <!-- Outer Pane (Plexiglass) -->
+        <rect x="380" y="680" width="320" height="560" rx="140" fill="url(#glassGradient)" stroke="#1A1A1A" stroke-width="6" />
+        
+        <!-- Glass Reflection Streaks -->
+        <path d="M 420 720 L 520 720 L 440 900 L 400 900 Z" fill="#FFFFFF" opacity="0.6"/>
+        <path d="M 580 1100 L 660 1100 L 600 1240 L 540 1240 Z" fill="#FFFFFF" opacity="0.4"/>
+      </g>
+
+      <!-- THE TINY HOLE (Bleed Hole / Breather Valve) -->
+      <g class="breathing-window">
+        <!-- Positioned precisely at the bottom center of the inner window pane rim -->
+        <circle cx="540" cy="1200" r="16" fill="#1A1A1A" />
+        <circle class="breathing-hole" cx="540" cy="1200" r="10" />
+      </g>
+
+      <!-- Technical Callout Graphics & Focus Reticles -->
+      <g class="breathing-window">
+        <!-- Focus Target Reticle around the hole -->
+        <circle cx="540" cy="1200" r="60" fill="none" stroke="#EF4444" stroke-width="4" stroke-dasharray="8 8" opacity="0.8">
+          <animateTransform attributeName="transform" type="rotate" from="0 540 1200" to="360 540 1200" dur="10s" repeatCount="indefinite"/>
+        </circle>
+        
+        <circle cx="540" cy="1200" r="90" fill="none" stroke="#38BDF8" stroke-width="3" opacity="0.5"/>
+
+        <!-- Pointer Arrow & Line pointing directly to the tiny hole -->
+        <g class="pointer-arrow">
+          <line x1="780" y1="1200" x2="650" y2="1200" stroke="#EF4444" stroke-width="8" stroke-linecap="round" filter="url(#flat-shadow)"/>
+          <polygon points="650,1185 620,1200 650,1215" fill="#EF4444" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round"/>
+        </g>
+      </g>
+
+      <!-- Sweeping Technical Scanner Overlay -->
+      <rect class="scanner" x="0" y="0" width="150" height="1920" fill="url(#glassGradient)" opacity="0.15" pointer-events="none" />
+
+    </g>
+  </svg>
+</div>
+
+</body>
+</html>

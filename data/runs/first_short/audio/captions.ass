@@ -1,0 +1,53 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: ShortsCap,Arial,74,&H00FFFFFF,&H0000FFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,6,2,2,60,60,340,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.10,0:00:00.61,ShortsCap,,0,0,0,,Have you ever
+Dialogue: 0,0:00:00.62,0:00:01.49,ShortsCap,,0,0,0,,noticed the tiny
+Dialogue: 0,0:00:01.50,0:00:02.02,ShortsCap,,0,0,0,,hole at the
+Dialogue: 0,0:00:02.04,0:00:02.58,ShortsCap,,0,0,0,,bottom of an
+Dialogue: 0,0:00:02.59,0:00:04.03,ShortsCap,,0,0,0,,airplane window It
+Dialogue: 0,0:00:04.04,0:00:04.66,ShortsCap,,0,0,0,,might look like
+Dialogue: 0,0:00:04.67,0:00:05.59,ShortsCap,,0,0,0,,a design flaw
+Dialogue: 0,0:00:05.83,0:00:06.42,ShortsCap,,0,0,0,,but that little
+Dialogue: 0,0:00:06.43,0:00:07.38,ShortsCap,,0,0,0,,dot actually keeps
+Dialogue: 0,0:00:07.39,0:00:09.02,ShortsCap,,0,0,0,,you alive Airplane
+Dialogue: 0,0:00:09.03,0:00:09.96,ShortsCap,,0,0,0,,cabins are heavily
+Dialogue: 0,0:00:09.97,0:00:11.21,ShortsCap,,0,0,0,,pressurized while the
+Dialogue: 0,0:00:11.22,0:00:12.32,ShortsCap,,0,0,0,,outside air pressure
+Dialogue: 0,0:00:12.33,0:00:13.43,ShortsCap,,0,0,0,,is dangerously low
+Dialogue: 0,0:00:13.78,0:00:14.54,ShortsCap,,0,0,0,,To manage this
+Dialogue: 0,0:00:14.55,0:00:15.77,ShortsCap,,0,0,0,,massive force the
+Dialogue: 0,0:00:15.78,0:00:16.83,ShortsCap,,0,0,0,,window is actually
+Dialogue: 0,0:00:16.84,0:00:17.82,ShortsCap,,0,0,0,,built using three
+Dialogue: 0,0:00:17.83,0:00:19.30,ShortsCap,,0,0,0,,separate layers The
+Dialogue: 0,0:00:19.32,0:00:20.36,ShortsCap,,0,0,0,,outer pane handles
+Dialogue: 0,0:00:20.38,0:00:21.41,ShortsCap,,0,0,0,,the outside pressure
+Dialogue: 0,0:00:21.69,0:00:22.19,ShortsCap,,0,0,0,,while the middle
+Dialogue: 0,0:00:22.20,0:00:22.96,ShortsCap,,0,0,0,,pane acts as
+Dialogue: 0,0:00:22.98,0:00:23.99,ShortsCap,,0,0,0,,a crucial backup
+Dialogue: 0,0:00:24.34,0:00:25.32,ShortsCap,,0,0,0,,That tiny hole
+Dialogue: 0,0:00:25.33,0:00:26.23,ShortsCap,,0,0,0,,is located right
+Dialogue: 0,0:00:26.24,0:00:26.66,ShortsCap,,0,0,0,,on the middle
+Dialogue: 0,0:00:26.68,0:00:27.93,ShortsCap,,0,0,0,,pane balancing the
+Dialogue: 0,0:00:27.94,0:00:28.75,ShortsCap,,0,0,0,,pressure between the
+Dialogue: 0,0:00:28.77,0:00:29.41,ShortsCap,,0,0,0,,cabin and the
+Dialogue: 0,0:00:29.43,0:00:30.97,ShortsCap,,0,0,0,,panes Without it
+Dialogue: 0,0:00:31.16,0:00:31.77,ShortsCap,,0,0,0,,the inner and
+Dialogue: 0,0:00:31.78,0:00:32.60,ShortsCap,,0,0,0,,middle panes would
+Dialogue: 0,0:00:32.62,0:00:33.14,ShortsCap,,0,0,0,,take all the
+Dialogue: 0,0:00:33.16,0:00:34.05,ShortsCap,,0,0,0,,pressure stress and
+Dialogue: 0,0:00:34.07,0:00:35.67,ShortsCap,,0,0,0,,potentially shatter It
+Dialogue: 0,0:00:35.68,0:00:36.65,ShortsCap,,0,0,0,,also lets trapped
+Dialogue: 0,0:00:36.66,0:00:38.16,ShortsCap,,0,0,0,,moisture escape keeping
+Dialogue: 0,0:00:38.17,0:00:39.06,ShortsCap,,0,0,0,,your window crystal
+Dialogue: 0,0:00:39.07,0:00:39.61,ShortsCap,,0,0,0,,clear for the
+Dialogue: 0,0:00:39.62,0:00:40.42,ShortsCap,,0,0,0,,ultimate view

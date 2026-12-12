@@ -1,0 +1,46 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: ShortsCap,Arial,74,&H00FFFFFF,&H0000FFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,6,2,2,60,60,340,1
+Style: Callout,Arial,86,&H0000E5FF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,2,0,1,8,3,8,80,80,280,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.08,0:00:00.39,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}Have you ever
+Dialogue: 0,0:00:00.39,0:00:01.42,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}wondered why manhole
+Dialogue: 0,0:00:01.42,0:00:02.51,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}covers are always
+Dialogue: 0,0:00:02.61,0:00:04.24,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}perfectly round Square
+Dialogue: 0,0:00:04.24,0:00:04.89,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}covers have a
+Dialogue: 0,0:00:05.00,0:00:06.15,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}dangerous flaw waiting
+Dialogue: 0,0:00:06.15,0:00:07.07,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}to happen Turn
+Dialogue: 0,0:00:07.07,0:00:08.01,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}a square lid
+Dialogue: 0,0:00:08.02,0:00:08.95,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}diagonally and it
+Dialogue: 0,0:00:08.96,0:00:09.97,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}slips right through
+Dialogue: 0,0:00:10.37,0:00:11.13,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}That happens because
+Dialogue: 0,0:00:11.14,0:00:11.98,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}the diagonal is
+Dialogue: 0,0:00:11.98,0:00:12.57,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}longer than the
+Dialogue: 0,0:00:12.57,0:00:13.54,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}side But a
+Dialogue: 0,0:00:13.54,0:00:14.14,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}circle has the
+Dialogue: 0,0:00:14.14,0:00:15.27,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}exact same width
+Dialogue: 0,0:00:15.40,0:00:16.33,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}from every angle
+Dialogue: 0,0:00:16.73,0:00:17.12,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}No matter how
+Dialogue: 0,0:00:17.12,0:00:17.84,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}you rotate it
+Dialogue: 0,0:00:18.05,0:00:18.77,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}it never falls
+Dialogue: 0,0:00:18.78,0:00:20.79,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}inside Plus workers
+Dialogue: 0,0:00:20.79,0:00:21.86,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}can easily roll
+Dialogue: 0,0:00:21.87,0:00:22.59,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}heavy round lids
+Dialogue: 0,0:00:22.59,0:00:24.32,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}around Simple geometry
+Dialogue: 0,0:00:24.51,0:00:25.19,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}keeps our city
+Dialogue: 0,0:00:25.20,0:00:26.82,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}streets completely safe
+Dialogue: 0,0:00:27.02,0:00:27.57,ShortsCap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}everyday
+Dialogue: 1,0:00:00.30,0:00:03.64,Callout,,0,0,0,,{\fscx0\fscy0\t(0,180,\fscx112\fscy112)\t(180,280,\fscx100\fscy100)}ALWAYS ROUND
+Dialogue: 1,0:00:04.09,0:00:06.71,Callout,,0,0,0,,{\fscx0\fscy0\t(0,180,\fscx112\fscy112)\t(180,280,\fscx100\fscy100)}DANGEROUS
+Dialogue: 1,0:00:07.16,0:00:10.15,Callout,,0,0,0,,{\fscx0\fscy0\t(0,180,\fscx112\fscy112)\t(180,280,\fscx100\fscy100)}FALLS IN
+Dialogue: 1,0:00:13.64,0:00:16.51,Callout,,0,0,0,,{\fscx0\fscy0\t(0,180,\fscx112\fscy112)\t(180,280,\fscx100\fscy100)}EQUAL WIDTH
+Dialogue: 1,0:00:16.96,0:00:19.51,Callout,,0,0,0,,{\fscx0\fscy0\t(0,180,\fscx112\fscy112)\t(180,280,\fscx100\fscy100)}SAFE
+Dialogue: 1,0:00:23.63,0:00:27.74,Callout,,0,0,0,,{\fscx0\fscy0\t(0,180,\fscx112\fscy112)\t(180,280,\fscx100\fscy100)}GEOMETRY

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Noise Cancelling - Speaker Wave Generation</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #F5F0E6;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  .stage {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+  }
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* CSS Keyframes for smooth physics-based Kurzgesagt-style motion */
+  @keyframes speakerPulse {
+    0% { transform: scale(1); }
+    15% { transform: scale(0.92); }
+    30% { transform: scale(1.08); }
+    50% { transform: scale(0.96); }
+    70% { transform: scale(1.04); }
+    100% { transform: scale(1); }
+  }
+
+  @keyframes waveEmit {
+    0% {
+      transform: translateX(0) scaleX(0.2);
+      opacity: 0;
+    }
+    20% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateX(420px) scaleX(1);
+      opacity: 0;
+    }
+  }
+
+  @keyframes coneGlow {
+    0%, 100% { fill: #38BDF8; }
+    30% { fill: #93C5FD; }
+  }
+
+  @keyframes floatLabel {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .animated-speaker {
+    transform-origin: 320px 870px;
+    animation: speakerPulse 2.74s infinite cubic-bezier(0.36, 0, 0.66, -0.56);
+  }
+
+  .speaker-cone {
+    animation: coneGlow 2.74s infinite ease-in-out;
+  }
+
+  .wave-line-1 {
+    transform-origin: 350px 870px;
+    animation: waveEmit 1.37s infinite linear;
+  }
+
+  .wave-line-2 {
+    transform-origin: 350px 870px;
+    animation: waveEmit 1.37s infinite linear;
+    animation-delay: 0.685s;
+  }
+
+  .floating-badge {
+    animation: floatLabel 2s infinite ease-in-out;
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- Drop shadows for cel-shaded 2D look -->
+      <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+        <feDropShadow dx="0" dy="12" stdDeviation="0" flood-color="#1A1A1A" flood-opacity="1"/>
+      </filter>
+      <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="15"/>
+        <feOffset dx="0" dy="15"/>
+        <feComponentTransfer><feFuncA type="linear" slope="0.15"/></feComponentTransfer>
+        <feMerge>
+          <feMergeNode/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+    </defs>
+
+    <!-- Background Blueprint Grid Pattern -->
+    <g stroke="#E5E0D8" stroke-width="2">
+      <path d="M 0,320 H 1080 M 0,520 H 1080 M 0,720 H 1080 M 0,920 H 1080 M 0,1120 H 1080 M 0,1320 H 1080 M 0,1520 H 1080" />
+      <path d="M 180,320 V 1520 M 380,320 V 1520 M 580,320 V 1520 M 780,320 V 1520 M 980,320 V 1520" />
+    </g>
+
+    <!-- Center Stage Focal Area Backdrop Plate -->
+    <rect x="140" y="420" width="800" height="900" rx="40" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="8" filter="url(#shadow)" />
+
+    <!-- Horizontal Center Axis Line -->
+    <line x1="180" y1="870" x2="900" y2="870" stroke="#CBD5E1" stroke-dasharray="12 12" stroke-width="6" />
+
+    <!-- EMITTING SECONDARY WAVE PARTICLES (Anti-Phase Waveform) -->
+    <!-- Wave Packet 1 -->
+    <g class="wave-line-1">
+      <path d="M 350,870 C 400,750 450,750 500,870 C 550,990 600,990 650,870 C 700,750 750,750 800,870" 
+            fill="none" stroke="#F59E0B" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" filter="url(#soft-shadow)" />
+    </g>
+
+    <!-- Wave Packet 2 (Staggered) -->
+    <g class="wave-line-2">
+      <path d="M 350,870 C 400,750 450,750 500,870 C 550,990 600,990 650,870 C 700,750 750,750 800,870" 
+            fill="none" stroke="#F59E0B" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" filter="url(#soft-shadow)" opacity="0.6"/>
+    </g>
+
+    <!-- SOUND TRANSPARENT WAVE RINGS (Expanding Concentric Arcs) -->
+    <g fill="none" stroke="#38BDF8" stroke-width="8" stroke-linecap="round" opacity="0.7">
+      <path d="M 380,720 A 180,180 0 0,1 380,1020" />
+      <path d="M 430,670 A 240,240 0 0,1 430,1070" opacity="0.5"/>
+      <path d="M 480,620 A 300,300 0 0,1 480,1120" opacity="0.3"/>
+    </g>
+
+    <!-- THE SPEAKER UNIT (Active Noise-Cancelling Driver) -->
+    <g class="animated-speaker">
+      <!-- Speaker Outer Chassis Shadow/Base -->
+      <path d="M 220,720 L 320,780 V 960 L 220,1020 Z" fill="#64748B" stroke="#1A1A1A" stroke-width="8" stroke-linejoin="round" />
+      
+      <!-- Speaker Magnet Box -->
+      <rect x="160" y="770" width="80" height="200" rx="16" fill="#1A1A1A" stroke="#1A1A1A" stroke-width="8" />
+
+      <!-- Vibrant Speaker Cone (Pumping out the wave) -->
+      <path d="M 320,770 L 380,820 V 920 L 320,970 Z" class="speaker-cone" stroke="#1A1A1A" stroke-width="8" stroke-linejoin="round" />
+      
+      <!-- Inner Cone Detail Lines -->
+      <line x1="335" y1="830" x2="335" y2="910" stroke="#1A1A1A" stroke-width="6" stroke-linecap="round"/>
+      <line x1="355" y1="845" x2="355" y2="895" stroke="#1A1A1A" stroke-width="6" stroke-linecap="round"/>
+    </g>
+
+    <!-- DYNAMIC HUD ELEMENTS / TECHNICAL ACCENTS -->
+    <!-- Top-left Chip Icon -->
+    <g transform="translate(200, 480)" class="floating-badge">
+      <rect x="0" y="0" width="120" height="80" rx="16" fill="#10B981" stroke="#1A1A1A" stroke-width="6" />
+      <circle cx="30" cy="40" r="10" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
+      <circle cx="90" cy="40" r="10" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
+      <line x1="40" y1="40" x2="80" y2="40" stroke="#1A1A1A" stroke-width="6" />
+    </g>
+
+    <!-- Target / Phase Sync Indicator -->
+    <g transform="translate(760, 480)">
+      <circle cx="40" cy="40" r="40" fill="#EF4444" stroke="#1A1A1A" stroke-width="6"/>
+      <circle cx="40" cy="40" r="16" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="6"/>
+    </g>
+
+    <!-- Energy Pulse Indicators (Bottom center of focal plate) -->
+    <g transform="translate(540, 1180)">
+      <rect x="-120" y="0" width="240" height="40" rx="20" fill="#F1F5F9" stroke="#1A1A1A" stroke-width="6"/>
+      <circle cx="-80" cy="20" r="8" fill="#F59E0B"/>
+      <circle cx="-40" cy="20" r="8" fill="#F59E0B"/>
+      <circle cx="0" cy="20" r="8" fill="#F59E0B"/>
+      <circle cx="40" cy="20" r="8" fill="#F59E0B"/>
+      <circle cx="80" cy="20" r="8" fill="#38BDF8"/>
+    </g>
+
+    <!-- Corner Decorative Brackets (Blueprint Style) -->
+    <path d="M 170,450 H 140 V 480" fill="none" stroke="#1A1A1A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 910,450 H 940 V 480" fill="none" stroke="#1A1A1A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 170,1290 H 140 V 1260" fill="none" stroke="#1A1A1A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 910,1290 H 940 V 1260" fill="none" stroke="#1A1A1A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  </svg>
+</div>
+
+</body>
+</html>

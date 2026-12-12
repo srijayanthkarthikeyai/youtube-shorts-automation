@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<title>Airplane Wings Generate Lift</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1080px;
+    height: 1920px;
+    background: #F5F0E6;
+    overflow: hidden;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  .scene-container {
+    width: 1080px;
+    height: 1920px;
+    position: relative;
+  }
+  svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* CSS Keyframes for continuous physics-based motion */
+  @keyframes floatWing {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-18px) rotate(-0.5deg); }
+  }
+
+  @keyframes pulseLiftArrow {
+    0%, 100% { 
+      transform: translateY(0) scaleY(1); 
+      opacity: 0.9;
+    }
+    50% { 
+      transform: translateY(-45px) scaleY(1.12); 
+      opacity: 1;
+    }
+  }
+
+  @keyframes flowStreamTop {
+    0% { stroke-dashoffset: 600; }
+    100% { stroke-dashoffset: 0; }
+  }
+
+  @keyframes flowStreamBottom {
+    0% { stroke-dashoffset: 600; }
+    100% { stroke-dashoffset: 0; }
+  }
+
+  @keyframes pressurePulse {
+    0%, 100% { opacity: 0.4; transform: scale(1); }
+    50% { opacity: 0.85; transform: scale(1.05); }
+  }
+
+  @keyframes shockRing {
+    0% { r: 40px; opacity: 0.8; stroke-width: 8px; }
+    100% { r: 180px; opacity: 0; stroke-width: 2px; }
+  }
+
+  .animated-wing {
+    animation: floatWing 3.36s ease-in-out infinite;
+    transform-origin: 540px 880px;
+  }
+
+  .lift-arrow-group {
+    animation: pulseLiftArrow 1.68s ease-in-out infinite;
+    transform-origin: 540px 1050px;
+  }
+
+  .stream-top {
+    animation: flowStreamTop 1.2s linear infinite;
+  }
+
+  .stream-bottom {
+    animation: flowStreamBottom 0.8s linear infinite; /* Faster underneath = lower pressure */
+  }
+
+  .low-pressure-zone {
+    animation: pressurePulse 1.68s ease-in-out infinite;
+    transform-origin: 540px 730px;
+  }
+
+  .high-pressure-zone {
+    animation: pressurePulse 1.68s ease-in-out infinite;
+    transform-origin: 540px 1030px;
+  }
+
+  .shock-wave-1 {
+    animation: shockRing 2s cubic-bezier(0, 0.5, 0.5, 1) infinite;
+  }
+
+  .shock-wave-2 {
+    animation: shockRing 2s cubic-bezier(0, 0.5, 0.5, 1) infinite;
+    animation-delay: 1s;
+  }
+</style>
+</head>
+<body>
+
+<div class="scene-container">
+  <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <!-- Definitions for filters, gradients, and markers -->
+    <defs>
+      <!-- Drop shadow for cel-shaded depth -->
+      <filter id="flat-shadow" x="-10%" y="-10%" width="120%" height="120%">
+        <feDropShadow dx="0" dy="12" stdDeviation="0" flood-color="#1A1A1A" flood-opacity="1"/>
+      </filter>
+      <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur stdDeviation="15" result="blur" />
+        <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+      </filter>
+
+      <!-- Background Blueprint Grid Pattern -->
+      <pattern id="blueprint-grid" width="60" height="60" patternUnits="userSpaceOnUse">
+        <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#E2DCD0" stroke-width="2"/>
+        <path d="M 300 0 L 0 0 0 300" fill="none" stroke="#D4CEBE" stroke-width="4"/>
+      </pattern>
+    </defs>
+
+    <!-- Background Layer -->
+    <rect width="1080" height="1920" fill="#F5F0E6"/>
+    <rect width="1080" height="1920" fill="url(#blueprint-grid)" opacity="0.7"/>
+
+    <!-- Ambient background decorative technical circles -->
+    <g opacity="0.3" fill="none" stroke="#1A1A1A" stroke-width="4" stroke-dasharray="8 8">
+      <circle cx="540" cy="880" r="450" />
+      <circle cx="540" cy="880" r="320" />
+    </g>
+
+    <!-- Expanding shock/force ripples from center -->
+    <g transform="translate(540, 880)">
+      <circle cx="0" cy="0" r="40" fill="none" stroke="#F59E0B" class="shock-wave-1" pointer-events="none"/>
+      <circle cx="0" cy="0" r="40" fill="none" stroke="#F59E0B" class="shock-wave-2" pointer-events="none"/>
+    </g>
+
+    <!-- AIRFLOW STREAMLINES (Curving smoothly over and under the airfoil) -->
+    <g fill="none" stroke-linecap="round" stroke-width="7">
+      <!-- Top Streamlines (Slower, smooth arch) -->
+      <path class="stream-top" stroke="#38BDF8" stroke-dasharray="30 20" filter="url(#flat-shadow)"
+            d="M 180 580 C 350 500, 450 510, 540 560 C 630 610, 750 670, 900 640" />
+      <path class="stream-top" stroke="#38BDF8" stroke-dasharray="30 20" style="animation-delay: -0.4s;"
+            d="M 150 640 C 320 560, 430 570, 540 620 C 650 670, 770 730, 930 700" />
+
+      <!-- Bottom Streamlines (Accelerating, plunging under) -->
+      <path class="stream-bottom" stroke="#EF4444" stroke-dasharray="25 15" filter="url(#flat-shadow)"
+            d="M 150 1100 C 350 1100, 440 1060, 540 1000 C 640 940, 750 920, 930 960" />
+      <path class="stream-bottom" stroke="#EF4444" stroke-dasharray="25 15" style="animation-delay: -0.3s;"
+            d="M 180 1180 C 380 1180, 460 1130, 540 1060 C 620 990, 740 970, 900 1020" />
+    </g>
+
+    <!-- PRESSURE ZONES (Visualizing Bernouilli: Low pressure cloud top, High pressure cushion bottom) -->
+    <g class="animated-wing">
+      <!-- Low Pressure Zone (Top, Sky Blue Glow) -->
+      <ellipse class="low-pressure-zone" cx="540" cy="730" rx="260" ry="80" fill="#38BDF8" opacity="0.35" filter="url(#glow)" />
+      <!-- High Pressure Zone (Bottom, Coral Red Glow / Particles) -->
+      <g class="high-pressure-zone">
+        <ellipse cx="540" cy="1030" rx="280" ry="90" fill="#EF4444" opacity="0.3" filter="url(#glow)" />
+        <!-- Pressure force indicator dashes -->
+        <g stroke="#1A1A1A" stroke-width="6" stroke-linecap="round" opacity="0.6">
+          <line x1="400" y1="1060" x2="400" y2="1000" />
+          <line x1="470" y1="1090" x2="470" y2="1020" />
+          <line x1="540" y1="1110" x2="540" y2="1030" />
+          <line x1="610" y1="1090" x2="610" y2="1020" />
+          <line x1="680" y1="1060" x2="680" y2="1000" />
+        </g>
+      </g>
+    </g>
+
+    <!-- MAIN LIFT FORCE ARROW (The core requested element: massive, glowing, upward pointing) -->
+    <g class="lift-arrow-group" filter="url(#flat-shadow)">
+      <!-- Outer Glow / Halo -->
+      <path d="M 540 1320 L 410 1150 L 485 1150 L 485 850 L 595 850 L 595 1150 L 670 1150 Z" 
+            fill="#FEF08A" opacity="0.6" filter="url(#glow)" />
+      
+      <!-- Primary Vibrant Yellow Arrow Shape -->
+      <path d="M 540 1280 L 430 1130 L 500 1130 L 500 870 L 580 870 L 580 1130 L 650 1130 Z" 
+            fill="#F59E0B" stroke="#1A1A1A" stroke-width="8" stroke-linejoin="round" />
+            
+      <!-- Inner highlight chevron detail for modern vector look -->
+      <path d="M 540 1220 L 475 1125 L 515 1125 L 515 910 L 565 910 L 565 1125 L 605 1125 Z" 
+            fill="#FDE047" opacity="0.7" />
+    </g>
+
+    <!-- THE AIRPLANE WING (Airfoil Cross-Section) -->
+    <g class="animated-wing" filter="url(#flat-shadow)">
+      <!-- Wing Shadow base layer handled by filter -->
+      
+      <!-- Main Airfoil Body (Steel Gray with thick black cel-shading stroke) -->
+      <path d="M 240 880 C 240 880, 380 720, 540 720 C 740 720, 840 820, 840 880 C 840 940, 740 960, 540 960 C 380 960, 240 880, 240 880 Z" 
+            fill="#64748B" stroke="#1A1A1A" stroke-width="8" stroke-linejoin="round" />
+
+      <!-- Wing Internal Structural Ribs / Blueprint Detail (Cel-shaded accents) -->
+      <path d="M 420 770 L 420 930" stroke="#1A1A1A" stroke-width="6" opacity="0.4" stroke-linecap="round"/>
+      <path d="M 580 740 L 580 950" stroke="#1A1A1A" stroke-width="6" opacity="0.4" stroke-linecap="round"/>
+      <path d="M 700 770 L 700 930" stroke="#1A1A1A" stroke-width="6" opacity="0.4" stroke-linecap="round"/>
+      
+      <!-- Leading Edge Highlighting (Mint green accent cap for modern technical contrast) -->
+      <path d="M 240 880 C 240 880, 290 810, 350 775 C 320 810, 300 850, 300 880 C 300 910, 320 940, 360 925 C 300 935, 240 880, 240 880 Z" 
+            fill="#10B981" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round" />
+
+      <!-- Trailing edge sleek cut -->
+      <path d="M 800 870 L 840 880 L 800 890 Z" fill="#1A1A1A" />
+    </g>
+
+    <!-- Foreground Technical Markers (Crosshairs and anchor points) -->
+    <g stroke="#1A1A1A" stroke-width="4" opacity="0.5" stroke-linecap="round">
+      <!-- Wing Center Crosshair -->
+      <line x1="530" y1="880" x2="550" y2="880" />
+      <line x1="540" y1="870" x2="540" y2="890" />
+      
+      <!-- Lift Force Origin Crosshair -->
+      <line x1="530" y1="1030" x2="550" y2="1030" />
+      <line x1="540" y1="1020" x2="540" y2="1040" />
+    </g>
+
+    <!-- Dynamic Energy Spark/Dots around the wing -->
+    <g fill="#F59E0B">
+      <circle cx="360" cy="740" r="8" stroke="#1A1A1A" stroke-width="3" />
+      <circle cx="720" cy="760" r="10" stroke="#1A1A1A" stroke-width="3" />
+      <circle cx="680" cy="1000" r="7" stroke="#1A1A1A" stroke-width="3" />
+      <circle cx="400" cy="980" r="9" stroke="#1A1A1A" stroke-width="3" />
+    </g>
+
+  </svg>
+</div>
+
+</body>
+</html>

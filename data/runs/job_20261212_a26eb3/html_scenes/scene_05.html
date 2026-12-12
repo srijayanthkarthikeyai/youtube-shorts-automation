@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Bridge Physics - Triangles</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #F5F0E6;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  .stage {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+  }
+  svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1080px;
+    height: 1920px;
+  }
+
+  /* CSS Animations matching 3.17s loop/duration */
+  @keyframes floatScene {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% { r: 24px; opacity: 0.3; }
+    50% { r: 36px; opacity: 0.7; }
+  }
+
+  @keyframes wobbleSquare {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(12deg) skewX(10deg); }
+    75% { transform: rotate(-8deg) skewX(-8deg); }
+  }
+
+  @keyframes lockTriangle {
+    0% { transform: scale(1.08); }
+    30% { transform: scale(0.98); }
+    50%, 100% { transform: scale(1); }
+  }
+
+  @keyframes pushForce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(35px); }
+  }
+
+  @keyframes arrowBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+
+  .animated-scene {
+    animation: floatScene 3.17s ease-in-out infinite;
+  }
+
+  .sq-joint {
+    transform-origin: 340px 920px;
+    animation: wobbleSquare 3.17s ease-in-out infinite;
+  }
+
+  .tri-group {
+    transform-origin: 740px 920px;
+    animation: lockTriangle 3.17s cubic-bezier(0.175, 0.885, 0.32, 1.275) infinite;
+  }
+
+  .push-rod {
+    animation: pushForce 3.17s ease-in-out infinite;
+  }
+
+  .pulse-ring {
+    animation: pulseGlow 3.17s ease-in-out infinite;
+  }
+
+  .floating-arrow {
+    animation: arrowBounce 3.17s ease-in-out infinite;
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- Drop shadows for flat 2D cel-shaded look -->
+      <filter id="shadow" x="-10%" y="-10%" width="130%" height="130%">
+        <feDropShadow dx="0" dy="12" stdDeviation="0" flood-color="#1A1A1A" flood-opacity="1"/>
+      </filter>
+      <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="15"/>
+        <feOffset dx="0" dy="20"/>
+        <feComponentTransfer><feFuncA type="linear" slope="0.15"/></feComponentTransfer>
+        <feMerge>
+          <feMergeNode/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+    </defs>
+
+    <!-- Background Blueprint Grid Pattern -->
+    <g stroke="#E5D9C5" stroke-width="2">
+      <path d="M 0 320 H 1080 M 0 520 H 1080 M 0 720 H 1080 M 0 920 H 1080 M 0 1120 H 1080 M 0 1320 H 1080 M 0 1420 H 1080" />
+      <path d="M 180 320 V 1420 M 360 320 V 1420 M 540 320 V 1420 M 720 320 V 1420 M 900 320 V 1420" />
+    </g>
+
+    <!-- SCENE CONTAINER (Safe zone 320px to 1420px) -->
+    <g class="animated-scene">
+
+      <!-- ============================================== -->
+      <!-- LEFT SIDE: THE UNSTABLE SQUARE (COLLAPSING)    -->
+      <!-- ============================================== -->
+      <g class="sq-joint" filter="url(#shadow)">
+        <!-- Ground Base -->
+        <rect x="200" y="1040" width="280" height="30" fill="#64748B" stroke="#1A1A1A" stroke-width="8" rx="6" />
+        <path d="M 220 1070 L 250 1110 M 270 1070 L 300 1110 M 320 1070 L 350 1110 M 370 1070 L 400 1110 M 420 1070 L 450 1110" stroke="#1A1A1A" stroke-width="6" stroke-linecap="round"/>
+
+        <!-- Square Beams -->
+        <rect x="220" y="800" width="240" height="240" fill="#EF4444" stroke="#1A1A1A" stroke-width="8" rx="8" />
+        <!-- Inner cutout for frame style -->
+        <rect x="260" y="840" width="160" height="160" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="8" rx="6" />
+
+        <!-- Pins / Fixed points (Red Coral) -->
+        <circle cx="220" cy="800" r="18" fill="#EF4444" stroke="#1A1A1A" stroke-width="8"/>
+        <circle cx="460" cy="800" r="18" fill="#EF4444" stroke="#1A1A1A" stroke-width="8"/>
+        <circle cx="220" cy="1040" r="18" fill="#EF4444" stroke="#1A1A1A" stroke-width="8"/>
+        <circle cx="460" cy="1040" r="18" fill="#EF4444" stroke="#1A1A1A" stroke-width="8"/>
+      </g>
+
+      <!-- Square Failure Force Arrow & Indicator -->
+      <g class="push-rod">
+        <path d="M 340 660 L 340 760" stroke="#1A1A1A" stroke-width="12" stroke-linecap="round"/>
+        <path d="M 310 730 L 340 770 L 370 730" fill="none" stroke="#1A1A1A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="340" cy="650" r="30" fill="#EF4444" stroke="#1A1A1A" stroke-width="8" filter="url(#shadow)"/>
+        <path d="M 328 638 L 352 662 M 352 638 L 328 662" stroke="#1A1A1A" stroke-width="6" stroke-linecap="round"/>
+      </g>
+
+
+      <!-- ============================================== -->
+      <!-- DIVIDER LINE                                   -->
+      <!-- ============================================== -->
+      <line x1="540" y1="400" x2="540" y2="1340" stroke="#1A1A1A" stroke-width="6" stroke-dasharray="16 16" stroke-linecap="round" opacity="0.3"/>
+
+
+      <!-- ============================================== -->
+      <!-- RIGHT SIDE: THE LOCKED TRIANGLE               -->
+      <!-- ============================================== -->
+      <g class="tri-group" filter="url(#shadow)">
+        <!-- Ground Base -->
+        <rect x="600" y="1040" width="280" height="30" fill="#64748B" stroke="#1A1A1A" stroke-width="8" rx="6" />
+        <path d="M 620 1070 L 650 1110 M 670 1070 L 700 1110 M 720 1070 L 750 1110 M 770 1070 L 800 1110 M 820 1070 L 850 1110" stroke="#1A1A1A" stroke-width="6" stroke-linecap="round"/>
+
+        <!-- Triangle Beams (Polygon) -->
+        <polygon points="740,780 620,1040 860,1040" fill="#10B981" stroke="#1A1A1A" stroke-linejoin="round" stroke-width="8"/>
+        <!-- Inner Cutout for blueprint aesthetic -->
+        <polygon points="740,860 678,990 802,990" fill="#F5F0E6" stroke="#1A1A1A" stroke-linejoin="round" stroke-width="8"/>
+
+        <!-- Three Fixed Anchor Points (Mint Green & Amber) -->
+        <!-- Top Anchor -->
+        <circle class="pulse-ring" cx="740" cy="780" r="28" fill="#38BDF8" />
+        <circle cx="740" cy="780" r="20" fill="#F59E0B" stroke="#1A1A1A" stroke-width="8"/>
+        
+        <!-- Bottom Left Anchor -->
+        <circle class="pulse-ring" cx="620" cy="1040" r="28" fill="#38BDF8" />
+        <circle cx="620" cy="1040" r="20" fill="#F59E0B" stroke="#1A1A1A" stroke-width="8"/>
+
+        <!-- Bottom Right Anchor -->
+        <circle class="pulse-ring" cx="860" cy="1040" r="28" fill="#38BDF8" />
+        <circle cx="860" cy="1040" r="20" fill="#F59E0B" stroke="#1A1A1A" stroke-width="8"/>
+      </g>
+
+      <!-- Triangle Stable Force Arrow (Deflecting safely) -->
+      <g class="push-rod">
+        <path d="M 740 660 L 740 740" stroke="#1A1A1A" stroke-width="12" stroke-linecap="round"/>
+        <path d="M 710 710 L 740 750 L 770 710" fill="none" stroke="#1A1A1A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="740" cy="650" r="30" fill="#10B981" stroke="#1A1A1A" stroke-width="8" filter="url(#shadow)"/>
+        <!-- Checkmark icon inside force node -->
+        <path d="M 728 652 L 736 660 L 754 640" fill="none" stroke="#1A1A1A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+
+      <!-- Stability Lock Energy Waves / Glows -->
+      <g class="floating-arrow" opacity="0.8">
+        <!-- Left lock curved indicator -->
+        <path d="M 640 890 C 620 910 620 930 640 950" fill="none" stroke="#10B981" stroke-width="8" stroke-linecap="round"/>
+        <polygon points="635,940 645,952 630,955" fill="#10B981" stroke="#1A1A1A" stroke-width="3" stroke-linejoin="round"/>
+        
+        <!-- Right lock curved indicator -->
+        <path d="M 840 890 C 860 910 860 930 840 950" fill="none" stroke="#10B981" stroke-width="8" stroke-linecap="round"/>
+        <polygon points="845,940 835,952 850,955" fill="#10B981" stroke="#1A1A1A" stroke-width="3" stroke-linejoin="round"/>
+      </g>
+
+    </g>
+  </svg>
+</div>
+</body>
+</html>

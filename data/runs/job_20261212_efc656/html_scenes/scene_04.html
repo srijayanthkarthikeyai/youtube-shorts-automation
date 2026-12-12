@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Why Airplane Windows Have a Tiny Hole - Cabin Pressure</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background-color: #F5F0E6;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  .viewport {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+  }
+  svg {
+    width: 1080px;
+    height: 1920px;
+    display: block;
+  }
+
+  /* Keyframe Animations */
+  @keyframes floatCabin {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-12px) rotate(0.2deg); }
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.03); }
+  }
+
+  @keyframes floatParticle1 {
+    0% { transform: translateY(0px) translateX(0px); opacity: 0; }
+    20% { opacity: 0.8; }
+    80% { opacity: 0.8; }
+    100% { transform: translateY(-350px) translateX(40px); opacity: 0; }
+  }
+
+  @keyframes floatParticle2 {
+    0% { transform: translateY(0px) translateX(0px); opacity: 0; }
+    25% { opacity: 0.9; }
+    75% { opacity: 0.9; }
+    100% { transform: translateY(-400px) translateX(-50px); opacity: 0; }
+  }
+
+  @keyframes pulseArrow {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+  }
+
+  @keyframes wavePressure {
+    0% { stroke-dashoffset: 100; }
+    100% { stroke-dashoffset: 0; }
+  }
+
+  /* Applying animations via classes */
+  .floating-cabin {
+    animation: floatCabin 4s ease-in-out infinite;
+    transform-origin: 540px 870px;
+  }
+
+  .glowing-light {
+    animation: floatCabin 4s ease-in-out infinite, pulseGlow 2s ease-in-out infinite;
+    transform-origin: 540px 500px;
+  }
+
+  .p1 { animation: floatParticle1 2.5s linear infinite; }
+  .p2 { animation: floatParticle2 3s linear infinite 0.5s; }
+  .p3 { animation: floatParticle1 2.2s linear infinite 1s; }
+  .p4 { animation: floatParticle2 2.8s linear infinite 1.5s; }
+
+  .indicator-arrow {
+    animation: pulseArrow 1.2s ease-in-out infinite;
+  }
+
+  .pressure-ring {
+    animation: wavePressure 1.5s linear infinite;
+  }
+</style>
+</head>
+<body>
+
+<div class="viewport">
+  <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- Drop Shadow Filter for Cel-Shaded Depth -->
+      <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+        <feDropShadow dx="0" dy="12" stdDeviation="0" flood-color="#1A1A1A" flood-opacity="1"/>
+      </filter>
+      <filter id="soft-shadow" x="-10%" y="-10%" width="120%" height="120%">
+        <feDropShadow dx="0" dy="6" stdDeviation="0" flood-color="#1A1A1A" flood-opacity="0.8"/>
+      </filter>
+
+      <!-- Cabin Interior Gradient -->
+      <linearGradient id="cabinWall" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#E2E8F0" />
+        <stop offset="50%" stop-color="#F8FAFC" />
+        <stop offset="100%" stop-color="#CBD5E1" />
+      </linearGradient>
+
+      <!-- Seat Fabric Gradient -->
+      <linearGradient id="seatGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#38BDF8" />
+        <stop offset="100%" stop-color="#0284C7" />
+      </linearGradient>
+      
+      <!-- Warm Ambient Light Gradient -->
+      <radialGradient id="warmLight" cx="50%" cy="30%" r="60%">
+        <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.4"/>
+        <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+
+    <!-- Blueprint Grid Background Pattern -->
+    <g stroke="#E5E7EB" stroke-width="2" opacity="0.7">
+      <path d="M 0,320 L 1080,320 M 0,640 L 1080,640 M 0,960 L 1080,960 M 0,1280 L 1080,1280 M 0,1600 L 1080,1600" />
+      <path d="M 216,0 L 216,1920 M 432,0 L 432,1920 M 648,0 L 648,1920 M 864,0 L 864,1920" />
+    </g>
+
+    <!-- Outer Frame / Safe Zone Boundaries (Clean minimalist aesthetic) -->
+    <rect x="90" y="320" width="900" height="1100" rx="40" fill="#E2E8F0" stroke="#1A1A1A" stroke-width="8" filter="url(#shadow)" />
+
+    <!-- MAIN ANIMATED SCENE: Airplane Cabin Cross-Section (Safe Zone: 320px to 1420px) -->
+    <g class="floating-cabin">
+      
+      <!-- Cabin Interior Background Wall -->
+      <rect x="110" y="340" width="860" height="1060" rx="20" fill="url(#cabinWall)" stroke="#1A1A1A" stroke-width="6" />
+
+      <!-- Glowing Overhead Cabin Lights -->
+      <circle cx="540" cy="420" r="280" fill="url(#warmLight)" class="glowing-light" />
+      <path d="M 340,360 L 740,360 L 710,400 L 370,400 Z" fill="#F59E0B" stroke="#1A1A1A" stroke-width="6" filter="url(#soft-shadow)" />
+      <ellipse cx="540" cy="380" rx="140" ry="12" fill="#FEF3C7" />
+
+      <!-- Passenger Windows (The Context) -->
+      <!-- Left Window Frame -->
+      <g transform="translate(180, 600)">
+        <rect x="0" y="0" width="180" height="300" rx="90" fill="#38BDF8" stroke="#1A1A1A" stroke-width="6" filter="url(#soft-shadow)" />
+        <rect x="20" y="20" width="140" height="260" rx="70" fill="#BAE6FD" />
+        <!-- Horizon inside window -->
+        <path d="M 20,150 Q 90,130 160,150 L 160,280 L 20,280 Z" fill="#64748B" opacity="0.3" />
+      </g>
+
+      <!-- Right Window Frame (Main Focus Cutaway) -->
+      <g transform="translate(720, 600)">
+        <rect x="0" y="0" width="180" height="300" rx="90" fill="#38BDF8" stroke="#1A1A1A" stroke-width="6" filter="url(#soft-shadow)" />
+        <rect x="20" y="20" width="140" height="260" rx="70" fill="#BAE6FD" />
+      </g>
+
+      <!-- Passenger Seat (Foreground Cutaway) -->
+      <g transform="translate(320, 850)">
+        <!-- Seat Back -->
+        <rect x="0" y="0" width="220" height="420" rx="50" fill="url(#seatGradient)" stroke="#1A1A1A" stroke-width="8" filter="url(#shadow)" />
+        <!-- Headrest Cushions -->
+        <rect x="30" y="-40" width="160" height="70" rx="35" fill="#0284C7" stroke="#1A1A1A" stroke-width="6" />
+        <!-- Seat Padding Accents -->
+        <rect x="20" y="60" width="180" height="280" rx="30" fill="#0EA5E9" stroke="#1A1A1A" stroke-width="6" />
+        <!-- Armrest -->
+        <rect x="180" y="220" width="90" height="140" rx="30" fill="#64748B" stroke="#1A1A1A" stroke-width="6" filter="url(#soft-shadow)" />
+      </g>
+
+      <!-- Second Seat behind -->
+      <g transform="translate(560, 880)" opacity="0.8">
+        <rect x="0" y="0" width="200" height="380" rx="50" fill="#64748B" stroke="#1A1A1A" stroke-width="8" />
+        <rect x="20" y="40" width="160" height="260" rx="30" fill="#475569" stroke="#1A1A1A" stroke-width="6" />
+      </g>
+
+      <!-- COMFORTABLE CABIN AIR PARTICLES (Representing high pressure, cozy warm air) -->
+      <g id="air-particles">
+        <!-- Particle 1 -->
+        <circle cx="450" cy="1100" r="12" fill="#F59E0B" stroke="#1A1A1A" stroke-width="4" class="p1" />
+        <!-- Particle 2 -->
+        <circle cx="550" cy="1150" r="16" fill="#10B981" stroke="#1A1A1A" stroke-width="4" class="p2" />
+        <!-- Particle 3 -->
+        <circle cx="650" cy="1080" r="10" fill="#38BDF8" stroke="#1A1A1A" stroke-width="4" class="p3" />
+        <!-- Particle 4 -->
+        <circle cx="380" cy="1200" r="14" fill="#EF4444" stroke="#1A1A1A" stroke-width="4" class="p4" />
+      </g>
+
+      <!-- PRESSURE FIELD INDICATOR RINGS (Visualizing "Comfortable and High" pressure) -->
+      <g transform="translate(540, 950)">
+        <ellipse cx="0" cy="0" rx="280" ry="140" fill="none" stroke="#10B981" stroke-width="6" stroke-dasharray="16 16" opacity="0.6" class="pressure-ring" />
+        <ellipse cx="0" cy="0" rx="200" ry="100" fill="none" stroke="#10B981" stroke-width="6" stroke-dasharray="12 12" opacity="0.8" />
+      </g>
+
+      <!-- Comfort / Shield Icon badge floating above seat -->
+      <g transform="translate(420, 680)" filter="url(#shadow)" class="indicator-arrow">
+        <circle cx="50" cy="50" r="60" fill="#10B981" stroke="#1A1A1A" stroke-width="8" />
+        <!-- Checkmark icon -->
+        <path d="M 25,50 L 45,70 L 80,30" fill="none" stroke="#F5F0E6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+
+    </g>
+
+    <!-- Top & Bottom Structural Blueprint Accents (Framing the vertical canvas) -->
+    <g fill="#1A1A1A">
+      <rect x="90" y="240" width="120" height="12" rx="6" />
+      <rect x="870" y="240" width="120" height="12" rx="6" />
+      <circle cx="540" cy="246" r="10" fill="#EF4444" stroke="#1A1A1A" stroke-width="4" />
+    </g>
+
+  </svg>
+</div>
+
+</body>
+</html>

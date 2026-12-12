@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Submarine Ballast Tank Animation</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background-color: #F5F0E6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  .canvas-container {
+    width: 1080px;
+    height: 1920px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(180deg, #E2D9C8 0%, #F5F0E6 100%);
+  }
+
+  /* SVG Styling & Keyframe Animations */
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Water bubbles rising from vents */
+  @keyframes bubble-rise {
+    0% { transform: translateY(0px) scale(0.6); opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: translateY(-180px) scale(1.4); opacity: 0; }
+  }
+
+  .bubble {
+    animation: bubble-rise 1.2s infinite ease-out;
+  }
+  .b1 { animation-delay: 0.0s; }
+  .b2 { animation-delay: 0.3s; }
+  .b3 { animation-delay: 0.6s; }
+  .b4 { animation-delay: 0.9s; }
+
+  /* Water streaming out of the bottom vents */
+  @keyframes water-jet {
+    0% { transform: scaleY(0); opacity: 0.2; }
+    50% { transform: scaleY(1); opacity: 0.9; }
+    100% { transform: scaleY(0.2); opacity: 0.4; }
+  }
+
+  .water-stream {
+    transform-origin: top center;
+    animation: water-jet 0.8s infinite ease-in-out;
+  }
+
+  /* Air rushing down from top valve */
+  @keyframes air-rush {
+    0% { transform: translateY(-40px); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateY(40px); opacity: 0; }
+  }
+
+  .air-particle {
+    animation: air-rush 0.9s infinite linear;
+  }
+  .ap1 { animation-delay: 0s; }
+  .ap2 { animation-delay: 0.3s; }
+  .ap3 { animation-delay: 0.6s; }
+
+  /* Water level inside the ballast tank dropping */
+  @keyframes water-level-drop {
+    0% { height: 180px; }
+    50% { height: 60px; }
+    100% { height: 180px; }
+  }
+
+  .internal-water {
+    animation: air-rush 3.17s infinite alternate ease-in-out; /* synchronized dummy if needed, but handled cleanly below */
+  }
+
+  @keyframes level-ani {
+    0% { y: 270px; height: 170px; }
+    60% { y: 380px; height: 60px; }
+    100% { y: 270px; height: 170px; }
+  }
+  
+  .ballast-water-level {
+    animation: level-ani 3.17s infinite ease-in-out;
+  }
+
+  /* Submarine gentle floating/surfacing motion */
+  @keyframes sub-float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-18px); }
+    100% { transform: translateY(0px); }
+  }
+
+  .sub-body {
+    animation: sub-float 3.17s infinite ease-in-out;
+  }
+
+  /* Arrow pulse */
+  @keyframes pulse-arrow {
+    0% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.08); opacity: 1; }
+    100% { transform: scale(1); opacity: 0.8; }
+  }
+  .highlight-arrow {
+    transform-origin: center;
+    animation: pulse-arrow 1.5s infinite ease-in-out;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="canvas-container">
+  <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <!-- DEFINITIONS -->
+    <defs>
+      <!-- Drop shadow filter -->
+      <filter id="shadow" x="-10%" y="-10%" width="130%" height="130%">
+        <feDropShadow dx="0" dy="12" stdDeviation="0" flood-color="#1A1A1A" flood-opacity="1"/>
+      </filter>
+      <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="8"/>
+        <feOffset dx="0" dy="10" result="offsetblur"/>
+        <feComponentTransfer>
+          <feFuncA type="linear" slope="0.15"/>
+        </feComponentTransfer>
+        <feMerge> 
+          <feMergeNode/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+
+      <!-- Water gradient -->
+      <linearGradient id="waterGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.6"/>
+        <stop offset="100%" stop-color="#0284C7" stop-opacity="0.85"/>
+      </linearGradient>
+
+      <linearGradient id="internalWaterGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.9"/>
+        <stop offset="100%" stop-color="#0369A1" stop-opacity="1"/>
+      </linearGradient>
+    </defs>
+
+    <!-- BACKGROUND / BLUEPRINT GRID -->
+    <g stroke="#1A1A1A" stroke-opacity="0.08" stroke-width="2">
+      <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse">
+        <path d="M 80 0 L 0 0 0 80" fill="none" />
+      </pattern>
+      <rect width="1080" height="1920" fill="url(#grid)" />
+    </g>
+
+    <!-- ATMOSPHERE / OCEAN BACKGROUND BLOCK -->
+    <!-- Safe zone representation: Center content strictly between Y=320 and Y=1420 -->
+    
+    <!-- Deep Ocean Water Background Box (Framed nicely in center) -->
+    <g filter="url(#shadow)">
+      <rect x="140" y="550" width="800" height="820" rx="40" fill="#E0F2FE" stroke="#1A1A1A" stroke-width="8"/>
+    </g>
+
+    <!-- Background decorative water waves inside the ocean box -->
+    <path d="M 140 850 Q 340 820 540 850 T 940 850 L 940 1330 L 140 1330 Z" fill="url(#waterGrad)" />
+    <path d="M 140 950 Q 340 920 540 950 T 940 950 L 940 1330 L 140 1330 Z" fill="#0284C7" fill-opacity="0.4" />
+
+    <!-- SUBMARINE ASSEMBLY (Centered, Floating) -->
+    <g class="sub-body" transform="translate(0, 0)">
+
+      <!-- MAIN HULL (Cutaway view showing internal ballast tank) -->
+      <g filter="url(#shadow)">
+        <!-- Outer Pressure Hull -->
+        <path d="M 280 900 
+                 C 280 750, 800 750, 800 900 
+                 C 800 1050, 280 1050, 280 900 Z" 
+              fill="#64748B" stroke="#1A1A1A" stroke-width="8"/>
+        
+        <!-- Hull Highlights / Steel plates -->
+        <path d="M 320 900 C 320 790, 760 790, 760 900" fill="none" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+      </g>
+
+      <!-- CONNING TOWER / SAIL -->
+      <g filter="url(#shadow)">
+        <path d="M 490 770 L 490 670 C 490 655, 510 655, 520 670 L 560 770 Z" 
+              fill="#64748B" stroke="#1A1A1A" stroke-width="8" stroke-linejoin="round"/>
+      </g>
+
+      <!-- INTERNAL BALLAST TANK (The core focal mechanism) -->
+      <g filter="url(#shadow)">
+        <!-- Tank Outline -->
+        <rect x="460" y="240" width="160" height="220" rx="20" fill="#F1F5F9" stroke="#1A1A1A" stroke-width="8"/>
+        
+        <!-- Air space inside tank (Top portion expanding) -->
+        <rect x="468" y="248" width="144" height="130" rx="12" fill="#38BDF8" fill-opacity="0.2"/>
+
+        <!-- WATER LEVEL INSIDE TANK (Animated dropping!) -->
+        <!-- Using SVG animate element for precise synchronized fluid drop -->
+        <rect class="ballast-water-level" x="468" y="270" width="144" height="170" rx="12" fill="url(#internalWaterGrad)" stroke="#1A1A1A" stroke-width="4">
+          <animate attributeName="y" values="270;360;270" dur="3.17s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.4 0 0.2 1; 0.4 0 0.2 1"/>
+          <animate attributeName="height" values="170;80;170" dur="3.17s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.4 0 0.2 1; 0.4 0 0.2 1"/>
+        </rect>
+
+        <!-- Air Pressure Arrow / Icon inside top of tank -->
+        <path d="M 540 270 L 540 330 M 520 310 L 540 330 L 560 310" fill="none" stroke="#F59E0B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+
+      <!-- HIGH PRESSURE AIR PIPE (Connecting top valve to ballast tank) -->
+      <g>
+        <path d="M 540 670 L 540 460" fill="none" stroke="#64748B" stroke-width="16" stroke-linecap="round"/>
+        <path d="M 540 670 L 540 460" fill="none" stroke="#1A1A1A" stroke-width="8" stroke-linecap="round"/>
+        
+        <!-- Flowing air particles inside pipe -->
+        <circle class="air-particle ap1" cx="540" cy="500" r="6" fill="#F59E0B" />
+        <circle class="air-particle ap2" cx="540" cy="560" r="6" fill="#F59E0B" />
+        <circle class="air-particle ap3" cx="540" cy="620" r="6" fill="#F59E0B" />
+      </g>
+
+      <!-- BOTTOM VENTS / FLOOD PORTS -->
+      <g filter="url(#shadow)">
+        <!-- Vent housings protruding from bottom of hull -->
+        <path d="M 480 1020 L 480 1060 L 520 1060 L 520 1020 Z" fill="#475569" stroke="#1A1A1A" stroke-width="6"/>
+        <path d="M 560 1020 L 560 1060 L 600 1060 L 600 1020 Z" fill="#475569" stroke="#1A1A1A" stroke-width="6"/>
+      </g>
+
+      <!-- WATER JETS FORCED OUT (The core action of Scene 7) -->
+      <g>
+        <!-- Left Vent Water Jet -->
+        <g transform="translate(500, 1060)">
+          <path d="M -10 0 C -10 60, -20 100, -30 140 C -35 160, -10 160, -5 120 C 0 80, 5 40, 10 0 Z" 
+                fill="#38BDF8" opacity="0.8" class="water-stream"/>
+          <path d="M -10 0 C -10 60, -20 100, -30 140 C -35 160, -10 160, -5 120 C 0 80, 5 40, 10 0 Z" 
+                fill="#67E8F9" opacity="0.5" transform="scale(0.7, 0.9)" class="water-stream" style="animation-delay: 0.2s;"/>
+        </g>
+
+        <!-- Right Vent Water Jet -->
+        <g transform="translate(580, 1060)">
+          <path d="M -10 0 C -10 60, -5 100, 0 140 C 5 160, 30 160, 25 120 C 20 80, 15 40, 10 0 Z" 
+                fill="#38BDF8" opacity="0.8" class="water-stream" style="animation-delay: 0.15s;"/>
+          <path d="M -10 0 C -10 60, -5 100, 0 140 C 5 160, 30 160, 25 120 C 20 80, 15 40, 10 0 Z" 
+                fill="#67E8F9" opacity="0.5" transform="scale(0.7, 0.9)" class="water-stream" style="animation-delay: 0.35s;"/>
+        </g>
+      </g>
+
+      <!-- RISING BUBBLES (Displaced heavy water & air bubbles) -->
+      <g>
+        <circle class="bubble b1" cx="480" cy="1100" r="14" fill="#38BDF8" stroke="#1A1A1A" stroke-width="4"/>
+        <circle class="bubble b2" cx="600" cy="1140" r="10" fill="#38BDF8" stroke="#1A1A1A" stroke-width="4"/>
+        <circle class="bubble b3" cx="520" cy="1180" r="18" fill="#38BDF8" stroke="#1A1A1A" stroke-width="4"/>
+        <circle class="bubble b4" cx="560" cy="1120" r="8"  fill="#38BDF8" stroke="#1A1A1A" stroke-width="4"/>
+      </g>
+
+      <!-- PROPELLER (Subtle spinning/detail at the stern) -->
+      <g filter="url(#shadow)" transform="translate(790, 900)">
+        <rect x="0" y="-30" width="20" height="60" rx="6" fill="#EF4444" stroke="#1A1A1A" stroke-width="6"/>
+        <ellipse cx="10" cy="0" rx="6" ry="25" fill="#1A1A1A"/>
+      </g>
+
+    </g>
+
+    <!-- OVERLAY SCHEMATIC ANNOTATIONS (Clean Blueprint Style, No Text) -->
+    
+    <!-- Dynamic Force Arrow pointing DOWN into the air valve (Amber #F59E0B) -->
+    <g class="highlight-arrow" transform="translate(540, 150)">
+      <path d="M 0 0 L 0 50 M -15 35 L 0 50 L 15 35" fill="none" stroke="#F59E0B" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" filter="url(#shadow)"/>
+    </g>
+
+    <!-- Dynamic Force Arrow pointing OUT from the bottom vents (Coral Red #EF4444) -->
+    <g class="highlight-arrow" transform="translate(540, 1260)">
+      <path d="M 0 0 L 0 50 M -15 35 L 0 50 L 15 35" fill="none" stroke="#EF4444" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" filter="url(#shadow)"/>
+    </g>
+
+    <!-- Focus Reticles / Technical Corner Brackets around the active mechanism -->
+    <g stroke="#1A1A1A" stroke-width="6" fill="none" opacity="0.6">
+      <!-- Top Left Bracket -->
+      <path d="M 420 200 L 420 160 L 460 160" />
+      <!-- Top Right Bracket -->
+      <path d="M 660 200 L 660 160 L 620 160" />
+      <!-- Bottom Left Bracket -->
+      <path d="M 420 1100 L 420 1140 L 460 1140" />
+      <!-- Bottom Right Bracket -->
+      <path d="M 660 1100 L 660 1140 L 620 1140" />
+    </g>
+
+  </svg>
+</div>
+
+</body>
+</html>

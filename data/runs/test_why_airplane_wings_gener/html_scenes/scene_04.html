@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<title>Airplane Wing Lift - Airflow Splitting</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1080px;
+    height: 1920px;
+    background: #F5F0E6;
+    overflow: hidden;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  .stage {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+  }
+
+  /* Blueprint Grid background */
+  .grid-bg {
+    position: absolute;
+    top: 0; left: 0; width: 1080px; height: 1920px;
+    background-image: 
+      linear-gradient(to right, rgba(100, 116, 139, 0.08) 2px, transparent 2px),
+      linear-gradient(to bottom, rgba(100, 116, 139, 0.08) 2px, transparent 2px);
+    background-size: 60px 60px;
+  }
+
+  /* Airflow Streamlines Animation */
+  .stream {
+    fill: none;
+    stroke: #38BDF8;
+    stroke-width: 8;
+    stroke-linecap: round;
+    stroke-dasharray: 1200;
+    stroke-dashoffset: 1200;
+    animation: flowStream 3.38s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+  }
+
+  .stream-bottom {
+    stroke: #64748B;
+  }
+
+  @keyframes flowStream {
+    0% {
+      stroke-dashoffset: 1200;
+      opacity: 0;
+    }
+    15% {
+      opacity: 1;
+    }
+    85% {
+      opacity: 1;
+    }
+    100% {
+      stroke-dashoffset: -1200;
+      opacity: 0;
+    }
+  }
+
+  /* Stagger animations for streams */
+  .s1 { animation-delay: 0.0s; }
+  .s2 { animation-delay: 0.3s; }
+  .s3 { animation-delay: 0.6s; }
+  .s4 { animation-delay: 0.9s; }
+  .s5 { animation-delay: 1.2s; }
+
+  /* Wing float & angle of attack micro-animation */
+  .wing-group {
+    animation: wingFloat 3.38s ease-in-out infinite alternate;
+    transform-origin: 540px 960px;
+  }
+
+  @keyframes wingFloat {
+    0% { transform: translateY(-15px) rotate(-1deg); }
+    100% { transform: translateY(15px) rotate(2deg); }
+  }
+
+  /* Splitter point glowing pulse */
+  .splitter-pulse {
+    animation: pulseGlow 1.69s ease-in-out infinite;
+    transform-origin: 320px 960px;
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% { transform: scale(1); opacity: 0.6; }
+    50% { transform: scale(1.4); opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <!-- Background Grid -->
+  <div class="grid-bg"></div>
+
+  <!-- SVG Artwork Scene -->
+  <svg width="1080" height="1920" viewBox="0 0 1080 1920" style="position: absolute; top:0; left:0;">
+    
+    <defs>
+      <!-- Drop shadows for 2D cel-shaded pop -->
+      <filter id="drop-shadow" x="-10%" y="-10%" width="130%" height="130%">
+        <feDropShadow dx="0" dy="16" stdDeviation="0" flood-color="#1A1A1A" flood-opacity="0.15"/>
+      </filter>
+      <filter id="wing-shadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="12" dy="24" stdDeviation="0" flood-color="#1A1A1A" flood-opacity="0.25"/>
+      </filter>
+    </defs>
+
+    <!-- AIRFLOW STREAMLINES (Behind Wing) -->
+    <g>
+      <!-- Upper Streams (Sky Blue) -->
+      <path class="stream s1" d="M 80 820 C 250 820, 280 720, 540 700 C 800 680, 880 780, 1000 760" />
+      <path class="stream s2" d="M 80 880 C 250 880, 290 770, 540 750 C 790 730, 870 830, 1000 810" />
+      <path class="stream s3" d="M 80 930 C 260 930, 300 830, 540 810 C 780 790, 860 880, 1000 860" />
+
+      <!-- Center Stagnation / Split Stream -->
+      <path class="stream s4" d="M 80 960 C 220 960, 280 950, 320 960 C 400 980, 600 900, 1000 910" />
+
+      <!-- Lower Streams (Steel Gray) -->
+      <path class="stream stream-bottom s2" d="M 80 990 C 260 990, 310 1020, 540 1020 C 770 1020, 850 960, 1000 960" />
+      <path class="stream stream-bottom s3" d="M 80 1050 C 250 1050, 300 1090, 540 1090 C 780 1090, 860 1010, 1000 1010" />
+      <path class="stream stream-bottom s1" d="M 80 1110 C 250 1110, 280 1160, 540 1160 C 800 1160, 880 1060, 1000 1060" />
+    </g>
+
+    <!-- AIRPLANE WING (Cross-Section / Airfoil) -->
+    <g class="wing-group" filter="url(#wing-shadow)">
+      
+      <!-- Main Airfoil Shape -->
+      <!-- Smooth NACA-style airfoil profile angled upwards (Angle of Attack) -->
+      <path d="M 320 960 
+               C 380 840, 500 780, 680 820 
+               C 800 848, 880 900, 920 940 
+               C 880 955, 780 970, 680 965 
+               C 500 955, 380 960, 320 960 Z" 
+            fill="#FFFFFF" 
+            stroke="#1A1A1A" 
+            stroke-width="8" 
+            stroke-linejoin="round" />
+
+      <!-- Internal Structural Ribs / Blueprint aesthetic details inside wing -->
+      <path d="M 450 885 L 470 958" stroke="#1A1A1A" stroke-width="6" stroke-linecap="round" opacity="0.3"/>
+      <path d="M 600 855 L 610 962" stroke="#1A1A1A" stroke-width="6" stroke-linecap="round" opacity="0.3"/>
+      <path d="M 750 880 L 730 960" stroke="#1A1A1A" stroke-width="6" stroke-linecap="round" opacity="0.3"/>
+      
+      <!-- Spar circles -->
+      <circle cx="460" cy="920" r="12" fill="#64748B" stroke="#1A1A1A" stroke-width="6"/>
+      <circle cx="605" cy="910" r="12" fill="#64748B" stroke="#1A1A1A" stroke-width="6"/>
+      <circle cx="740" cy="925" r="10" fill="#64748B" stroke="#1A1A1A" stroke-width="6"/>
+
+      <!-- Trailing edge accent (Amber cap) -->
+      <path d="M 920 940 C 925 945, 928 950, 932 955 C 928 957, 925 958, 920 960 Z" 
+            fill="#F59E0B" 
+            stroke="#1A1A1A" 
+            stroke-width="6" 
+            stroke-linejoin="round" />
+    </g>
+
+    <!-- SPLIT POINT INDICATOR (Leading Edge Focus) -->
+    <g transform="translate(320, 960)">
+      <!-- Outer pulsing ring -->
+      <circle class="splitter-pulse" cx="0" cy="0" r="36" fill="none" stroke="#EF4444" stroke-width="6" stroke-dasharray="8 8" />
+      <!-- Core crisp indicator dot -->
+      <circle cx="0" cy="0" r="16" fill="#EF4444" stroke="#1A1A1A" stroke-width="6" filter="url(#drop-shadow)" />
+      <circle cx="0" cy="0" r="6" fill="#FFFFFF" />
+    </g>
+
+    <!-- ANGLE OF ATTACK ARC / TECHNICAL ACCENT -->
+    <g opacity="0.7">
+      <path d="M 320 1080 L 320 960 L 440 960" fill="none" stroke="#64748B" stroke-width="4" stroke-dasharray="8 8" />
+      <path d="M 380 960 C 380 940, 395 930, 410 930" fill="none" stroke="#1A1A1A" stroke-width="6" stroke-linecap="round" />
+    </g>
+
+  </svg>
+</div>
+
+</body>
+</html>

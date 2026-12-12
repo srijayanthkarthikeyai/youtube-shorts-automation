@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0">
+    <title>Manhole Cover Physics - Square Danger</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            width: 1080px;
+            height: 1920px;
+            overflow: hidden;
+            background-color: #F5F0E6;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        .container {
+            position: relative;
+            width: 1080px;
+            height: 1920px;
+        }
+        svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* CSS Keyframe Animations matching 3.86s loop */
+        @keyframes floatScene {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes dropCover {
+            0% { transform: translate(0px, -220px) rotate(0deg); opacity: 0; }
+            15% { transform: translate(0px, 0px) rotate(0deg); opacity: 1; }
+            35% { transform: translate(0px, 0px) rotate(0deg); }
+            50% { transform: translate(-120px, 80px) rotate(-35deg); }
+            75% { transform: translate(-150px, 600px) rotate(-45deg); }
+            100% { transform: translate(-150px, 650px) rotate(-45deg); opacity: 0; }
+        }
+
+        @keyframes pulseAlert {
+            0%, 40% { transform: scale(1); opacity: 0; }
+            45% { transform: scale(1.1); opacity: 1; }
+            60% { transform: scale(0.95); opacity: 0.8; }
+            75% { transform: scale(1.05); opacity: 1; }
+            90%, 100% { transform: scale(1); opacity: 0; }
+        }
+
+        @keyframes shakeGround {
+            0%, 45% { transform: translate(0, 0); }
+            50% { transform: translate(-8px, 4px); }
+            54% { transform: translate(8px, -4px); }
+            58% { transform: translate(-5px, 2px); }
+            62% { transform: translate(5px, -2px); }
+            68%, 100% { transform: translate(0, 0); }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.7; }
+        }
+
+        .animated-scene {
+            animation: floatScene 3.86s ease-in-out infinite;
+            transform-origin: center;
+        }
+
+        .shaking-ground {
+            animation: 3.86s cubic-bezier(.36,.07,.19,.97) infinite;
+            animation-name: shakeGround;
+        }
+
+        .falling-cover {
+            animation: dropCover 3.86s cubic-bezier(0.55, 0.05, 0.67, 0.19) infinite;
+            transform-origin: center;
+        }
+
+        .danger-alert {
+            animation: pulseAlert 3.86s ease-out infinite;
+            transform-origin: center;
+        }
+
+        .glow-bg {
+            animation: pulseGlow 3.86s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <!-- Drop Shadows -->
+                <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+                    <feDropShadow dx="0" dy="12" stdDeviation="0" flood-color="#1A1A1A" flood-opacity="1"/>
+                </filter>
+                <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
+                    <feDropShadow dx="0" dy="25" stdDeviation="15" flood-color="#1A1A1A" flood-opacity="0.15"/>
+                </filter>
+                <filter id="hole-depth" x="-20%" y="-20%" width="140%" height="140%">
+                    <feDropShadow dx="0" dy="15" stdDeviation="10" flood-color="#000" flood-opacity="0.5" in="SourceAlpha"/>
+                    <feOffset dx="0" dy="5"/>
+                    <feComponentTransfer><feFuncA type="linear" slope="0.5"/></feComponentTransfer>
+                    <feMerge>
+                        <feMergeNode/>
+                        <feMergeNode in="SourceGraphic"/>
+                    </feMerge>
+                </filter>
+                <!-- Blueprint Grid Pattern -->
+                <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+                    <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#E2D9C8" stroke-width="2"/>
+                </pattern>
+            </defs>
+
+            <!-- Background Grid -->
+            <rect width="1080" height="1920" fill="url(#grid)" />
+
+            <!-- Main Animated Composition Group (Centered in Safe Zone: 320px to 1420px) -->
+            <g class="animated-scene" transform="translate(0, 100)">
+
+                <!-- Street / Ground Layer with Shaking Effect -->
+                <g class="shaking-ground">
+                    <!-- Ground shadow -->
+                    <ellipse cx="540" cy="1020" rx="420" ry="60" fill="#E2D9C8" filter="url(#soft-shadow)" />
+
+                    <!-- Asphalt Road Layer -->
+                    <path d="M 120 850 L 960 850 L 960 1000 L 120 1000 Z" fill="#64748B" stroke="#1A1A1A" stroke-width="8" stroke-linejoin="round" filter="url(#shadow)" />
+                    
+                    <!-- Road Surface Texture Lines -->
+                    <line x1="200" y1="925" x2="350" y2="925" stroke="#475569" stroke-width="6" stroke-linecap="round" />
+                    <line x1="700" y1="925" x2="880" y2="925" stroke="#475569" stroke-width="6" stroke-linecap="round" />
+
+                    <!-- Underground Manhole Shaft (Visible when cover falls) -->
+                    <g transform="translate(540, 925)">
+                        <!-- Shaft walls -->
+                        <path d="M -140 0 L -110 400 L 110 400 L 140 0 Z" fill="#334155" stroke="#1A1A1A" stroke-width="8" stroke-linejoin="round"/>
+                        <!-- Shaft floor -->
+                        <ellipse cx="0" cy="400" rx="110" ry="30" fill="#1E293B" stroke="#1A1A1A" stroke-width="8"/>
+                        <!-- Ladder inside shaft -->
+                        <line x1="-15" y1="50" x2="-15" y2="380" stroke="#94A3B8" stroke-width="8" stroke-linecap="round"/>
+                        <line x1="15" y1="50" x2="15" y2="380" stroke="#94A3B8" stroke-width="8" stroke-linecap="round"/>
+                        <line x1="-15" y1="100" x2="15" y2="100" stroke="#94A3B8" stroke-width="8"/>
+                        <line x1="-15" y1="180" x2="15" y2="180" stroke="#94A3B8" stroke-width="8"/>
+                        <line x1="-15" y1="260" x2="15" y2="260" stroke="#94A3B8" stroke-width="8"/>
+                        <line x1="-15" y1="340" x2="15" y2="340" stroke="#94A3B8" stroke-width="8"/>
+                    </g>
+
+                    <!-- Manhole Frame (Square opening cut into road) -->
+                    <g transform="translate(540, 925)">
+                        <rect x="-150" y="-35" width="300" height="70" fill="#475569" stroke="#1A1A1A" stroke-width="8" rx="8" filter="url(#hole-depth)"/>
+                        <!-- Inner dark void rim -->
+                        <rect x="-135" y="-25" width="270" height="50" fill="#0F172A" rx="4"/>
+                    </g>
+                </g>
+
+                <!-- Danger Alert Aura (Behind the falling cover) -->
+                <g class="danger-alert" transform="translate(540, 925)">
+                    <circle cx="0" cy="0" r="220" fill="#EF4444" class="glow-bg" opacity="0.2"/>
+                    <circle cx="0" cy="0" r="170" fill="#EF4444" class="glow-bg" opacity="0.4"/>
+                    <!-- Warning Radiation Lines -->
+                    <path d="M 0 -200 L 0 -240" stroke="#EF4444" stroke-width="10" stroke-linecap="round"/>
+                    <path d="M 140 -140 L 180 -180" stroke="#EF4444" stroke-width="10" stroke-linecap="round"/>
+                    <path d="M -140 -140 L -180 -180" stroke="#EF4444" stroke-width="10" stroke-linecap="round"/>
+                </g>
+
+                <!-- Falling Square Manhole Cover (The core physics demonstration) -->
+                <g class="falling-cover" transform="translate(540, 925)">
+                    <!-- Cover Body -->
+                    <rect x="-140" y="-30" width="280" height="60" fill="#F59E0B" stroke="#1A1A1A" stroke-width="8" rx="6" filter="url(#shadow)"/>
+                    <!-- Surface Grid Details on the Cover -->
+                    <line x1="-90" y1="-30" x2="-90" y2="30" stroke="#D97706" stroke-width="6"/>
+                    <line x1="90" y1="-30" x2="90" y2="30" stroke="#D97706" stroke-width="6"/>
+                    <line x1="-140" y1="0" x2="140" y2="0" stroke="#D97706" stroke-width="6"/>
+                    <!-- Center Handle / Lift Slot -->
+                    <rect x="-35" y="-12" width="70" height="24" fill="#B45309" stroke="#1A1A1A" stroke-width="6" rx="4"/>
+                </g>
+
+                <!-- Physics Vector/Dimension Overlay (Blueprint Style) -->
+                <g transform="translate(540, 720)" opacity="0.85">
+                    <!-- Dimension Line Width -->
+                    <path d="M -150 -20 L -150 -50 M 150 -20 L 150 -50 M -140 -35 L 140 -35" stroke="#1A1A1A" stroke-width="4" fill="none" stroke-linecap="round"/>
+                    <path d="M -130 -45 L -150 -35 L -130 -25 Z M 130 -45 L 150 -35 L 130 -25 Z" fill="#1A1A1A"/>
+                    
+                    <!-- Diagonal Fall Trajectory Indicator Arc -->
+                    <path d="M 180 50 C 260 120, 260 300, 150 450" fill="none" stroke="#EF4444" stroke-width="6" stroke-dasharray="12,12" stroke-linecap="round"/>
+                    <polygon points="150,450 165,420 135,425" fill="#EF4444" transform="rotate(45, 150, 450)"/>
+                </g>
+
+                <!-- Accent Elements: Structural Bolts on Road Frame -->
+                <g transform="translate(540, 925)">
+                    <circle cx="-180" cy="0" r="10" fill="#38BDF8" stroke="#1A1A1A" stroke-width="6" />
+                    <circle cx="180" cy="0" r="10" fill="#38BDF8" stroke="#1A1A1A" stroke-width="6" />
+                </g>
+
+            </g>
+        </svg>
+    </div>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<title>Why Manhole Covers Are Round</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #F5F0E6;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  .scene-container {
+    width: 1080px;
+    height: 1920px;
+    position: relative;
+  }
+  svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* CSS Animations matching the 3.79s beat */
+  @keyframes floatCover {
+    0% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-40px) rotate(5deg); }
+    100% { transform: translateY(0px) rotate(0deg); }
+  }
+
+  @keyframes pulseScale {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+    100% { transform: scale(1); }
+  }
+
+  @keyframes spinSlow {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  @keyframes bounceIndicator {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+
+  .floating-cover {
+    animation: floatCover 3.79s ease-in-out infinite;
+    transform-origin: 540px 870px;
+  }
+
+  .pulsing-hole {
+    animation: pulseScale 3.79s ease-in-out infinite;
+    transform-origin: 540px 870px;
+  }
+
+  .rotating-rays {
+    animation: spinSlow 20s linear infinite;
+    transform-origin: 540px 870px;
+  }
+
+  .indicator-arrow {
+    animation: bounceIndicator 1s ease-in-out infinite;
+  }
+</style>
+</head>
+<body>
+<div class="scene-container">
+  <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <!-- Definitions for filters and shadows -->
+    <defs>
+      <filter id="drop-shadow" x="-10%" y="-10%" width="120%" height="120%">
+        <feDropShadow dx="0" dy="12" stdDeviation="0" flood-color="#1A1A1A" flood-opacity="1"/>
+      </filter>
+      <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="15"/>
+        <feOffset dx="0" dy="20" result="offsetblur"/>
+        <feComponentTransfer>
+          <feFuncA type="linear" slope="0.15"/>
+        </feComponentTransfer>
+        <feMerge> 
+          <feMergeNode/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+    </defs>
+
+    <!-- Background Blueprint Grid Pattern -->
+    <g opacity="0.3">
+      <path d="M0 320 H1080 M0 520 H1080 M0 720 H1080 M0 920 H1080 M0 1120 H1080 M0 1320 H1080 M0 1520 H1080" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="8 8"/>
+      <path d="M180 320 V1520 M380 320 V1520 M580 320 V1520 M780 320 V1520 M980 320 V1520" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="8 8"/>
+    </g>
+
+    <!-- Decorative background geometric circles -->
+    <g class="rotating-rays">
+      <circle cx="540" cy="870" r="350" fill="none" stroke="#38BDF8" stroke-width="4" stroke-dasharray="16 16" opacity="0.4"/>
+    </g>
+
+    <!-- Street Ground Plane (Safe Zone Center: 320px to 1420px) -->
+    <g id="street-scene" filter="url(#soft-shadow)">
+      <!-- Asphalt Base -->
+      <rect x="140" y="520" width="800" height="700" rx="40" fill="#64748B" stroke="#1A1A1A" stroke-width="8"/>
+      
+      <!-- Street Texture / Curb lines -->
+      <path d="M180 560 H900" stroke="#475569" stroke-width="6" stroke-linecap="round"/>
+      <path d="M180 1180 H900" stroke="#475569" stroke-width="6" stroke-linecap="round"/>
+
+      <!-- Caution Stripes on Asphalt -->
+      <g opacity="0.25">
+        <path d="M220 580 L260 560 M320 580 L360 560 M420 580 L460 560 M520 580 L560 560 M620 580 L660 560 M720 580 L760 560 M820 580 L860 560" stroke="#F59E0B" stroke-width="8" stroke-linecap="round"/>
+        <path d="M220 1160 L260 1180 M320 1160 L360 1180 M420 1160 L460 1180 M520 1160 L560 1180 M620 1160 L660 1180 M720 1160 L760 1180 M820 1160 L860 1180" stroke="#F59E0B" stroke-width="8" stroke-linecap="round"/>
+      </g>
+    </g>
+
+    <!-- Manhole Shaft (Deep underground view hint) -->
+    <g class="pulsing-hole">
+      <ellipse cx="540" cy="870" rx="220" ry="110" fill="#0F172A" stroke="#1A1A1A" stroke-width="8"/>
+      <!-- Inner depth rings -->
+      <ellipse cx="540" cy="880" rx="190" ry="95" fill="#1E293B" stroke="#334155" stroke-width="6"/>
+      <ellipse cx="540" cy="890" rx="160" ry="80" fill="#090D16"/>
+    </g>
+
+    <!-- Glowing accent ring around hole -->
+    <ellipse cx="540" cy="870" rx="245" ry="122.5" fill="none" stroke="#38BDF8" stroke-width="6" stroke-dasharray="12 12" opacity="0.8"/>
+
+    <!-- Floating Manhole Cover (The Hero Asset) -->
+    <g class="floating-cover" filter="url(#drop-shadow)">
+      <!-- Cover Body -->
+      <ellipse cx="540" cy="670" rx="210" ry="105" fill="#64748B" stroke="#1A1A1A" stroke-width="8"/>
+      
+      <!-- Top surface highlight for cel-shaded look -->
+      <ellipse cx="540" cy="660" rx="190" ry="95" fill="#94A3B8" stroke="#1A1A1A" stroke-width="6"/>
+      
+      <!-- Geometric Tread Pattern on Cover (Grid/Waffle design typical of manholes) -->
+      <g stroke="#1A1A1A" stroke-width="6" fill="none">
+        <!-- Center Hub -->
+        <circle cx="540" cy="660" r="35" fill="#64748B"/>
+        <circle cx="540" cy="660" r="15" fill="#1A1A1A"/>
+
+        <!-- Waffle grid lines -->
+        <path d="M 370 660 H 710" stroke-width="6"/>
+        <path d="M 400 630 H 680" stroke-width="6"/>
+        <path d="M 400 690 H 680" stroke-width="6"/>
+        <path d="M 460 600 V 720" stroke-width="6"/>
+        <path d="M 540 575 V 745" stroke-width="6"/>
+        <path d="M 620 600 V 720" stroke-width="6"/>
+      </g>
+
+      <!-- Rim thickness / 3D extrusion effect -->
+      <path d="M 330 670 C 330 730, 750 730, 750 670 V 690 C 750 750, 330 750, 330 690 Z" fill="#475569" stroke="#1A1A1A" stroke-width="8"/>
+    </g>
+
+    <!-- Interactive / Explanatory UI Accents (Curved dimension arrow pointing out roundness) -->
+    <g class="indicator-arrow">
+      <!-- Top Dimension Arc -->
+      <path d="M 310 600 C 310 490, 770 490, 770 600" fill="none" stroke="#F59E0B" stroke-width="8" stroke-linecap="round" stroke-dasharray="12 12"/>
+      
+      <!-- Arrow Heads -->
+      <polygon points="310,585 295,615 325,615" fill="#F59E0B" stroke="#1A1A1A" stroke-width="4"/>
+      <polygon points="770,585 755,615 785,615" fill="#F59E0B" stroke="#1A1A1A" stroke-width="4"/>
+      
+      <!-- Center Badge Icon (Radius symbol or checkmark) -->
+      <circle cx="540" cy="460" r="40" fill="#10B981" stroke="#1A1A1A" stroke-width="8" filter="url(#drop-shadow)"/>
+      <path d="M 520 460 L 535 475 L 565 440" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Side Accent Badges (Vibrant Modern Explainer Style) -->
+    <g transform="translate(140, 1300)" filter="url(#drop-shadow)">
+      <rect x="0" y="0" width="160" height="80" rx="20" fill="#EF4444" stroke="#1A1A1A" stroke-width="6"/>
+      <!-- Icon inside badge: Square X -->
+      <path d="M 50 25 L 110 55 M 110 25 L 50 55" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+    </g>
+
+    <g transform="translate(780, 1300)" filter="url(#drop-shadow)">
+      <rect x="0" y="0" width="160" height="80" rx="20" fill="#10B981" stroke="#1A1A1A" stroke-width="6"/>
+      <!-- Icon inside badge: Perfect Circle Check -->
+      <circle cx="80" cy="40" r="22" fill="none" stroke="#FFFFFF" stroke-width="7"/>
+      <path d="M 70 40 L 77 47 L 92 30" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Connecting physics trajectory lines -->
+    <path d="M 220 1340 C 220 1000, 350 870, 330 670" fill="none" stroke="#EF4444" stroke-width="6" stroke-dasharray="10 10" opacity="0.6"/>
+    <path d="M 860 1340 C 860 1000, 730 870, 750 670" fill="none" stroke="#10B981" stroke-width="6" stroke-dasharray="10 10" opacity="0.6"/>
+
+  </svg>
+</div>
+</body>
+</html>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<title>Manhole Cover Animation</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background-color: #F5F0E6;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  .stage {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+  }
+  
+  /* Blueprint background grid pattern */
+  .bg-grid {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: 
+      linear-gradient(to right, rgba(0,0,0,0.03) 2px, transparent 2px),
+      linear-gradient(to bottom, rgba(0,0,0,0.03) 2px, transparent 2px);
+    background-size: 60px 60px;
+  }
+
+  /* SVG container */
+  svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1080px;
+    height: 1920px;
+  }
+
+  /* CSS Animations for Kurzgesagt style smooth motion */
+  @keyframes floatScene {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+  }
+
+  @keyframes rotateAndTilt {
+    0% {
+      transform: translate(540px, 860px) rotate(0deg) translateY(0px);
+    }
+    25% {
+      transform: translate(540px, 860px) rotate(-18deg) translateY(-40px);
+    }
+    50% {
+      transform: translate(540px, 860px) rotate(0deg) translateY(-10px);
+    }
+    75% {
+      transform: translate(540px, 860px) rotate(18deg) translateY(-40px);
+    }
+    100% {
+      transform: translate(540px, 860px) rotate(0deg) translateY(0px);
+    }
+  }
+
+  @keyframes pulseGlow {
+    0% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.05); }
+    100% { opacity: 0.3; transform: scale(1); }
+  }
+
+  @keyframes sweepRadar {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  .animated-scene {
+    animation: floatScene 4s ease-in-out infinite;
+  }
+
+  .rotating-cover {
+    transform-origin: 0px 0px;
+    animation: rotateAndTilt 3s ease-in-out infinite;
+  }
+
+  .pulsing-indicator {
+    transform-origin: 540px 860px;
+    animation: pulseGlow 1.5s ease-in-out infinite;
+  }
+
+  .dimension-sweep {
+    transform-origin: 540px 860px;
+    animation: sweepRadar 6s linear infinite;
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="bg-grid"></div>
+
+  <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <!-- Definitions for drop shadows and gradients -->
+    <defs>
+      <filter id="drop-shadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="16" stdDeviation="0" flood-color="#1A1A1A" flood-opacity="1"/>
+      </filter>
+      <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1A1A1A" flood-opacity="0.15"/>
+      </filter>
+      <linearGradient id="hole-depth" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#334155"/>
+        <stop offset="100%" stop-color="#0F172A"/>
+      </linearGradient>
+      <linearGradient id="cover-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#94A3B8"/>
+        <stop offset="100%" stop-color="#64748B"/>
+      </linearGradient>
+      <linearGradient id="amber-glow" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.4"/>
+        <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+
+    <!-- CENTERED SCENE GROUP -->
+    <g class="animated-scene">
+
+      <!-- Ambient safety aura / clearance circle -->
+      <circle class="pulsing-indicator" cx="540" cy="860" r="320" fill="url(#amber-glow)" />
+
+      <!-- DIMENSION LINES & TECHNICAL OVERLAYS (Blueprint style) -->
+      <g stroke="#1A1A1A" stroke-width="4" stroke-dasharray="10 10" fill="none" opacity="0.3">
+        <circle cx="540" cy="860" r="280" />
+        <line x1="240" y1="860" x2="840" y2="860" />
+        <line x1="540" y1="560" x2="540" y2="1160" />
+      </g>
+
+      <!-- GROUND / STREET SURFACE -->
+      <!-- Asphalt block profile cutaway -->
+      <g filter="url(#drop-shadow)">
+        <!-- Street Base Layer -->
+        <path d="M 140,800 L 940,800 L 940,940 L 140,940 Z" 
+              fill="#64748B" stroke="#1A1A1A" stroke-width="8" stroke-linejoin="round" />
+        
+        <!-- Road surface top line detail -->
+        <path d="M 140,800 L 940,800" stroke="#1A1A1A" stroke-width="8" />
+        
+        <!-- Crosshatch / Cel shading on street block -->
+        <path d="M 180,800 L 180,940 M 260,800 L 260,940 M 340,800 L 340,940 M 420,800 L 420,940 M 500,800 L 500,940 M 580,800 L 580,940 M 660,800 L 660,940 M 740,800 L 740,940 M 820,800 L 820,940 M 900,800 L 900,940" 
+              stroke="#1A1A1A" stroke-width="3" opacity="0.15" />
+      </g>
+
+      <!-- MANHOLE SHAFT (The Hole Below) -->
+      <g filter="url(#drop-shadow)">
+        <!-- Inner dark cylindrical shaft -->
+        <path d="M 380,800 L 380,1200 C 380,1260 700,1260 700,1200 L 700,800" 
+              fill="url(#hole-depth)" stroke="#1A1A1A" stroke-width="8" />
+        
+        <!-- Shaft bottom floor curve -->
+        <ellipse cx="540" cy="1200" rx="160" ry="40" fill="#0F172A" stroke="#1A1A1A" stroke-width="8" />
+
+        <!-- Glowing safety boundary rim inside hole -->
+        <ellipse cx="540" cy="840" rx="175" ry="45" fill="none" stroke="#EF4444" stroke-width="6" stroke-dasharray="12 12" opacity="0.7" />
+      </g>
+
+      <!-- ROTATING & TILTING MANHOLE COVER (The Hero Asset) -->
+      <!-- Animated via CSS transform on group center (540, 860) -->
+      <g class="rotating-cover" filter="url(#drop-shadow)">
+        
+        <!-- Shadow cast by the tilted cover onto the street -->
+        <ellipse cx="20" cy="70" rx="190" ry="55" fill="#1A1A1A" opacity="0.25" />
+
+        <!-- 3D Thickness Rim of the Cover -->
+        <path d="M -180,15 C -180,65 180,65 180,15 L 180,0 C 180,50 -180,50 -180,0 Z" 
+              fill="#475569" stroke="#1A1A1A" stroke-width="8" />
+
+        <!-- Main Circular Disc Face -->
+        <ellipse cx="0" cy="0" rx="180" ry="48" fill="url(#cover-grad)" stroke="#1A1A1A" stroke-width="8" />
+
+        <!-- Radial grip ribs / tread pattern on cover -->
+        <path d="M -160, -5 C -160, 5 -140, 10 -120, 5" stroke="#1A1A1A" stroke-width="6" fill="none" />
+        <path d="M 120, 5 C 140, 10 160, 5 160, -5" stroke="#1A1A1A" stroke-width="6" fill="none" />
+        
+        <!-- Center handle / geometric waffle pattern -->
+        <ellipse cx="0" cy="0" rx="60" ry="16" fill="#475569" stroke="#1A1A1A" stroke-width="6" />
+        <circle cx="0" cy="0" r="15" fill="#1A1A1A" />
+
+        <!-- Geometric concentric hazard rings (Kurzgesagt tech aesthetic) -->
+        <ellipse cx="0" cy="0" rx="130" ry="34" fill="none" stroke="#1A1A1A" stroke-width="5" stroke-dasharray="16 10" opacity="0.6" />
+
+        <!-- Mint Green Accent Indicator Arrows on the Cover Rim -->
+        <polygon points="0,-54 -15,-42 15,-42" fill="#10B981" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round" />
+        <polygon points="0,54 -15,42 15,42" fill="#10B981" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round" />
+      </g>
+
+      <!-- PHYSICS / CLEARANCE ANNOTATION HUD ELEMENTS -->
+      <!-- Floating mechanical brackets indicating constant safe diameter -->
+      <g stroke="#1A1A1A" stroke-width="6" fill="none" opacity="0.8">
+        <!-- Left bracket -->
+        <path d="M 320,680 L 290,680 L 290,860 L 320,860" />
+        <!-- Right bracket -->
+        <path d="M 760,680 L 790,680 L 790,860 L 760,860" />
+      </g>
+
+      <!-- Dynamic Sky Blue Math/Physics Orbital Indicator Arrows -->
+      <g fill="none" stroke="#38BDF8" stroke-width="6" stroke-linecap="round" opacity="0.85">
+        <!-- Top arc rotation arrow -->
+        <path d="M 380, 640 C 440, 600 640, 600 700, 640" marker-end="url(#arrow)" />
+        <path d="M 700, 640 L 720, 610" />
+        <path d="M 700, 640 L 670, 645" />
+
+        <!-- Bottom return arc arrow -->
+        <path d="M 700, 1080 C 640, 1120 440, 1120 380, 1080" />
+        <path d="M 380, 1080 L 360, 1110" />
+        <path d="M 380, 1080 L 410, 1075" />
+      </g>
+
+      <!-- Center status floating badge (Vibrant Amber & Mint) -->
+      <g transform="translate(540, 1420)" filter="url(#soft-shadow)">
+        <rect x="-180" y="-40" width="360" height="80" rx="40" fill="#F59E0B" stroke="#1A1A1A" stroke-width="8" />
+        <!-- Checkmark icon inside badge -->
+        <path d="M -45,-5 L -15,25 L 45,-25" fill="none" stroke="#1A1A1A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+
+      <!-- Floating vector physics particles (circles & squares) -->
+      <g stroke="#1A1A1A" stroke-width="6" fill="#38BDF8">
+        <circle cx="260" cy="1180" r="18" />
+        <rect x="780" y="600" width="30" height="30" rx="6" fill="#EF4444" transform="rotate(15 795 615)" />
+        <circle cx="820" cy="1120" r="12" fill="#10B981" />
+      </g>
+
+    </g>
+  </svg>
+</div>
+
+</body>
+</html>
